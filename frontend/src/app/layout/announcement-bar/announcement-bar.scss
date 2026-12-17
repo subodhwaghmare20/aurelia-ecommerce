@@ -1,0 +1,87 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.announcement-bar {
+  background-color: $color-surface-dark;
+  color: $color-text-inverse;
+  font-size: $font-size-xs;
+  line-height: 1.4;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    padding-block: $space-2;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+
+    @include respond-above($breakpoint-md) {
+      justify-content: flex-start;
+    }
+  }
+
+  &__nav-btn,
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: $radius-sm;
+    color: $color-border-medium;
+    flex-shrink: 0;
+    transition:
+      color $transition-fast,
+      background-color $transition-fast;
+
+    &:hover {
+      color: $color-text-inverse;
+      background-color: rgb(255 255 255 / 0.12);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-text-inverse;
+      outline-offset: 1px;
+    }
+  }
+
+  &__text {
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.01em;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @include respond-above($breakpoint-md) {
+      text-align: left;
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    flex-shrink: 0;
+  }
+
+  &__meta {
+    display: none;
+    color: $color-border-medium;
+    font-weight: $font-weight-medium;
+    white-space: nowrap;
+
+    @include respond-above($breakpoint-md) {
+      display: inline-block;
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<div class="acct-toggle-row">
+  <div>
+    <label [for]="toggleId()" style="font-weight: 600; color: #0f172a; cursor: pointer">
+      {{ label() }}
+    </label>
+    @if (description()) {
+      <p style="margin: 0.25rem 0 0; font-size: 0.85rem; color: #475569">{{ description() }}</p>
+    }
+  </div>
+
+  <button
+    [id]="toggleId()"
+    type="button"
+    role="switch"
+    class="acct-switch"
+    [attr.aria-checked]="checked()"
+    [disabled]="disabled()"
+    (click)="onToggle()"
+  >
+    <span class="sr-only">{{ label() }}</span>
+  </button>
+</div>

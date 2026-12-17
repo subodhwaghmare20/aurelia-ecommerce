@@ -1,0 +1,58 @@
+@use 'styles/variables' as *;
+
+.prod-desc {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__lead {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    line-height: 1.5;
+  }
+
+  &__body {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    white-space: pre-line;
+  }
+
+  &__subheading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text-secondary;
+    margin-bottom: $space-2;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+
+    li::before {
+      content: '• ';
+      color: $color-secondary;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__tag {
+    padding: 3px $space-2;
+    border-radius: $radius-sm;
+    background-color: $color-surface-muted;
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+  }
+}

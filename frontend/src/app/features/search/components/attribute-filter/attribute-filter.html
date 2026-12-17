@@ -1,0 +1,18 @@
+@for (group of attributeGroups(); track group.key) {
+  <section class="facet-group" [attr.aria-label]="group.key + ' attribute filter'">
+    <h3 class="facet-group__heading">{{ formatHeading(group.key) }}</h3>
+    <div class="attr-chips">
+      @for (opt of group.values; track opt.value) {
+        <button
+          type="button"
+          class="attr-chip"
+          [class.attr-chip--active]="selectedAttributes()[group.key] === opt.value"
+          [attr.aria-pressed]="selectedAttributes()[group.key] === opt.value"
+          (click)="attributeToggled.emit({ key: group.key, value: opt.value })"
+        >
+          {{ opt.value }} ({{ opt.count }})
+        </button>
+      }
+    </div>
+  </section>
+}

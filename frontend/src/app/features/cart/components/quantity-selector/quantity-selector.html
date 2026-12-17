@@ -1,0 +1,23 @@
+<div class="cart-qty" role="group" [attr.aria-label]="'Quantity controls for ' + productName()">
+  <button
+    type="button"
+    class="cart-qty__btn"
+    [disabled]="!canDecrease()"
+    [attr.aria-label]="'Decrease quantity for ' + productName()"
+    (click)="onDecrease()"
+  >
+    −
+  </button>
+  <span class="cart-qty__value" aria-live="polite">
+    {{ quantity() }}
+  </span>
+  <button
+    type="button"
+    class="cart-qty__btn"
+    [disabled]="!canIncrease()"
+    [attr.aria-label]="'Increase quantity for ' + productName()"
+    (click)="onIncrease()"
+  >
+    +
+  </button>
+</div>

@@ -1,0 +1,7 @@
+<div class="error-box" role="alert">
+  <h3 class="error-box__title">{{ title() }}</h3>
+  <p class="error-box__message">{{ message() }}</p>
+  <button type="button" class="error-box__btn" (click)="retryClicked.emit()">
+    {{ retryLabel() }}
+  </button>
+</div>

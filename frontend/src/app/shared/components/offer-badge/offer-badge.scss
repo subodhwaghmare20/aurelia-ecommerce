@@ -1,0 +1,43 @@
+@use 'styles/variables' as *;
+
+.offer-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px $space-2;
+  border-radius: $radius-sm;
+  font-size: 0.7rem;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+
+  &--deal {
+    background-color: $color-error-bg;
+    color: $color-error;
+  }
+
+  &--featured {
+    background-color: $color-info-bg;
+    color: $color-info;
+  }
+
+  &--trending {
+    background-color: $color-secondary-soft;
+    color: $color-secondary;
+  }
+
+  &--bestseller {
+    background-color: $color-primary;
+    color: $color-text-inverse;
+  }
+
+  &--stock-ok {
+    background-color: $color-success-bg;
+    color: $color-success;
+  }
+
+  &--stock-low {
+    background-color: $color-warning-bg;
+    color: $color-warning;
+  }
+}

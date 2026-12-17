@@ -1,0 +1,23 @@
+<nav class="chk-stepper" aria-label="Checkout progress">
+  <ol class="chk-stepper__list">
+    @for (step of steps; track step.num) {
+      <li
+        class="chk-stepper__item"
+        [class.chk-stepper__item--active]="currentStep() === step.num"
+        [class.chk-stepper__item--done]="currentStep() > step.num"
+        [class.chk-stepper__item--locked]="step.num > highestUnlockedStep()"
+      >
+        <button
+          type="button"
+          class="chk-stepper__btn"
+          [disabled]="step.num > highestUnlockedStep()"
+          [attr.aria-current]="currentStep() === step.num ? 'step' : null"
+          (click)="onSelectStep(step.num)"
+        >
+          <span class="chk-stepper__num">{{ step.num }}</span>
+          <span class="chk-stepper__label">{{ step.label }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+</nav>

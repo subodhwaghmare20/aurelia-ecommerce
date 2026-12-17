@@ -1,0 +1,44 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.catalog-page {
+  padding-block: $space-6 $space-12;
+}
+
+.catalog-header {
+  margin-bottom: $space-6;
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    line-height: $line-height-tight;
+
+    @include respond-above($breakpoint-md) {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__description {
+    margin-top: $space-2;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    max-width: 66ch;
+  }
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+  align-items: start;
+
+  @include respond-above($breakpoint-lg) {
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: $space-8;
+  }
+}
+
+.catalog-content {
+  min-width: 0;
+}

@@ -1,0 +1,53 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.state-box {
+  @include surface-card;
+  padding: $space-10 $space-6;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+
+  &__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: $radius-full;
+    background-color: $color-surface-muted;
+    color: $color-text-secondary;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  &__message {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    max-width: 44ch;
+  }
+
+  &__btn {
+    margin-top: $space-2;
+    padding: $space-2 $space-5;
+    border-radius: $radius-md;
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.sort-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+
+  &__select {
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-medium;
+    background-color: $color-surface;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

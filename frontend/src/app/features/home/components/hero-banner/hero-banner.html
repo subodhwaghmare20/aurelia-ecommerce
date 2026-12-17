@@ -1,0 +1,130 @@
+<section
+  class="hero-section"
+  aria-roledescription="carousel"
+  aria-label="Featured storefront promotions"
+  (mouseenter)="setPaused(true)"
+  (mouseleave)="setPaused(false)"
+  (focusin)="setPaused(true)"
+  (focusout)="setPaused(false)"
+>
+  <div class="container">
+    <div class="hero-banner" [class]="'hero-banner hero-banner--' + activeSlide().theme">
+      <div class="hero-banner__media">
+        @for (slide of slides; track slide.id; let idx = $index) {
+          @if (activeIndex() === idx) {
+            @if (idx === 0) {
+              <img
+                [ngSrc]="slide.image"
+                [alt]="slide.imageAlt"
+                width="1280"
+                height="720"
+                priority
+                class="hero-banner__img"
+              />
+            } @else {
+              <img
+                [ngSrc]="slide.image"
+                [alt]="slide.imageAlt"
+                width="1280"
+                height="720"
+                class="hero-banner__img"
+              />
+            }
+          }
+        }
+        <div class="hero-banner__scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-banner__content">
+        <span class="hero-banner__label">{{ activeSlide().promoLabel }}</span>
+        <h1 class="hero-banner__title">{{ activeSlide().headline }}</h1>
+        <p class="hero-banner__description">{{ activeSlide().description }}</p>
+
+        <div class="hero-banner__actions">
+          <a [routerLink]="activeSlide().ctaRoute" class="hero-banner__cta">
+            <span>{{ activeSlide().ctaLabel }}</span>
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+              />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="hero-banner__pause-btn"
+            [attr.aria-pressed]="isAutoPaused()"
+            [attr.aria-label]="
+              isAutoPaused() ? 'Resume automatic slides' : 'Pause automatic slides'
+            "
+            (click)="toggleAutoPlay()"
+          >
+            {{ isAutoPaused() ? 'Play Slides' : 'Pause Slides' }}
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="hero-banner__arrow hero-banner__arrow--prev"
+        aria-label="Previous promotional slide"
+        (click)="previousSlide()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="hero-banner__arrow hero-banner__arrow--next"
+        aria-label="Next promotional slide"
+        (click)="nextSlide()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+
+      <div class="hero-banner__indicators" role="tablist" aria-label="Choose promotional slide">
+        @for (slide of slides; track slide.id; let idx = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="hero-banner__dot"
+            [class.hero-banner__dot--active]="activeIndex() === idx"
+            [attr.aria-selected]="activeIndex() === idx"
+            [attr.aria-label]="'Show slide ' + (idx + 1) + ': ' + slide.headline"
+            (click)="goToSlide(idx)"
+          ></button>
+        }
+      </div>
+    </div>
+  </div>
+</section>

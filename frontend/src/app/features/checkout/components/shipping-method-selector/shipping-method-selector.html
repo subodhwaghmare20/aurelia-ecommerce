@@ -1,0 +1,68 @@
+<section class="chk-panel" aria-labelledby="step-shipping-heading">
+  <div class="chk-panel__head">
+    <div>
+      <h2 id="step-shipping-heading" class="chk-panel__title">2. Shipping Method</h2>
+      <p class="chk-panel__sub">{{ deliveryNote() }}</p>
+    </div>
+  </div>
+
+  <div class="ship-grid">
+    @for (option of options(); track option.code) {
+      <label
+        class="ship-card"
+        [class.ship-card--selected]="localMethod() === option.code && option.available"
+        [class.ship-card--disabled]="!option.available"
+      >
+        <input
+          type="radio"
+          name="shippingMethod"
+          [value]="option.code"
+          [checked]="localMethod() === option.code"
+          [disabled]="!option.available || loading()"
+          (change)="localMethod.set(option.code)"
+        />
+        <div class="ship-card__body">
+          <div class="ship-card__top">
+            <div>
+              <strong class="ship-card__name">{{ option.name }}</strong>
+              <span class="ship-card__window">{{ option.estimatedDeliveryWindow }}</span>
+            </div>
+            <strong class="ship-card__price" [class.ship-card__price--free]="option.charge === 0">
+              {{ formatCharge(option.charge) }}
+            </strong>
+          </div>
+
+          @if (option.available) {
+            <p class="ship-card__desc">{{ option.description }}</p>
+          } @else {
+            <p class="ship-card__unavailable" role="status">
+              {{ option.unavailableReason || 'Unavailable for this destination.' }}
+            </p>
+          }
+        </div>
+      </label>
+    }
+  </div>
+
+  <div class="chk-panel__footer">
+    <button
+      type="button"
+      class="auth-btn auth-btn--secondary"
+      style="width: auto"
+      [disabled]="loading()"
+      (click)="backClicked.emit()"
+    >
+      ← Back to Address
+    </button>
+
+    <button
+      type="button"
+      class="auth-btn"
+      style="width: auto"
+      [disabled]="!localMethod() || loading()"
+      (click)="onContinue()"
+    >
+      {{ loading() ? 'Calculating Totals...' : 'Continue to Order Review' }}
+    </button>
+  </div>
+</section>

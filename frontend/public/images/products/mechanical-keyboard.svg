@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Wireless Mechanical Keyboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f6f8" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="74" y="142" width="252" height="110" rx="14" fill="#0f172a" />
+      <rect x="88" y="156" width="224" height="82" rx="8" fill="#1e293b" />
+      <rect x="98" y="166" width="28" height="18" rx="4" fill="#b45309" />
+      <rect x="132" y="166" width="136" height="18" rx="4" fill="#cbd5e1" />
+      <rect x="274" y="166" width="28" height="18" rx="4" fill="#94a3b8" />
+      <rect x="98" y="192" width="160" height="16" rx="4" fill="#94a3b8" />
+      <rect x="264" y="192" width="38" height="16" rx="4" fill="#cbd5e1" />
+      <rect x="130" y="214" width="140" height="16" rx="4" fill="#cbd5e1" />
+</svg>

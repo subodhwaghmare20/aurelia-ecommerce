@@ -1,0 +1,357 @@
+<app-account-shell [loading]="loading()">
+  @if (loading() && !security()) {
+    <div class="acct-skeleton" style="height: 220px"></div>
+  } @else if (loadError()) {
+    <div class="acct-card">
+      <div class="auth-alert auth-alert--error" role="alert">{{ loadError() }}</div>
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto; margin-top: 1rem"
+        (click)="loadSecurity()"
+      >
+        Retry
+      </button>
+    </div>
+  } @else if (security(); as info) {
+    <div class="acct-card">
+      <h2 class="acct-card__title">Verification &amp; Sign-In Status</h2>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.75rem">
+        <div>
+          <strong>Email Verification:</strong>
+          @if (info.emailVerified) {
+            <span class="acct-badge acct-badge--success">Verified</span>
+          } @else {
+            <span class="acct-badge acct-badge--warning">Unverified</span>
+            <a routerLink="/verify-email" class="auth-link" style="margin-left: 0.45rem">
+              Verify now
+            </a>
+          }
+        </div>
+        <div>
+          <strong>Mobile Verification:</strong>
+          @if (info.mobileVerified) {
+            <span class="acct-badge acct-badge--success">Verified</span>
+          } @else {
+            <span class="acct-badge acct-badge--muted">Pending SMS Verification</span>
+          }
+        </div>
+      </div>
+
+      <p style="margin: 0.9rem 0 0; color: #475569; font-size: 0.88rem">
+        <strong>Password last changed:</strong>
+        {{ info.passwordChangedAt ? (info.passwordChangedAt | date: 'medium') : 'Never changed' }}
+      </p>
+    </div>
+
+    <div class="acct-card">
+      <h2 class="acct-card__title">Change Password</h2>
+      <p class="acct-card__desc">
+        Changing your password immediately signs out other active browser sessions.
+      </p>
+
+      <form class="auth-form" [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" novalidate>
+        @if (pwdError()) {
+          <div class="auth-alert auth-alert--error" role="alert">{{ pwdError() }}</div>
+        }
+        @if (pwdSuccess()) {
+          <div class="auth-alert auth-alert--success" role="status">{{ pwdSuccess() }}</div>
+        }
+
+        <app-password-input
+          inputId="sec-current-password"
+          label="Current Password"
+          [control]="passwordForm.controls.currentPassword"
+          autocomplete="current-password"
+        />
+
+        <app-password-input
+          inputId="sec-new-password"
+          label="New Password"
+          [control]="passwordForm.controls.newPassword"
+          autocomplete="new-password"
+          [showStrength]="true"
+        />
+
+        <app-password-input
+          inputId="sec-confirm-password"
+          label="Confirm New Password"
+          [control]="passwordForm.controls.confirmNewPassword"
+          autocomplete="new-password"
+          [mismatchError]="hasPasswordMismatch"
+        />
+
+        <div>
+          <button
+            type="submit"
+            class="auth-btn"
+            style="width: auto; min-width: 190px"
+            [disabled]="changingPassword() || passwordForm.invalid"
+          >
+            {{ changingPassword() ? 'Updating password...' : 'Update Password' }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="acct-card">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 1rem;
+          flex-wrap: wrap;
+          margin-bottom: 1rem;
+        "
+      >
+        <div>
+          <h2 class="acct-card__title">Active Sessions ({{ info.sessions.length }})</h2>
+          <p class="acct-card__desc" style="margin-bottom: 0">
+            Review browsers holding an active refresh token session.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            [disabled]="revokingOthers() || info.sessions.length <= 1"
+            (click)="revokeOtherSessions()"
+          >
+            {{ revokingOthers() ? 'Revoking...' : 'Revoke Other Devices' }}
+          </button>
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            (click)="logoutCurrent()"
+          >
+            Sign Out This Device
+          </button>
+          <button
+            type="button"
+            class="auth-btn"
+            style="width: auto; background: #b91c1c"
+            (click)="confirmLogoutAllOpen.set(true)"
+          >
+            Logout All Devices
+          </button>
+        </div>
+      </div>
+
+      @if (info.sessions.length === 0) {
+        <p style="color: #64748b; margin: 0">No active sessions recorded.</p>
+      } @else {
+        <div class="acct-table-wrap">
+          <table class="acct-table">
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>IP Address</th>
+                <th>Last Active</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (sess of info.sessions; track sess.id) {
+                <tr>
+                  <td>
+                    <strong>{{ sess.deviceLabel }}</strong>
+                    @if (sess.isCurrent) {
+                      <span class="acct-badge acct-badge--success" style="margin-left: 0.4rem">
+                        Current
+                      </span>
+                    }
+                  </td>
+                  <td>{{ sess.ipAddress }}</td>
+                  <td>{{ sess.lastUsedAt | date: 'short' }}</td>
+                  <td>
+                    <button
+                      type="button"
+                      class="auth-btn auth-btn--secondary"
+                      style="
+                        width: auto;
+                        min-height: 32px;
+                        padding: 0.25rem 0.65rem;
+                        font-size: 0.8rem;
+                      "
+                      [disabled]="revokingSessionId() === sess.id"
+                      (click)="revokeSession(sess.id)"
+                    >
+                      {{ revokingSessionId() === sess.id ? 'Revoking...' : 'Revoke' }}
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+
+    <div class="acct-card">
+      <h2 class="acct-card__title">Recent Security Activity</h2>
+      @if (info.recentActivity.length === 0) {
+        <p style="color: #64748b; margin: 0">No recent security events recorded.</p>
+      } @else {
+        <div class="acct-table-wrap">
+          <table class="acct-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Outcome</th>
+                <th>IP Address</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of info.recentActivity; track item.id) {
+                <tr>
+                  <td>{{ item.eventType }}</td>
+                  <td>
+                    <span
+                      class="acct-badge"
+                      [class.acct-badge--success]="item.outcome === 'success'"
+                      [class.acct-badge--danger]="item.outcome !== 'success'"
+                    >
+                      {{ item.outcome }}
+                    </span>
+                  </td>
+                  <td>{{ item.ipAddress }}</td>
+                  <td>{{ item.createdAt | date: 'short' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+
+    <div class="acct-card">
+      <h2 class="acct-card__title">Privacy &amp; Account Data Controls</h2>
+      <p class="acct-card__desc">
+        Download a safe JSON summary of your profile, saved addresses, orders, reviews, and active
+        sessions, or request account deactivation and PII anonymization (historical tax/order
+        ledgers remain retained as required for accounting and fraud integrity).
+      </p>
+      @if (privacyStatusMessage()) {
+        <div class="auth-alert auth-alert--success" role="status" style="margin-bottom: 0.85rem">
+          {{ privacyStatusMessage() }}
+        </div>
+      }
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+          [disabled]="exportingPrivacy()"
+          (click)="downloadPrivacyExport()"
+        >
+          {{ exportingPrivacy() ? 'Preparing Export...' : 'Download My Data (JSON)' }}
+        </button>
+        <button
+          type="button"
+          class="auth-btn"
+          style="width: auto; background: #991b1b"
+          (click)="confirmAnonymizeOpen.set(true)"
+        >
+          Anonymize &amp; Deactivate Account
+        </button>
+      </div>
+    </div>
+  }
+</app-account-shell>
+
+@if (confirmAnonymizeOpen()) {
+  <div
+    class="acct-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Confirm account anonymization"
+  >
+    <div class="acct-modal">
+      <h3 style="margin: 0 0 0.5rem">Anonymize &amp; deactivate account?</h3>
+      <p style="margin: 0 0 0.85rem; color: #475569; font-size: 0.9rem">
+        This disables your sign-in access, removes saved addresses, revokes all active sessions, and
+        anonymizes profile PII. Historical order, refund, invoice, and audit records are retained
+        without public reuse.
+      </p>
+      @if (anonymizeError()) {
+        <div class="auth-alert auth-alert--error" role="alert" style="margin-bottom: 0.75rem">
+          {{ anonymizeError() }}
+        </div>
+      }
+      <div style="display: grid; gap: 0.65rem; margin-bottom: 1rem">
+        <label style="font-size: 0.85rem; font-weight: 600">
+          Current Password (required)
+          <input
+            type="password"
+            class="auth-input"
+            [value]="anonymizePassword()"
+            (input)="anonymizePassword.set($any($event.target).value)"
+          />
+        </label>
+        <label style="font-size: 0.85rem; font-weight: 600">
+          Reason (optional)
+          <input
+            type="text"
+            class="auth-input"
+            [value]="anonymizeReason()"
+            (input)="anonymizeReason.set($any($event.target).value)"
+          />
+        </label>
+      </div>
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end">
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+          (click)="confirmAnonymizeOpen.set(false)"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="auth-btn"
+          style="width: auto; background: #991b1b"
+          [disabled]="anonymizing() || !anonymizePassword()"
+          (click)="submitAnonymization()"
+        >
+          {{ anonymizing() ? 'Processing...' : 'Confirm Anonymization' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (confirmLogoutAllOpen()) {
+  <div class="acct-modal-backdrop" role="dialog" aria-modal="true" aria-label="Confirm logout all">
+    <div class="acct-modal">
+      <h3 style="margin: 0 0 0.5rem">Sign out from all devices?</h3>
+      <p style="margin: 0 0 1.25rem; color: #475569; font-size: 0.92rem">
+        This immediately invalidates all refresh tokens across every browser and mobile session,
+        including this device.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end">
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+          (click)="confirmLogoutAllOpen.set(false)"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="auth-btn"
+          style="width: auto; background: #b91c1c"
+          [disabled]="loggingOutAll()"
+          (click)="confirmLogoutAll()"
+        >
+          {{ loggingOutAll() ? 'Signing out...' : 'Sign Out Everywhere' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,55 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.search-sidebar {
+  @include surface-card;
+  padding: $space-4;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: $space-3;
+    border-bottom: 1px solid $color-border-light;
+    margin-bottom: $space-4;
+  }
+
+  &__title {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+  }
+
+  &__clear {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-secondary;
+  }
+
+  &__groups {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+}
+
+.facet-group {
+  border-bottom: 1px solid $color-surface-muted;
+  padding-bottom: $space-4;
+
+  &__heading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text-secondary;
+    margin-bottom: $space-3;
+  }
+}
+
+.facet-check {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-xs;
+  cursor: pointer;
+}

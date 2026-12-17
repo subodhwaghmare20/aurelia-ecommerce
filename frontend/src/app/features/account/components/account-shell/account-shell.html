@@ -1,0 +1,95 @@
+<section class="acct-page" aria-label="Customer dashboard">
+  <div class="acct-container">
+    @if (loading() && !authService.user()) {
+      <div class="acct-skeleton" style="margin-bottom: 1.5rem"></div>
+    } @else if (authService.user(); as currentUser) {
+      <app-account-header [user]="currentUser" [summary]="summary()" />
+    }
+
+    <div class="acct-mobile-bar">
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+        aria-label="Open account navigation menu"
+        [attr.aria-expanded]="mobileDrawerOpen()"
+        (click)="mobileDrawerOpen.set(true)"
+      >
+        ☰ Account Menu
+      </button>
+    </div>
+
+    <div class="acct-layout">
+      <aside class="acct-sidebar-desktop" aria-label="Customer account sidebar">
+        <app-account-sidebar (logoutClicked)="confirmLogoutOpen.set(true)" />
+      </aside>
+
+      <div class="acct-main">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+
+  @if (mobileDrawerOpen()) {
+    <div
+      class="acct-drawer-backdrop"
+      role="presentation"
+      (click)="mobileDrawerOpen.set(false)"
+    ></div>
+    <div class="acct-drawer" role="dialog" aria-modal="true" aria-label="Mobile account menu">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 0.75rem;
+        "
+      >
+        <strong>My Account</strong>
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto; min-height: 36px; padding: 0.35rem 0.75rem"
+          aria-label="Close account navigation menu"
+          (click)="mobileDrawerOpen.set(false)"
+        >
+          Close
+        </button>
+      </div>
+      <app-account-sidebar
+        (navigateClicked)="mobileDrawerOpen.set(false)"
+        (logoutClicked)="mobileDrawerOpen.set(false); confirmLogoutOpen.set(true)"
+      />
+    </div>
+  }
+
+  @if (confirmLogoutOpen()) {
+    <div class="acct-modal-backdrop" role="dialog" aria-modal="true" aria-label="Confirm sign out">
+      <div class="acct-modal">
+        <h2 style="margin: 0 0 0.5rem; font-size: 1.2rem">Sign out of this device?</h2>
+        <p style="margin: 0 0 1.25rem; color: #475569; font-size: 0.92rem">
+          This revokes your active refresh session cookie on this browser.
+        </p>
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end">
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            (click)="confirmLogoutOpen.set(false)"
+          >
+            Stay Signed In
+          </button>
+          <button
+            type="button"
+            class="auth-btn"
+            style="width: auto; background: #b91c1c"
+            [disabled]="loggingOut()"
+            (click)="confirmLogout()"
+          >
+            {{ loggingOut() ? 'Signing out...' : 'Sign Out' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

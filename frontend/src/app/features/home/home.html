@@ -1,0 +1,40 @@
+<div class="home-storefront">
+  <app-hero-banner />
+
+  <app-category-section [apiCategories]="categories()" />
+
+  @if (isLoading()) {
+    <section class="container home-loading" aria-label="Loading storefront catalog">
+      <app-product-grid-skeleton [count]="4" />
+    </section>
+  } @else if (!hasAnyProducts()) {
+    <section class="container home-empty" aria-label="Empty catalog state">
+      <app-empty-state
+        title="Storefront catalog is currently empty"
+        message="Products will appear here as soon as items are published in the catalog."
+        actionLabel="Open Product Catalogue"
+        (actionClicked)="browseCatalog()"
+      />
+    </section>
+  } @else {
+    <app-deals-section [products]="deals()" />
+    <app-featured-products [apiProducts]="featured()" />
+    <app-trending-products [apiProducts]="trending()" />
+  }
+
+  <app-promotional-banners [liveCampaigns]="activePromotions()" />
+
+  @if (hasAnyProducts()) {
+    <app-best-sellers [apiProducts]="bestSellers()" />
+    <app-new-arrivals [apiProducts]="newArrivals()" />
+  }
+
+  @defer (on idle) {
+    <app-recently-viewed-section [limit]="4" />
+  } @placeholder {
+    <div class="container" aria-hidden="true"></div>
+  }
+  <app-brand-showcase [apiBrands]="brands()" />
+  <app-service-benefits />
+  <app-newsletter />
+</div>

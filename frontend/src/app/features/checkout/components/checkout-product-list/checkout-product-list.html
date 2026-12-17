@@ -1,0 +1,56 @@
+<div class="chk-items">
+  @for (item of items(); track item.itemId) {
+    <article class="chk-item" [class.chk-item--blocked]="!item.isAvailable">
+      <img
+        [src]="item.imageUrl || '/images/products/headphones.svg'"
+        [alt]="item.name"
+        class="chk-item__img"
+      />
+      <div class="chk-item__info">
+        <div class="chk-item__top">
+          <div>
+            <span class="chk-item__brand">{{ item.brandName }}</span>
+            <h4 class="chk-item__title">{{ item.name }}</h4>
+            <div class="chk-item__meta">
+              <span
+                >Qty: <strong>{{ item.quantity }}</strong></span
+              >
+              @if (item.sku) {
+                <span>SKU: {{ item.sku }}</span>
+              }
+              @for (attr of formatVariantAttributes(item.variantAttributes); track attr) {
+                <span>{{ attr }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="chk-item__amounts">
+            <strong>{{ formatCurrency(item.lineSubtotal) }}</strong>
+            <span class="chk-item__unit">
+              {{ formatCurrency(item.unitSellingPrice) }} / unit
+              @if (item.lineDiscount > 0) {
+                • Saved {{ formatCurrency(item.lineDiscount) }}
+              }
+            </span>
+          </div>
+        </div>
+
+        @if (item.priceChanged; as pc) {
+          <p class="cart-item__notice cart-item__notice--price" role="status">
+            Price updated from ₹{{ pc.previousUnitPrice }} to ₹{{ pc.currentUnitPrice }} per unit.
+          </p>
+        }
+
+        @if (item.stockAdjusted; as sa) {
+          <p class="cart-item__notice cart-item__notice--stock" role="status">{{ sa.reason }}</p>
+        }
+
+        @if (!item.isAvailable && item.unavailableReason) {
+          <p class="cart-item__notice cart-item__notice--error" role="alert">
+            {{ item.unavailableReason }}
+          </p>
+        }
+      </div>
+    </article>
+  }
+</div>

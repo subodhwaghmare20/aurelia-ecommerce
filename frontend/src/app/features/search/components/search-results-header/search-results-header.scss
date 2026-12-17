@@ -1,0 +1,100 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.search-header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-bottom: $space-5;
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    line-height: $line-height-tight;
+
+    @include respond-above($breakpoint-md) {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__count {
+    margin-top: $space-1;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  &__cats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__cats-label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+  }
+
+  &__cat-pill {
+    padding: 3px $space-3;
+    border-radius: $radius-full;
+    background-color: $color-surface;
+    border: 1px solid $color-border-light;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+  }
+
+  &__toolbar {
+    @include surface-card;
+    padding: $space-3 $space-4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+  }
+
+  &__filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-medium;
+    background-color: $color-surface-muted;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+
+    @include respond-above($breakpoint-lg) {
+      display: none;
+    }
+  }
+
+  &__filter-badge {
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding-inline: 4px;
+    border-radius: $radius-full;
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    font-size: 0.68rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__sort {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,5 @@
+<div class="product-grid catalog-grid">
+  @for (item of cardItems(); track item.id) {
+    <app-product-card [product]="item" />
+  }
+</div>

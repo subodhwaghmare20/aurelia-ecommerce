@@ -1,0 +1,113 @@
+<app-account-shell [summary]="summary()" [loading]="loading()">
+  @if (loading() && !summary()) {
+    <div class="acct-stats-grid">
+      @for (idx of [1, 2, 3, 4]; track idx) {
+        <div class="acct-skeleton"></div>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="acct-card">
+      <div class="auth-alert auth-alert--error" role="alert">{{ error() }}</div>
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto; margin-top: 1rem"
+        (click)="loadOverview()"
+      >
+        Retry
+      </button>
+    </div>
+  } @else if (summary(); as stats) {
+    <div class="acct-stats-grid">
+      <app-account-stat-card
+        label="Total Orders"
+        [value]="stats.totalOrders"
+        [moduleAvailable]="stats.modulesEnabled.orders"
+        unavailableLabel="Order history activates in Module 13"
+      />
+      <app-account-stat-card
+        label="Pending Orders"
+        [value]="stats.pendingOrders"
+        [moduleAvailable]="stats.modulesEnabled.orders"
+        unavailableLabel="Order tracking activates in Module 13"
+      />
+      <app-account-stat-card
+        label="Completed Orders"
+        [value]="stats.completedOrders"
+        [moduleAvailable]="stats.modulesEnabled.orders"
+        unavailableLabel="Order history activates in Module 13"
+      />
+      <app-account-stat-card
+        label="Wishlist Items"
+        [value]="stats.wishlistItems"
+        [moduleAvailable]="stats.modulesEnabled.wishlist"
+        unavailableLabel="Saved wishlist activates in Module 09"
+      />
+    </div>
+
+    <div class="acct-card">
+      <h2 class="acct-card__title">Profile &amp; Account Readiness</h2>
+      <p class="acct-card__desc">
+        Profile completion is currently at
+        <strong>{{ stats.profileCompletion.percentage }}%</strong>.
+      </p>
+
+      @if (stats.profileCompletion.missingFields.length > 0) {
+        <p style="margin: 0 0 1rem; color: #475569; font-size: 0.9rem">
+          Missing optional/verification items:
+          <strong>{{ stats.profileCompletion.missingFields.join(', ') }}</strong>
+        </p>
+      }
+
+      @if (authService.user(); as user) {
+        <div
+          style="
+            display: grid;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #334155;
+            margin-bottom: 1.25rem;
+          "
+        >
+          <div>
+            <strong>Preferred Language:</strong> {{ user.preferences.preferredLanguage }} |
+            <strong>Currency Display:</strong> {{ user.preferences.preferredCurrency }}
+          </div>
+          <div>
+            <strong>Last Sign In:</strong>
+            {{ user.lastLoginAt ? (user.lastLoginAt | date: 'medium') : 'Current session' }}
+          </div>
+        </div>
+      }
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+        <a routerLink="/account/profile" class="auth-btn" style="width: auto">Edit Profile</a>
+        <a routerLink="/account/security" class="auth-btn auth-btn--secondary" style="width: auto">
+          Security &amp; Sessions
+        </a>
+        <a
+          routerLink="/account/preferences"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+        >
+          Preferences
+        </a>
+        <a
+          routerLink="/account/notifications"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+        >
+          Notifications
+        </a>
+      </div>
+    </div>
+
+    <div class="acct-card">
+      <app-recently-viewed-section
+        title="Recently Viewed"
+        subtitle="Products you inspected most recently"
+        [limit]="4"
+      />
+    </div>
+  }
+</app-account-shell>

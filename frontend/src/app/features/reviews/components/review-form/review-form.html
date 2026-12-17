@@ -1,0 +1,121 @@
+<form class="rev-form" (ngSubmit)="onSubmit()">
+  @if (validationError(); as vErr) {
+    <div class="auth-alert auth-alert--error" role="alert">{{ vErr }}</div>
+  } @else if (serverError(); as sErr) {
+    <div class="auth-alert auth-alert--error" role="alert">{{ sErr }}</div>
+  }
+
+  <div class="rev-form__group">
+    <span class="rev-form__label">Overall Rating *</span>
+    <div class="rev-star-picker" role="radiogroup" aria-label="Select star rating">
+      @for (star of stars; track star) {
+        <button
+          type="button"
+          class="rev-star-btn"
+          [class.is-active]="rating() >= star"
+          [attr.aria-checked]="rating() === star"
+          role="radio"
+          [attr.aria-label]="star + ' star' + (star > 1 ? 's' : '')"
+          (click)="rating.set(star)"
+        >
+          ★
+        </button>
+      }
+      <span class="rev-star-picker__value">{{ rating() }} / 5</span>
+    </div>
+  </div>
+
+  <div class="rev-form__group">
+    <label for="rev-title-input" class="rev-form__label"
+      >Review Title (optional, max 120 chars)</label
+    >
+    <input
+      id="rev-title-input"
+      name="title"
+      type="text"
+      maxlength="120"
+      placeholder="Summarize your experience..."
+      [ngModel]="title()"
+      (ngModelChange)="title.set($event)"
+    />
+  </div>
+
+  <div class="rev-form__group">
+    <label for="rev-desc-input" class="rev-form__label">
+      Detailed Review * (20–2000 characters)
+    </label>
+    <textarea
+      id="rev-desc-input"
+      name="description"
+      rows="4"
+      maxlength="2000"
+      placeholder="Share what you liked, build quality, fit, performance..."
+      [ngModel]="description()"
+      (ngModelChange)="description.set($event)"
+    ></textarea>
+    <small class="rev-form__hint">{{ description().trim().length }} / 2000 characters</small>
+  </div>
+
+  <div class="rev-form__group">
+    <label for="rev-images-input" class="rev-form__label">
+      Add Photos (JPG, PNG, WebP · max 5 photos, 2 MB each)
+    </label>
+    <input
+      id="rev-images-input"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      multiple
+      (change)="onFilesSelected($event)"
+    />
+
+    @if (retainedImages().length > 0 || pendingPreviews().length > 0) {
+      <div class="rev-previews">
+        @for (img of retainedImages(); track img.storageKey) {
+          <div class="rev-preview-item">
+            <img [src]="reviewService.resolveMediaUrl(img.url)" [alt]="img.alt" />
+            <button
+              type="button"
+              class="rev-preview-item__remove"
+              aria-label="Remove existing photo"
+              (click)="removeExistingImage(img.storageKey)"
+            >
+              ×
+            </button>
+          </div>
+        }
+        @for (item of pendingPreviews(); track item.id) {
+          <div class="rev-preview-item">
+            @if (item.previewUrl) {
+              <img [src]="item.previewUrl" [alt]="item.file.name" />
+            } @else {
+              <span>{{ item.file.name }}</span>
+            }
+            <button
+              type="button"
+              class="rev-preview-item__remove"
+              aria-label="Remove photo"
+              (click)="removePendingFile(item.id)"
+            >
+              ×
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="rev-form__actions">
+    <button type="submit" class="auth-btn" style="width: auto" [disabled]="submitting()">
+      {{ submitting() ? 'Saving...' : submitLabel() }}
+    </button>
+    <button
+      type="button"
+      class="auth-btn auth-btn--secondary"
+      style="width: auto"
+      [disabled]="submitting()"
+      (click)="cancelled.emit()"
+    >
+      Cancel
+    </button>
+  </div>
+</form>

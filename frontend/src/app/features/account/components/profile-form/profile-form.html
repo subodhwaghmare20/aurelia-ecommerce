@@ -1,0 +1,147 @@
+<div class="acct-card">
+  <h2 class="acct-card__title">Personal Information</h2>
+  <p class="acct-card__desc">
+    Update your name, contact details, and optional profile metadata. Changing your email or mobile
+    requires re-verification.
+  </p>
+
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    @if (serverError()) {
+      <div class="auth-alert auth-alert--error" role="alert">{{ serverError() }}</div>
+    }
+    @if (successMessage()) {
+      <div class="auth-alert auth-alert--success" role="status">{{ successMessage() }}</div>
+    }
+    @if (verificationNotice()) {
+      <div class="auth-alert auth-alert--info" role="status">{{ verificationNotice() }}</div>
+    }
+
+    <div class="auth-row-2">
+      <div class="auth-field">
+        <label class="auth-field__label" for="prof-first-name">
+          First Name <span class="auth-field__req" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="prof-first-name"
+          type="text"
+          class="auth-input"
+          [class.auth-input--invalid]="
+            form.controls.firstName.invalid && form.controls.firstName.touched
+          "
+          formControlName="firstName"
+        />
+        <div class="auth-field__errors" aria-live="polite">
+          @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
+            <span>Enter 2 to 80 characters.</span>
+          }
+        </div>
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-field__label" for="prof-last-name">
+          Last Name <span class="auth-field__req" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="prof-last-name"
+          type="text"
+          class="auth-input"
+          [class.auth-input--invalid]="
+            form.controls.lastName.invalid && form.controls.lastName.touched
+          "
+          formControlName="lastName"
+        />
+        <div class="auth-field__errors" aria-live="polite">
+          @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+            <span>Enter 2 to 80 characters.</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="prof-email">
+        Email Address <span class="auth-field__req" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="prof-email"
+        type="email"
+        class="auth-input"
+        [class.auth-input--invalid]="form.controls.email.invalid && form.controls.email.touched"
+        formControlName="email"
+      />
+      <div class="auth-field__errors" aria-live="polite">
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span>Enter a valid email address.</span>
+        }
+      </div>
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="prof-mobile">
+        Mobile Number <span class="auth-field__req" aria-hidden="true">*</span>
+      </label>
+      <div style="display: grid; gap: 0.65rem; grid-template-columns: 150px minmax(0, 1fr)">
+        <select aria-label="Country dialing code" class="auth-input" formControlName="countryCode">
+          @for (item of countryCodes; track item.code) {
+            <option [value]="item.code">{{ item.label }}</option>
+          }
+        </select>
+        <input
+          id="prof-mobile"
+          type="tel"
+          class="auth-input"
+          [class.auth-input--invalid]="
+            (form.controls.mobileDigits.invalid || hasMobileLengthError) &&
+            form.controls.mobileDigits.touched
+          "
+          formControlName="mobileDigits"
+          placeholder="9876543210"
+        />
+      </div>
+      <div class="auth-field__errors" aria-live="polite">
+        @if (
+          form.controls.mobileDigits.touched &&
+          (form.controls.mobileDigits.invalid || hasMobileLengthError)
+        ) {
+          <span>Enter a valid mobile number for the selected country code.</span>
+        }
+      </div>
+    </div>
+
+    <div class="auth-row-2">
+      <div class="auth-field">
+        <label class="auth-field__label" for="prof-dob">Date of Birth (optional)</label>
+        <input id="prof-dob" type="date" class="auth-input" formControlName="dateOfBirth" />
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-field__label" for="prof-gender">Gender (optional)</label>
+        <select id="prof-gender" class="auth-input" formControlName="gender">
+          <option value="">Not specified</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="non_binary">Non-binary</option>
+          <option value="prefer_not_to_say">Prefer not to say</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="auth-field">
+      <span class="auth-field__label">Member Since (read-only)</span>
+      <p style="margin: 0.2rem 0 0; color: #475569; font-size: 0.92rem">
+        {{ user().createdAt | date: 'mediumDate' }}
+      </p>
+    </div>
+
+    <div>
+      <button
+        type="submit"
+        class="auth-btn"
+        style="width: auto; min-width: 170px"
+        [disabled]="saving() || form.invalid || hasMobileLengthError || form.pristine"
+      >
+        {{ saving() ? 'Saving changes...' : 'Save Profile' }}
+      </button>
+    </div>
+  </form>
+</div>

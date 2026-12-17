@@ -1,0 +1,49 @@
+.search-page {
+  background: var(--color-bg-subtle, #f8fafc);
+  min-height: 70vh;
+  padding: 1.25rem 0 3.5rem;
+
+  &__container {
+    margin: 0 auto;
+    max-width: var(--container-max, 1320px);
+    padding: 0 1.25rem;
+  }
+
+  &__breadcrumb {
+    margin-bottom: 1rem;
+  }
+
+  &__layout {
+    align-items: flex-start;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    margin-top: 1.25rem;
+  }
+
+  &__sidebar {
+    display: none;
+  }
+
+  &__main {
+    min-width: 0;
+  }
+
+  &__pagination {
+    margin-top: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .search-page {
+    &__layout {
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    &__sidebar {
+      display: block;
+      position: sticky;
+      top: 5.5rem;
+    }
+  }
+}

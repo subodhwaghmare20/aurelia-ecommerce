@@ -1,0 +1,40 @@
+@if (isAdminRoute()) {
+  <router-outlet />
+} @else {
+  <div class="app-shell">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <app-announcement-bar />
+    <app-header />
+
+    <main id="main-content" class="app-shell__main" tabindex="-1">
+      <router-outlet />
+    </main>
+
+    <app-footer />
+
+    @if (previewService.toastMessage(); as toast) {
+      <div class="preview-toast" role="status" aria-live="polite">
+        <p class="preview-toast__text">{{ toast }}</p>
+        <button
+          type="button"
+          class="preview-toast__close"
+          aria-label="Dismiss notification"
+          (click)="previewService.dismissToast()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    }
+  </div>
+}

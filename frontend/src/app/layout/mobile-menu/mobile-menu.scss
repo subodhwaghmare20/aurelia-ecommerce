@@ -1,0 +1,129 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: $z-drawer;
+  display: flex;
+
+  @include respond-above($breakpoint-lg) {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgb(15 23 42 / 0.5);
+  }
+
+  &__panel {
+    position: relative;
+    z-index: 1;
+    width: min(86vw, 340px);
+    height: 100%;
+    background-color: $color-surface;
+    box-shadow: $shadow-lg;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-4;
+    border-bottom: 1px solid $color-border-light;
+  }
+
+  &__title {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-light;
+
+    &:hover {
+      background-color: $color-surface-muted;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__list {
+    padding: $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__item {
+    border-bottom: 1px solid $color-surface-muted;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__link {
+    display: block;
+    flex: 1;
+    padding: $space-3 $space-2;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+
+    &--active {
+      color: $color-secondary;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  &__expand {
+    padding: $space-2;
+    border-radius: $radius-sm;
+    color: $color-text-secondary;
+
+    &:hover {
+      background-color: $color-surface-muted;
+    }
+  }
+
+  &__chevron--open {
+    transform: rotate(180deg);
+  }
+
+  &__sublist {
+    padding-left: $space-4;
+    padding-bottom: $space-2;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__sublink {
+    display: block;
+    padding: $space-2;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    border-radius: $radius-sm;
+
+    &:hover {
+      background-color: $color-surface-muted;
+      color: $color-text-primary;
+    }
+  }
+}

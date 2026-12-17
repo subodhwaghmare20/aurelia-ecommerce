@@ -1,0 +1,79 @@
+<article class="wish-card">
+  @if (entry().product; as product) {
+    <div>
+      <a [routerLink]="['/products', product.slug]" class="wish-card__media">
+        <img
+          [src]="product.mainImage.url || '/images/products/headphones.svg'"
+          [alt]="product.name"
+          class="wish-card__img"
+        />
+      </a>
+
+      <span class="wish-card__brand">{{ product.brand.name }}</span>
+      <a [routerLink]="['/products', product.slug]" class="wish-card__title">{{ product.name }}</a>
+
+      <app-price-display
+        [currentPrice]="product.pricing.sellingPrice"
+        [originalPrice]="product.pricing.originalPrice"
+        [discountPercentage]="product.pricing.discountPercentage"
+      />
+
+      <div style="margin-top: 0.5rem">
+        <app-offer-badge
+          [label]="
+            product.availability === 'in_stock'
+              ? 'In Stock'
+              : product.availability === 'limited_stock'
+                ? 'Limited Stock'
+                : 'Out of Stock'
+          "
+          [variant]="product.availability === 'out_of_stock' ? 'stock-low' : 'stock-ok'"
+        />
+      </div>
+    </div>
+
+    <div class="wish-card__actions">
+      <button
+        type="button"
+        class="auth-btn"
+        style="min-height: 38px; padding: 0.45rem 0.75rem; font-size: 0.85rem"
+        [disabled]="product.availability === 'out_of_stock' || pending() || isMovingToCart()"
+        (click)="onMoveToCart()"
+      >
+        {{ isMovingToCart() ? 'Moving to Cart...' : 'Move to Cart' }}
+      </button>
+
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="min-height: 36px; padding: 0.4rem 0.75rem; font-size: 0.84rem"
+        [disabled]="pending()"
+        (click)="removeClicked.emit(entry())"
+      >
+        {{ pending() ? 'Removing...' : 'Remove from Wishlist' }}
+      </button>
+    </div>
+  } @else {
+    <div>
+      <span class="acct-badge acct-badge--warning">Unavailable</span>
+      <h3 style="margin: 0.6rem 0 0.35rem; font-size: 0.96rem; color: #0f172a">
+        Product No Longer Available
+      </h3>
+      <p style="margin: 0; font-size: 0.84rem; color: #64748b">
+        {{ entry().unavailableReason || 'This product was discontinued or removed.' }}
+      </p>
+    </div>
+
+    <div class="wish-card__actions">
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="min-height: 36px; padding: 0.4rem 0.75rem; font-size: 0.84rem"
+        [disabled]="pending()"
+        (click)="removeClicked.emit(entry())"
+      >
+        {{ pending() ? 'Removing...' : 'Remove Unavailable Item' }}
+      </button>
+    </div>
+  }
+</article>

@@ -1,0 +1,76 @@
+<div class="cmp-table-wrap">
+  <table class="cmp-table" aria-label="Product specification comparison table">
+    <thead>
+      <tr>
+        <th scope="col">Product Overview</th>
+        @for (product of data().products; track product.id) {
+          <th scope="col">
+            <app-comparison-product-card
+              [product]="product"
+              (removeClicked)="removeClicked.emit($event)"
+            />
+          </th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (row of coreRows(); track row.key) {
+        <tr [class.cmp-row--diff]="highlightDifferences() && row.hasDifference">
+          <th scope="row">{{ row.label }}</th>
+          @for (cell of row.values; track cell.productId) {
+            <td>
+              <span [class.cmp-missing]="cell.missing">{{ cell.display }}</span>
+            </td>
+          }
+        </tr>
+      }
+
+      @if (filteredSpecRows().length > 0) {
+        <tr>
+          <th
+            [attr.colspan]="data().products.length + 1"
+            style="
+              background: #f1f5f9;
+              color: #0f172a;
+              font-size: 0.85rem;
+              text-transform: uppercase;
+            "
+          >
+            Technical Specifications
+          </th>
+        </tr>
+      }
+
+      @for (spec of filteredSpecRows(); track spec.key) {
+        <tr [class.cmp-row--diff]="highlightDifferences() && spec.hasDifference">
+          <th scope="row">
+            {{ spec.label }}
+            @if (spec.group && spec.group !== 'General') {
+              <div style="font-size: 0.72rem; color: #64748b; font-weight: 500">
+                {{ spec.group }}
+              </div>
+            }
+          </th>
+          @for (product of data().products; track product.id) {
+            <td>
+              @if (spec.valuesByProductId[product.id]; as val) {
+                <span>{{ val }}</span>
+              } @else {
+                <span class="cmp-missing">Not specified</span>
+              }
+            </td>
+          }
+        </tr>
+      }
+
+      @if (!hasAnyVisibleRows()) {
+        <tr>
+          <td [attr.colspan]="data().products.length + 1" style="text-align: center; padding: 2rem">
+            All compared attributes are identical across the selected products.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

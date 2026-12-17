@@ -1,0 +1,40 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.error-box {
+  background-color: $color-error-bg;
+  border: 1px solid rgb(185 28 28 / 0.25);
+  border-radius: $radius-lg;
+  padding: $space-6;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+
+  &__title {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $color-error;
+  }
+
+  &__message {
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    max-width: 46ch;
+  }
+
+  &__btn {
+    margin-top: $space-2;
+    padding: $space-2 $space-4;
+    border-radius: $radius-md;
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

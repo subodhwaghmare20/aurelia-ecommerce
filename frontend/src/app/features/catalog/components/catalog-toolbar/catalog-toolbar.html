@@ -1,0 +1,43 @@
+<div class="catalog-toolbar">
+  <div class="catalog-toolbar__left">
+    <button type="button" class="catalog-toolbar__filter-btn" (click)="openMobileFilters.emit()">
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3 4.5h18M6.75 12h10.5M10.5 19.5h3"
+        />
+      </svg>
+      <span>Filters</span>
+      @if (activeFilterCount() > 0) {
+        <span class="catalog-toolbar__filter-count">{{ activeFilterCount() }}</span>
+      }
+    </button>
+
+    <p class="catalog-toolbar__count">{{ countSummary() }}</p>
+  </div>
+
+  <div class="catalog-toolbar__sort">
+    <label for="catalog-sort-select" class="catalog-toolbar__sort-label">Sort by</label>
+    <select
+      id="catalog-sort-select"
+      class="catalog-toolbar__select"
+      [value]="currentSort()"
+      (change)="onSortSelect($event)"
+    >
+      @for (option of sortOptions; track option.value) {
+        <option [value]="option.value" [selected]="option.value === currentSort()">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Books category illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf8f2" />
+      <stop offset="100%" stop-color="#ede8da" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="114" y="106" width="136" height="176" rx="10" fill="#1e293b" />
+      <rect x="128" y="106" width="122" height="176" rx="6" fill="#334155" />
+      <rect x="148" y="138" width="82" height="12" rx="4" fill="#fbbf24" />
+      <rect x="148" y="162" width="60" height="8" rx="4" fill="#cbd5e1" />
+      <rect x="150" y="120" width="136" height="174" rx="10" fill="#b45309" opacity="0.92" />
+      <rect x="164" y="120" width="122" height="174" rx="6" fill="#d97706" />
+      <rect x="186" y="156" width="78" height="14" rx="4" fill="#ffffff" />
+      <rect x="186" y="182" width="54" height="8" rx="4" fill="#fef3c7" />
+</svg>

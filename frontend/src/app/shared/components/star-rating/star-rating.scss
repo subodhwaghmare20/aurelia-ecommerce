@@ -1,0 +1,32 @@
+@use 'styles/variables' as *;
+
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $font-size-xs;
+
+  &__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+  }
+
+  &__star {
+    color: $color-border-medium;
+
+    &--filled {
+      color: #d97706;
+    }
+  }
+
+  &__score {
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-left: 2px;
+  }
+
+  &__count {
+    color: $color-text-muted;
+  }
+}

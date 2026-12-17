@@ -1,0 +1,81 @@
+<article
+  class="addr-card"
+  [class.addr-card--selected]="selectable() && selected()"
+  [class.addr-card--default]="address().isDefault"
+>
+  <div class="addr-card__head">
+    <div class="addr-card__badges">
+      <span class="addr-type-pill">{{ address().addressType }}</span>
+      @if (address().isDefault) {
+        <span class="acct-badge acct-badge--success">Default Delivery</span>
+      }
+      @if (selectable() && selected()) {
+        <span class="addr-selected-pill">Selected</span>
+      }
+    </div>
+
+    @if (selectable()) {
+      <button
+        type="button"
+        class="auth-btn"
+        [class.auth-btn--secondary]="selected()"
+        style="width: auto; min-height: 34px; padding: 0.3rem 0.75rem; font-size: 0.82rem"
+        [disabled]="busy()"
+        (click)="selectClicked.emit(address())"
+      >
+        {{ selected() ? 'Delivering Here ✓' : 'Deliver Here' }}
+      </button>
+    }
+  </div>
+
+  <div class="addr-card__body">
+    <strong class="addr-card__name">{{ address().fullName }}</strong>
+    <p class="addr-card__line">
+      {{ address().addressLine1 }}, {{ address().addressLine2 }}
+      @if (address().landmark) {
+        <span>(Near {{ address().landmark }})</span>
+      }
+    </p>
+    <p class="addr-card__line">
+      {{ address().city }}, {{ address().state }} {{ address().postalCode }},
+      {{ address().country }}
+    </p>
+    <p class="addr-card__phone">
+      Mobile: <strong>{{ address().mobile }}</strong>
+      @if (address().alternateMobile) {
+        <span> • Alt: {{ address().alternateMobile }}</span>
+      }
+    </p>
+  </div>
+
+  <div class="addr-card__actions">
+    <button
+      type="button"
+      class="cart-link-btn"
+      [disabled]="busy()"
+      (click)="editClicked.emit(address())"
+    >
+      Edit
+    </button>
+
+    @if (!address().isDefault) {
+      <button
+        type="button"
+        class="cart-link-btn"
+        [disabled]="busy()"
+        (click)="setDefaultClicked.emit(address())"
+      >
+        Set as Default
+      </button>
+    }
+
+    <button
+      type="button"
+      class="cart-link-btn cart-link-btn--danger"
+      [disabled]="busy()"
+      (click)="deleteClicked.emit(address())"
+    >
+      Delete
+    </button>
+  </div>
+</article>

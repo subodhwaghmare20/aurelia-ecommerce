@@ -1,0 +1,28 @@
+@use 'styles/variables' as *;
+
+.product-price {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4;
+  background-color: $color-surface-muted;
+  border-radius: $radius-md;
+  border: 1px solid $color-border-light;
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+    font-size: $font-size-xs;
+  }
+
+  &__savings {
+    font-weight: $font-weight-semibold;
+    color: $color-success;
+  }
+
+  &__tax {
+    color: $color-text-secondary;
+  }
+}

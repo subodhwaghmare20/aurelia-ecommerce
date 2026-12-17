@@ -1,0 +1,34 @@
+<div class="rev-summary">
+  <div class="rev-summary__score-col">
+    @if (summary().totalReviews > 0) {
+      <p class="rev-summary__big">{{ summary().averageRating.toFixed(1) }}<span>/5</span></p>
+      <app-star-rating [rating]="summary().averageRating" [reviewCount]="summary().totalReviews" />
+      <p class="rev-summary__meta">
+        Based on {{ summary().totalReviews }} approved review(s) ·
+        {{ summary().verifiedReviewsCount }} verified purchase(s)
+      </p>
+    } @else {
+      <p class="rev-summary__empty-score">No Reviews Yet</p>
+      <p class="rev-summary__meta">
+        Be the first verified buyer to share feedback on {{ productName() }}.
+      </p>
+    }
+  </div>
+
+  <div class="rev-summary__bars" role="group" aria-label="Filter reviews by star rating">
+    @for (row of starRows(); track row.star) {
+      <button
+        type="button"
+        class="rev-bar-row"
+        [class.is-active]="selectedStar() === row.star"
+        (click)="onStarClick(row.star)"
+      >
+        <span class="rev-bar-row__label">{{ row.star }} ★</span>
+        <span class="rev-bar-row__track" aria-hidden="true">
+          <span class="rev-bar-row__fill" [style.width.%]="row.percentage"></span>
+        </span>
+        <span class="rev-bar-row__count">{{ row.percentage }}% ({{ row.count }})</span>
+      </button>
+    }
+  </div>
+</div>

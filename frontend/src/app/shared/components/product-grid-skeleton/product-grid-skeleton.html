@@ -1,0 +1,13 @@
+<div class="product-grid" aria-busy="true" aria-label="Loading products">
+  @for (item of placeholders(); track item) {
+    <div class="skeleton-card">
+      <div class="skeleton-card__media"></div>
+      <div class="skeleton-card__body">
+        <div class="skeleton-card__line skeleton-card__line--sm"></div>
+        <div class="skeleton-card__line skeleton-card__line--lg"></div>
+        <div class="skeleton-card__line skeleton-card__line--md"></div>
+        <div class="skeleton-card__btn"></div>
+      </div>
+    </div>
+  }
+</div>

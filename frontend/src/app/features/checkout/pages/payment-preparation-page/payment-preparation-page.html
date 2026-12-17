@@ -1,0 +1,109 @@
+@if (activeSession(); as session) {
+  <section class="chk-panel" aria-labelledby="step-payment-heading">
+    <div class="chk-panel__head">
+      <div>
+        <span class="acct-badge acct-badge--success">
+          Payment Preparation Ready • {{ session.checkoutReference }}
+        </span>
+        <h2 id="step-payment-heading" class="chk-panel__title" style="margin-top: 0.5rem">
+          4. Payment Preparation Summary
+        </h2>
+        <p class="chk-panel__sub">
+          All addresses, shipping charges, product prices, and stock validations are verified.
+          Payment gateway integration activates in Module 12.
+        </p>
+      </div>
+    </div>
+
+    <div class="chk-prep-status">
+      <div>
+        <strong>Payment Preparation Status:</strong>
+        <span>
+          {{
+            session.paymentPreparationStatus === 'ready_for_module_12'
+              ? 'Ready for Payment Gateway Handoff (Module 12 Pending)'
+              : 'Review Required'
+          }}
+        </span>
+      </div>
+      <div>
+        <strong>Final Calculated Payable:</strong>
+        <span style="font-size: 1.15rem; font-weight: 700; color: #0f172a">
+          {{ formatCurrency(session.summary.totalPayable) }}
+        </span>
+      </div>
+      <div>
+        <strong>Session Expires:</strong>
+        <span>{{ session.expiresAt | date: 'medium' }}</span>
+      </div>
+    </div>
+
+    <div class="chk-review-cards" style="margin-top: 1rem">
+      @if (session.selectedAddress; as addr) {
+        <div class="chk-info-box">
+          <span class="chk-info-box__label">Confirmed Delivery Address</span>
+          <strong>{{ addr.fullName }}</strong>
+          <p>{{ addr.addressLine1 }}, {{ addr.addressLine2 }}</p>
+          <p>{{ addr.city }}, {{ addr.state }} {{ addr.postalCode }}, {{ addr.country }}</p>
+          <p>Mobile: {{ addr.mobile }}</p>
+        </div>
+      }
+
+      @if (session.selectedShippingOption; as ship) {
+        <div class="chk-info-box">
+          <span class="chk-info-box__label">Confirmed Shipping Method</span>
+          <strong>{{ ship.name }}</strong>
+          <p>{{ ship.estimatedDeliveryWindow }}</p>
+          <p>
+            Shipping:
+            <strong>{{ ship.charge === 0 ? 'Free' : formatCurrency(ship.charge) }}</strong>
+          </p>
+        </div>
+      }
+    </div>
+
+    <h3 style="margin: 1.25rem 0 0.75rem; font-size: 1rem; color: #0f172a">
+      Verified Items ({{ session.items.length }})
+    </h3>
+    <app-checkout-product-list [items]="session.items" />
+
+    @if (paymentBoundaryNotice()) {
+      <div class="chk-boundary-notice" role="status">
+        <strong>Payment Gateway Not Enabled Yet (Module 12 Boundary)</strong>
+        <p>
+          Checkout session <code>{{ session.checkoutReference }}</code> is verified for
+          <strong>{{ formatCurrency(session.summary.totalPayable) }}</strong>, and no payment has
+          been collected, no card/bank credentials were requested, and no inventory has been
+          deducted. Real payment authorization &amp; order placement will activate in Modules 12 and
+          13.
+        </p>
+      </div>
+    }
+
+    <div class="chk-panel__footer">
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+        (click)="backClicked.emit()"
+      >
+        ← Back to Order Review
+      </button>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+        <a routerLink="/cart" class="auth-btn auth-btn--secondary" style="width: auto">
+          Modify Cart
+        </a>
+        <button
+          type="button"
+          class="auth-btn"
+          style="width: auto"
+          [disabled]="session.paymentPreparationStatus !== 'ready_for_module_12'"
+          (click)="onContinueToPayment()"
+        >
+          Continue to Payment
+        </button>
+      </div>
+    </div>
+  </section>
+}

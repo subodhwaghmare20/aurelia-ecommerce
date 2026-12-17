@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Ultrabook Pro Laptop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e5e7eb" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#111827" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="76" y="102" width="248" height="156" rx="12" fill="#1e293b" />
+      <rect x="88" y="114" width="224" height="132" rx="6" fill="#0f172a" />
+      <rect x="106" y="132" width="110" height="14" rx="4" fill="#38bdf8" opacity="0.85" />
+      <rect x="106" y="158" width="180" height="10" rx="4" fill="#475569" />
+      <rect x="106" y="178" width="140" height="10" rx="4" fill="#475569" />
+      <path d="M54 262 H346 L330 284 H70 Z" fill="#94a3b8" />
+</svg>

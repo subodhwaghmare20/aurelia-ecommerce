@@ -1,0 +1,81 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.details-page {
+  padding-block: $space-6 $space-12;
+}
+
+.details-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+  align-items: start;
+
+  @include respond-above($breakpoint-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: $space-10;
+  }
+
+  &__gallery {
+    @include respond-above($breakpoint-lg) {
+      position: sticky;
+      top: 8.5rem;
+    }
+  }
+}
+
+.details-sections {
+  margin-top: $space-10;
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+}
+
+.details-skeleton {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+
+  @include respond-above($breakpoint-lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__gallery {
+    aspect-ratio: 1 / 1;
+    border-radius: $radius-lg;
+    background-color: $color-surface-muted;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__line,
+  &__block {
+    border-radius: $radius-md;
+    background-color: $color-surface-muted;
+  }
+
+  &__line {
+    height: 1.25rem;
+
+    &--sm {
+      width: 35%;
+    }
+
+    &--md {
+      width: 65%;
+    }
+
+    &--lg {
+      width: 90%;
+      height: 2rem;
+    }
+  }
+
+  &__block {
+    height: 10rem;
+  }
+}

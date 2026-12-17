@@ -1,0 +1,97 @@
+<app-account-shell [loading]="paymentService.isLoading()">
+  <div class="acct-card">
+    <h2 class="acct-card__title">Payment History</h2>
+    <p class="acct-card__desc">
+      Review your verified payment transactions, gateway references, and statuses.
+    </p>
+
+    @if (paymentService.errorMessage(); as error) {
+      <div class="auth-alert auth-alert--error" role="alert" style="margin-bottom: 1rem">
+        {{ error }}
+      </div>
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+        (click)="loadPage(1)"
+      >
+        Retry
+      </button>
+    } @else if (paymentService.isLoading() && paymentService.historyItems().length === 0) {
+      <div class="acct-skeleton" style="height: 180px"></div>
+    } @else if (paymentService.historyItems().length === 0) {
+      <div style="text-align: center; padding: 2rem 1rem">
+        <p style="margin: 0 0 1rem; color: #475569">No payment transactions recorded yet.</p>
+        <a routerLink="/products" class="auth-btn" style="width: auto">Browse Catalog</a>
+      </div>
+    } @else {
+      <div style="display: flex; flex-direction: column; gap: 0.85rem">
+        @for (item of paymentService.historyItems(); track item.id) {
+          <article class="chk-info-box" style="background: #ffffff">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 0.75rem;
+                flex-wrap: wrap;
+              "
+            >
+              <div>
+                <strong>{{ item.paymentReference }}</strong>
+                <div style="font-size: 0.82rem; color: #475569; margin-top: 0.2rem">
+                  Checkout: {{ item.checkoutReference }} • {{ item.provider.toUpperCase() }} ({{
+                    item.environment
+                  }})
+                </div>
+                <div style="font-size: 0.8rem; color: #64748b">
+                  {{ item.createdAt | date: 'medium' }}
+                </div>
+              </div>
+
+              <div style="text-align: right">
+                <strong style="font-size: 1.05rem; color: #0f172a">
+                  {{ formatAmount(item.amount) }} {{ item.currency }}
+                </strong>
+                <div style="margin-top: 0.25rem">
+                  <span
+                    class="acct-badge"
+                    [class.acct-badge--success]="item.status === 'captured'"
+                    [class.acct-badge--warning]="
+                      item.status === 'pending' ||
+                      item.status === 'authorized' ||
+                      item.status === 'cancelled'
+                    "
+                    [class.acct-badge--danger]="
+                      item.status === 'failed' || item.status === 'expired'
+                    "
+                  >
+                    {{ item.status }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            @if (item.failureReason) {
+              <p style="margin: 0.5rem 0 0; font-size: 0.83rem; color: #b91c1c">
+                {{ item.failureReason }}
+              </p>
+            }
+
+            @if (item.refunds.length > 0) {
+              <p style="margin: 0.45rem 0 0; font-size: 0.83rem; color: #1d4ed8">
+                Refunds recorded: {{ item.refunds.length }}
+              </p>
+            }
+          </article>
+        }
+      </div>
+
+      @if (paymentService.historyPagination(); as pg) {
+        <div style="margin-top: 1.25rem">
+          <app-catalog-pagination [pagination]="pg" (pageChanged)="loadPage($event)" />
+        </div>
+      }
+    }
+  </div>
+</app-account-shell>

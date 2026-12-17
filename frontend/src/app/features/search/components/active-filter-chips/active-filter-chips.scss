@@ -1,0 +1,47 @@
+@use 'styles/variables' as *;
+
+.active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-4;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__clear {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-secondary;
+    padding: 4px $space-2;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 4px $space-3;
+  border-radius: $radius-full;
+  background-color: $color-surface;
+  border: 1px solid $color-border-medium;
+  font-size: $font-size-xs;
+  color: $color-text-primary;
+
+  &:hover {
+    border-color: $color-error;
+  }
+
+  &__x {
+    font-weight: $font-weight-bold;
+    color: $color-text-muted;
+  }
+}

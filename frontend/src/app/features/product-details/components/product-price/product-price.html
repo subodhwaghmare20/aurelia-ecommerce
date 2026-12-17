@@ -1,0 +1,10 @@
+<div class="product-price">
+  <app-price-display [currentPrice]="sellingPrice()" [originalPrice]="originalPrice()" size="lg" />
+
+  <div class="product-price__meta">
+    @if (savingsAmount(); as savings) {
+      <span class="product-price__savings">You save {{ savings }}</span>
+    }
+    <span class="product-price__tax">{{ taxNote() }} · {{ currency() }}</span>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+@use 'variables' as *;
+
+@mixin respond-above($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin respond-below($breakpoint) {
+  @media (max-width: ($breakpoint - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: $container-padding-x;
+
+  @include respond-above($breakpoint-lg) {
+    padding-inline: $container-padding-x-lg;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $color-border-focus;
+  outline-offset: 2px;
+}
+
+@mixin surface-card {
+  background-color: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+}

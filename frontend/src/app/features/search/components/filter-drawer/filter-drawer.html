@@ -1,0 +1,75 @@
+@if (isOpen()) {
+  <div
+    class="mobile-filter-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile search filters"
+    (keydown.escape)="closeDrawer.emit()"
+  >
+    <button
+      type="button"
+      class="mobile-filter-drawer__backdrop"
+      aria-label="Close filter drawer"
+      (click)="closeDrawer.emit()"
+    ></button>
+
+    <div class="mobile-filter-drawer__panel">
+      <div class="mobile-filter-drawer__header">
+        <span class="mobile-filter-drawer__title">
+          Filters
+          @if (activeFilterCount() > 0) {
+            ({{ activeFilterCount() }})
+          }
+        </span>
+        <button
+          type="button"
+          class="mobile-filter-drawer__close"
+          aria-label="Close filters"
+          (click)="closeDrawer.emit()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-filter-drawer__body">
+        <app-filter-sidebar
+          [categoryTree]="categoryTree()"
+          [brands]="brands()"
+          [facets]="facets()"
+          [state]="state()"
+          (categoriesChanged)="categoriesChanged.emit($event)"
+          (brandsChanged)="brandsChanged.emit($event)"
+          (priceChanged)="priceChanged.emit($event)"
+          (ratingChanged)="ratingChanged.emit($event)"
+          (discountChanged)="discountChanged.emit($event)"
+          (includeOutOfStockChanged)="includeOutOfStockChanged.emit($event)"
+          (attributeToggled)="attributeToggled.emit($event)"
+          (clearAll)="clearAll.emit()"
+        />
+      </div>
+
+      <div class="mobile-filter-drawer__footer">
+        <button
+          type="button"
+          class="drawer-btn drawer-btn--outline"
+          (click)="clearAll.emit(); closeDrawer.emit()"
+        >
+          Clear All
+        </button>
+        <button type="button" class="drawer-btn drawer-btn--solid" (click)="closeDrawer.emit()">
+          Apply Filters
+        </button>
+      </div>
+    </div>
+  </div>
+}

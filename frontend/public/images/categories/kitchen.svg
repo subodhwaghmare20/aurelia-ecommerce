@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Kitchen category illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f8f6" />
+      <stop offset="100%" stop-color="#e7eae4" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="120" y="164" width="160" height="104" rx="16" fill="#0f172a" />
+      <rect x="100" y="186" width="22" height="18" rx="6" fill="#475569" />
+      <rect x="278" y="186" width="22" height="18" rx="6" fill="#475569" />
+      <path d="M116 154 H284 C284 134 252 122 200 122 C148 122 116 134 116 154 Z" fill="#334155" />
+      <rect x="184" y="106" width="32" height="16" rx="8" fill="#b45309" />
+      <rect x="136" y="268" width="128" height="10" rx="5" fill="#64748b" />
+</svg>

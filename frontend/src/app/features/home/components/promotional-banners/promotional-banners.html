@@ -1,0 +1,51 @@
+<section id="promotional-banners" class="promo-section" aria-labelledby="promo-banners-title">
+  <div class="container">
+    <app-section-heading
+      headingId="promo-banners-title"
+      eyebrow="Seasonal Highlights"
+      title="Featured Promotions"
+      subtitle="Targeted savings across electronics, fashion collections, and kitchen upgrades."
+    />
+
+    <div class="promo-grid">
+      @for (banner of banners(); track banner.id) {
+        <article class="promo-card" [class]="'promo-card promo-card--' + banner.tone">
+          <div class="promo-card__media">
+            <img
+              [ngSrc]="banner.image"
+              [alt]="banner.imageAlt"
+              width="800"
+              height="450"
+              loading="lazy"
+              class="promo-card__img"
+            />
+          </div>
+
+          <div class="promo-card__body">
+            <span class="promo-card__eyebrow">{{ banner.eyebrow }}</span>
+            <h3 class="promo-card__heading">{{ banner.heading }}</h3>
+            <p class="promo-card__desc">{{ banner.description }}</p>
+            <a [routerLink]="banner.targetRoute" class="promo-card__cta">
+              <span>{{ banner.ctaLabel }}</span>
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                />
+              </svg>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

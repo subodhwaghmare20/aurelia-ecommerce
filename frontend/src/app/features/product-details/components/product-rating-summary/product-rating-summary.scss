@@ -1,0 +1,74 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.rating-summary {
+  @include surface-card;
+  padding: $space-6;
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin-bottom: $space-4;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    align-items: center;
+
+    @include respond-above($breakpoint-md) {
+      grid-template-columns: 16rem 1fr;
+    }
+  }
+
+  &__score-card {
+    padding: $space-4;
+    border-radius: $radius-md;
+    background-color: $color-bg;
+    border: 1px solid $color-border-light;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-2;
+  }
+
+  &__score {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    line-height: 1;
+
+    span {
+      font-size: $font-size-base;
+      color: $color-text-muted;
+      margin-left: 2px;
+    }
+  }
+
+  &__total {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+
+  &__placeholder,
+  &__empty {
+    padding: $space-4;
+    border-radius: $radius-md;
+    background-color: $color-surface-muted;
+  }
+
+  &__subhead {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $space-1;
+  }
+
+  &__note {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,25 @@
+<div class="state-box" role="status">
+  <div class="state-box__icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      width="28"
+      height="28"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m21 21-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"
+      />
+    </svg>
+  </div>
+  <h3 class="state-box__title">{{ title() }}</h3>
+  <p class="state-box__message">{{ message() }}</p>
+  @if (actionLabel(); as label) {
+    <button type="button" class="state-box__btn" (click)="actionClicked.emit()">
+      {{ label }}
+    </button>
+  }
+</div>

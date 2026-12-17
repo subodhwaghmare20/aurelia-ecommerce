@@ -1,0 +1,63 @@
+<article class="ord-card" [attr.aria-label]="'Order ' + order().orderNumber">
+  <header class="ord-card__header">
+    <div>
+      <span class="ord-card__label">Order Number</span>
+      <strong class="ord-card__number">{{ order().orderNumber }}</strong>
+    </div>
+    <div>
+      <span class="ord-card__label">Placed On</span>
+      <span>{{ order().createdAt | date: 'mediumDate' }}</span>
+    </div>
+    <div>
+      <span class="ord-card__label">Order Total</span>
+      <strong>{{ formatInr(order().grandTotal) }}</strong>
+    </div>
+    <div class="ord-card__badges">
+      <app-order-status-badge [status]="order().fulfillmentStatus" />
+      <span class="ord-pay-pill">Payment: {{ order().paymentStatus }}</span>
+    </div>
+  </header>
+
+  <div class="ord-card__previews">
+    @for (item of order().previewItems; track item.sku + '_' + $index) {
+      <div class="ord-card__preview-item">
+        <img [src]="item.productImage" [alt]="item.productName" class="ord-card__thumb" />
+        <div>
+          <p class="ord-card__item-name">{{ item.productName }}</p>
+          <p class="ord-card__item-meta">Qty: {{ item.quantity }} · SKU: {{ item.sku }}</p>
+        </div>
+      </div>
+    }
+    @if (order().itemCount > order().previewItems.length) {
+      <p class="ord-card__more">
+        +{{ order().itemCount - order().previewItems.length }} more line item(s) ·
+        {{ order().totalUnits }} total units
+      </p>
+    }
+  </div>
+
+  <footer class="ord-card__actions">
+    <a [routerLink]="['/account/orders', order().orderNumber]" class="auth-btn" style="width: auto">
+      View Details
+    </a>
+    <a
+      [routerLink]="['/account/orders', order().orderNumber]"
+      fragment="tracking-section"
+      class="auth-btn auth-btn--secondary"
+      style="width: auto"
+    >
+      Track Order
+    </a>
+    @if (order().cancellable) {
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary ord-btn--danger"
+        style="width: auto"
+        [disabled]="busy()"
+        (click)="onCancelClick()"
+      >
+        Cancel Order
+      </button>
+    }
+  </footer>
+</article>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="True Wireless Earbuds">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fafafa" />
+      <stop offset="100%" stop-color="#e4e4e7" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="130" y="142" width="140" height="134" rx="42" fill="#ffffff" stroke="#cbd5e1" stroke-width="5"/>
+      <line x1="132" y1="196" x2="268" y2="196" stroke="#cbd5e1" stroke-width="4" />
+      <circle cx="176" cy="168" r="14" fill="#0f172a" />
+      <circle cx="224" cy="168" r="14" fill="#0f172a" />
+      <circle cx="200" cy="222" r="5" fill="#16a34a" />
+</svg>

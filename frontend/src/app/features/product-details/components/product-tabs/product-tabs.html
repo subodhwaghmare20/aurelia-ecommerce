@@ -1,0 +1,156 @@
+<section class="product-tabs" aria-label="Detailed product information">
+  <div class="product-tabs__bar" role="tablist" aria-label="Product information sections">
+    @for (tab of tabs; track tab.id; let idx = $index) {
+      <button
+        type="button"
+        role="tab"
+        [id]="'tab-' + tab.id"
+        class="product-tabs__tab"
+        [class.product-tabs__tab--active]="activeTab() === tab.id"
+        [attr.aria-selected]="activeTab() === tab.id"
+        [attr.aria-controls]="'panel-' + tab.id"
+        [attr.tabindex]="activeTab() === tab.id ? 0 : -1"
+        (click)="selectTab(tab.id)"
+        (keydown)="onTabKeyDown($event, idx)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <div class="product-tabs__panels">
+    @for (tab of tabs; track tab.id) {
+      <div class="product-tabs__accordion-item">
+        <button
+          type="button"
+          class="product-tabs__accordion-trigger"
+          [attr.aria-expanded]="activeTab() === tab.id"
+          [attr.aria-controls]="'panel-' + tab.id"
+          (click)="toggleMobileAccordion(tab.id)"
+        >
+          <span>{{ tab.label }}</span>
+          <span aria-hidden="true">{{ activeTab() === tab.id ? '−' : '+' }}</span>
+        </button>
+
+        @if (activeTab() === tab.id) {
+          <div
+            [id]="'panel-' + tab.id"
+            role="tabpanel"
+            [attr.aria-labelledby]="'tab-' + tab.id"
+            class="product-tabs__panel"
+          >
+            @switch (tab.id) {
+              @case ('description') {
+                <app-product-description
+                  [shortDescription]="product().shortDescription"
+                  [fullDescription]="product().fullDescription"
+                  [packageContents]="product().packageContents ?? []"
+                  [tags]="product().tags ?? []"
+                />
+              }
+              @case ('specifications') {
+                <app-product-specifications
+                  [specifications]="product().specifications ?? []"
+                  [attributes]="product().attributes"
+                />
+              }
+              @case ('additional') {
+                <dl class="info-dl">
+                  <div class="info-dl__row">
+                    <dt>Brand</dt>
+                    <dd>{{ product().brand.name }}</dd>
+                  </div>
+                  <div class="info-dl__row">
+                    <dt>Category</dt>
+                    <dd>
+                      {{ product().category.name }}
+                      @if (product().subcategory; as sub) {
+                        · {{ sub.name }}
+                      }
+                    </dd>
+                  </div>
+                  @if (product().countryOfOrigin; as origin) {
+                    <div class="info-dl__row">
+                      <dt>Country of Origin</dt>
+                      <dd>{{ origin }}</dd>
+                    </div>
+                  }
+                  @if (product().manufacturer?.name) {
+                    <div class="info-dl__row">
+                      <dt>Manufacturer</dt>
+                      <dd>
+                        {{ product().manufacturer?.name }}
+                        @if (product().manufacturer?.contactDetails) {
+                          ({{ product().manufacturer?.contactDetails }})
+                        }
+                      </dd>
+                    </div>
+                  }
+                  @if (dimensionsSummary(); as dim) {
+                    <div class="info-dl__row">
+                      <dt>Dimensions &amp; Weight</dt>
+                      <dd>{{ dim }}</dd>
+                    </div>
+                  }
+                  @if (product().safetyInfo) {
+                    <div class="info-dl__row">
+                      <dt>Safety Information</dt>
+                      <dd>{{ product().safetyInfo }}</dd>
+                    </div>
+                  }
+                </dl>
+              }
+              @case ('shipping') {
+                <div class="policy-list">
+                  <p>
+                    <strong>Dispatch Window:</strong> Ships within
+                    {{ product().shippingInfo?.estimatedDispatchDays ?? 2 }} business days from
+                    order confirmation.
+                  </p>
+                  <p>
+                    <strong>Shipping Charge:</strong>
+                    {{
+                      product().shippingInfo?.freeShippingEligible
+                        ? 'Eligible for complimentary standard delivery across India.'
+                        : 'Standard delivery charge applies; free on orders above ₹999.'
+                    }}
+                  </p>
+                  <p>
+                    <strong>Return Policy:</strong>
+                    {{
+                      product().returnPolicy?.returnEligible
+                        ? (product().returnPolicy?.returnWindowDays ?? 14) +
+                          '-day easy return window in original packaging.'
+                        : 'This item is marked non-returnable.'
+                    }}
+                  </p>
+                  <p>
+                    <strong>Replacement Policy:</strong>
+                    {{
+                      product().returnPolicy?.replacementEligible
+                        ? (product().returnPolicy?.replacementWindowDays ?? 7) +
+                          '-day replacement for damaged or defective deliveries.'
+                        : 'Replacement not applicable.'
+                    }}
+                  </p>
+                </div>
+              }
+              @case ('warranty') {
+                <div class="policy-list">
+                  <p>
+                    <strong>Warranty Coverage:</strong>
+                    {{ product().warrantyDetails || 'Standard manufacturer warranty applies.' }}
+                  </p>
+                  <p>
+                    Keep your invoice and original SKU serial record ({{ product().sku }}) for
+                    authorized brand service support.
+                  </p>
+                </div>
+              }
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

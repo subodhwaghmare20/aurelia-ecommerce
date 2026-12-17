@@ -1,0 +1,16 @@
+@if (items().length > 0) {
+  <section class="recently-viewed" aria-labelledby="recently-viewed-title">
+    <app-section-heading
+      headingId="recently-viewed-title"
+      eyebrow="Browser Session History"
+      title="Recently Viewed Products"
+      subtitle="Items you browsed recently on this device."
+    />
+
+    <div class="product-grid">
+      @for (item of items(); track item.id) {
+        <app-product-card [product]="item" />
+      }
+    </div>
+  </section>
+}

@@ -1,0 +1,80 @@
+<section class="chk-panel" aria-labelledby="step-address-heading">
+  <div class="chk-panel__head">
+    <div>
+      <h2 id="step-address-heading" class="chk-panel__title">1. Delivery Address</h2>
+      <p class="chk-panel__sub">
+        Choose where your order should be delivered or add a new shipping address.
+      </p>
+    </div>
+
+    @if (!formOpen() && addressService.addresses().length < addressService.maxAllowed()) {
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+        (click)="openCreateForm()"
+      >
+        + Add New Address
+      </button>
+    }
+  </div>
+
+  @if (formOpen()) {
+    <div class="acct-card" style="background: #f8fafc; margin-bottom: 1.25rem">
+      <h3 style="margin: 0 0 0.85rem; color: #0f172a">
+        {{ editingAddress() ? 'Edit Saved Address' : 'Add Delivery Address' }}
+      </h3>
+      <app-address-form
+        [initialAddress]="editingAddress()"
+        [submitting]="addressService.isSaving()"
+        [serverError]="formError()"
+        (submitted)="onSaveAddress($event)"
+        (cancelled)="closeForm()"
+      />
+    </div>
+  }
+
+  @if (addressService.isLoading() && addressService.addresses().length === 0) {
+    <div class="addr-grid">
+      <div class="acct-skeleton" style="height: 160px"></div>
+      <div class="acct-skeleton" style="height: 160px"></div>
+    </div>
+  } @else if (addressService.addresses().length === 0 && !formOpen()) {
+    <div style="text-align: center; padding: 2rem 1rem">
+      <p style="margin: 0 0 1rem; color: #475569">
+        Please add a delivery address before selecting your shipping method.
+      </p>
+      <button type="button" class="auth-btn" style="width: auto" (click)="openCreateForm()">
+        Add Delivery Address
+      </button>
+    </div>
+  } @else {
+    <div class="addr-grid">
+      @for (addr of addressService.addresses(); track addr.id) {
+        <app-address-card
+          [address]="addr"
+          [selectable]="true"
+          [selected]="localSelectedId() === addr.id"
+          [busy]="addressService.isSaving() || submitting()"
+          (selectClicked)="localSelectedId.set($event.id)"
+          (editClicked)="openEditForm($event)"
+          (setDefaultClicked)="onSetDefault($event)"
+          (deleteClicked)="onDeleteAddress($event)"
+        />
+      }
+    </div>
+  }
+
+  <div class="chk-panel__footer">
+    <span></span>
+    <button
+      type="button"
+      class="auth-btn"
+      style="width: auto"
+      [disabled]="!localSelectedId() || submitting() || addressService.isSaving()"
+      (click)="onContinue()"
+    >
+      {{ submitting() ? 'Validating Address...' : 'Continue to Shipping Method' }}
+    </button>
+  </div>
+</section>

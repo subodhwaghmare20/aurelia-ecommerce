@@ -1,0 +1,19 @@
+@if (cards().length > 0) {
+  <section class="rv-section" aria-label="Recently viewed products">
+    <div class="container">
+      <app-section-heading
+        headingId="recently-viewed-heading"
+        [title]="title()"
+        [subtitle]="subtitle()"
+        [actionRoute]="viewAllRoute() ?? '/'"
+        [actionLabel]="viewAllRoute() ? 'Manage History' : undefined"
+      />
+
+      <div class="rv-section__grid">
+        @for (item of cards(); track item.id) {
+          <app-product-card [product]="item" />
+        }
+      </div>
+    </div>
+  </section>
+}

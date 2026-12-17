@@ -1,0 +1,108 @@
+<aside class="cart-summary" aria-labelledby="chk-summary-heading">
+  <h2 id="chk-summary-heading" class="cart-summary__title">Checkout Summary</h2>
+
+  @if (checkoutReference()) {
+    <p style="margin: 0 0 0.9rem; font-size: 0.78rem; color: #64748b">
+      Reference: <strong>{{ checkoutReference() }}</strong>
+    </p>
+  }
+
+  <dl class="cart-summary__rows">
+    <div class="cart-summary__row">
+      <dt>Subtotal ({{ summary().itemCount }} item{{ summary().itemCount === 1 ? '' : 's' }})</dt>
+      <dd>{{ formatCurrency(summary().subtotal) }}</dd>
+    </div>
+
+    <div class="cart-summary__row cart-summary__row--savings">
+      <dt>Product Discount</dt>
+      <dd>
+        {{
+          summary().productDiscount > 0
+            ? '-' + formatCurrency(summary().productDiscount)
+            : formatCurrency(0)
+        }}
+      </dd>
+    </div>
+
+    @if ((summary().automaticDiscount ?? 0) > 0) {
+      <div class="cart-summary__row cart-summary__row--savings">
+        <dt>Automatic Offer Discount</dt>
+        <dd>-{{ formatCurrency(summary().automaticDiscount ?? 0) }}</dd>
+      </div>
+    }
+
+    <div class="cart-summary__row">
+      <dt>
+        Coupon Discount
+        <span class="cart-summary__subnote">{{ summary().couponPlaceholderNote }}</span>
+      </dt>
+      <dd>
+        @if (summary().couponDiscount > 0) {
+          -{{ formatCurrency(summary().couponDiscount) }}
+        } @else {
+          {{ formatCurrency(0) }}
+        }
+      </dd>
+    </div>
+
+    <div class="cart-summary__row">
+      <dt>
+        Tax
+        <span class="cart-summary__subnote">
+          {{
+            summary().taxMode === 'inclusive'
+              ? 'Included GST verified by backend'
+              : summary().taxMode === 'mixed'
+                ? 'Includes GST & exclusive item tax'
+                : 'Exclusive GST calculated by backend'
+          }}
+        </span>
+      </dt>
+      <dd>{{ formatCurrency(summary().totalTax) }}</dd>
+    </div>
+
+    <div class="cart-summary__row">
+      <dt>
+        Shipping
+        <span class="cart-summary__subnote">{{ summary().shippingRuleDescription }}</span>
+      </dt>
+      <dd>
+        @if (!summary().selectedShippingMethod) {
+          <span>Pending selection</span>
+        } @else if (summary().shippingCharge === 0) {
+          <span class="cart-summary__free">Free</span>
+        } @else {
+          {{ formatCurrency(summary().shippingCharge) }}
+        }
+      </dd>
+    </div>
+  </dl>
+
+  <div class="cart-summary__total">
+    <span>Total Payable</span>
+    <strong>{{ formatCurrency(summary().totalPayable) }}</strong>
+  </div>
+
+  <app-discount-breakdown [summary]="summary()" />
+
+  @if (sessionId()) {
+    <app-applied-coupon
+      [coupons]="summary().appliedCoupons ?? []"
+      [removing]="checkoutService.couponPending()"
+      (removeClicked)="onRemoveCoupon($event)"
+    />
+
+    <app-coupon-input
+      [submitting]="checkoutService.couponPending()"
+      [errorMessage]="checkoutService.couponError()"
+      [successMessage]="checkoutService.couponSuccess()"
+      [resetSignal]="inputResetCounter()"
+      (applyCoupon)="onApplyCoupon($event)"
+    />
+  }
+
+  <p class="cart-summary__footnote">
+    Totals are recalculated and cryptographically signed on the backend. Stock is not deducted until
+    order placement in Module 13.
+  </p>
+</aside>

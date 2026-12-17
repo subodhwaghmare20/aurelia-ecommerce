@@ -1,0 +1,51 @@
+<header class="acct-header-card" aria-label="Account summary header">
+  <div class="acct-identity">
+    <div class="acct-avatar" aria-hidden="true">
+      @if (avatarUrl; as imgSrc) {
+        <img [src]="imgSrc" [alt]="user().firstName + ' profile avatar'" />
+      } @else {
+        <span>{{ initials }}</span>
+      }
+    </div>
+
+    <div>
+      <h1 class="acct-welcome">Welcome back, {{ user().firstName }} {{ user().lastName }}</h1>
+      <div class="acct-meta">
+        <span>{{ user().email }}</span>
+        <span
+          class="acct-badge"
+          [class.acct-badge--success]="user().accountStatus === 'active'"
+          [class.acct-badge--warning]="user().accountStatus !== 'active'"
+        >
+          {{ user().accountStatus }}
+        </span>
+        @if (user().emailVerified) {
+          <span class="acct-badge acct-badge--success">Email Verified</span>
+        } @else {
+          <span class="acct-badge acct-badge--warning">Email Unverified</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (summary(); as stats) {
+    <div class="acct-completion" aria-label="Profile completion progress">
+      <div class="acct-completion__top">
+        <span>Profile completion</span>
+        <span>{{ stats.profileCompletion.percentage }}%</span>
+      </div>
+      <div
+        class="acct-completion__track"
+        role="progressbar"
+        [attr.aria-valuenow]="stats.profileCompletion.percentage"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <div
+          class="acct-completion__fill"
+          [style.width.%]="stats.profileCompletion.percentage"
+        ></div>
+      </div>
+    </div>
+  }
+</header>

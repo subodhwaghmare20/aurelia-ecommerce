@@ -1,0 +1,126 @@
+@use 'styles/variables' as *;
+
+.autocomplete-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background-color: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  z-index: $z-dropdown;
+  max-height: 24rem;
+  overflow-y: auto;
+  padding: $space-2;
+
+  &__top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-1 $space-2 $space-2;
+    border-bottom: 1px solid $color-surface-muted;
+    margin-bottom: $space-1;
+  }
+
+  &__heading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+  }
+
+  &__clear-recent {
+    font-size: $font-size-xs;
+    color: $color-secondary;
+    font-weight: $font-weight-semibold;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__status,
+  &__empty {
+    padding: $space-3 $space-2;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.autocomplete-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-2;
+  border-radius: $radius-sm;
+  text-align: left;
+
+  &:hover,
+  &--active {
+    background-color: $color-surface-muted;
+  }
+
+  &__thumb {
+    width: 2.25rem;
+    height: 2.25rem;
+    object-fit: contain;
+    border-radius: $radius-sm;
+    background-color: $color-bg;
+    flex-shrink: 0;
+  }
+
+  &__badge {
+    min-width: 3.75rem;
+    padding: 2px $space-2;
+    border-radius: $radius-sm;
+    background-color: $color-surface-muted;
+    color: $color-text-secondary;
+    font-size: 0.65rem;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  &__copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__mark {
+    background-color: $color-secondary-soft;
+    color: $color-text-primary;
+    font-weight: $font-weight-bold;
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+
+  &__sub {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__price {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    white-space: nowrap;
+  }
+}

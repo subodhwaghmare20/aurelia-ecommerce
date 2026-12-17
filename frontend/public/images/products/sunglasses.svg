@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Polarized Classic Sunglasses">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="86" y="156" width="96" height="68" rx="22" fill="#0f172a" />
+      <rect x="218" y="156" width="96" height="68" rx="22" fill="#0f172a" />
+      <path d="M182 178 H218" stroke="#0f172a" stroke-width="10" stroke-linecap="round" />
+      <rect x="98" y="168" width="72" height="44" rx="14" fill="#334155" />
+      <rect x="230" y="168" width="72" height="44" rx="14" fill="#334155" />
+</svg>

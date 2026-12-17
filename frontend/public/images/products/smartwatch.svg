@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="AMOLED Fitness Smartwatch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#eaeef4" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="166" y="74" width="68" height="246" rx="16" fill="#334155" />
+      <rect x="142" y="128" width="116" height="138" rx="28" fill="#0f172a" stroke="#cbd5e1" stroke-width="5"/>
+      <rect x="156" y="142" width="88" height="110" rx="18" fill="#1e293b" />
+      <circle cx="200" cy="197" r="30" fill="none" stroke="#22c55e" stroke-width="7" stroke-dasharray="140 50" stroke-linecap="round"/>
+      <text x="200" y="204" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="700">10:09</text>
+</svg>

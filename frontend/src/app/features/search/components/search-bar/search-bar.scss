@@ -1,0 +1,78 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.search-bar-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: $color-surface-muted;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+  padding-left: $space-3;
+
+  &:focus-within {
+    background-color: $color-surface;
+    border-color: $color-border-focus;
+  }
+
+  &__icon {
+    color: $color-text-muted;
+    flex-shrink: 0;
+    margin-right: $space-2;
+  }
+
+  &__input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding-block: $space-2;
+    font-size: $font-size-sm;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-1;
+    margin-right: $space-1;
+    color: $color-text-muted;
+    border-radius: $radius-sm;
+
+    &:hover {
+      color: $color-text-primary;
+      background-color: $color-border-light;
+    }
+  }
+
+  &__submit {
+    padding: $space-2 $space-4;
+    margin: 2px;
+    border-radius: calc($radius-md - 2px);
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

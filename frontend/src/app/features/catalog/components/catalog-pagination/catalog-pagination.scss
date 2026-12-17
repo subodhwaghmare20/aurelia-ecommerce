@@ -1,0 +1,57 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.pagination {
+  margin-top: $space-8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+
+  &__pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-1;
+  }
+
+  &__btn,
+  &__page {
+    min-width: 2.35rem;
+    height: 2.35rem;
+    padding-inline: $space-3;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-medium;
+    background-color: $color-surface;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover:not(:disabled) {
+      background-color: $color-surface-muted;
+      border-color: $color-primary;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__page--active {
+    background-color: $color-primary;
+    border-color: $color-primary;
+    color: $color-text-inverse;
+
+    &:hover:not(:disabled) {
+      background-color: $color-primary-hover;
+    }
+  }
+}

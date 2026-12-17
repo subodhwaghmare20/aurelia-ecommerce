@@ -1,0 +1,131 @@
+<app-account-shell>
+  <div class="acct-card">
+    <div class="ord-panel-head" style="margin-bottom: 1rem">
+      <div>
+        <h2 class="acct-card__title" style="margin: 0">My Orders</h2>
+        <p class="acct-card__desc" style="margin: 0.25rem 0 0">
+          Track confirmed orders, inspect item snapshots, and manage eligible cancellations.
+        </p>
+      </div>
+      <a routerLink="/products" class="auth-btn auth-btn--secondary" style="width: auto">
+        Continue Shopping
+      </a>
+    </div>
+
+    <app-order-filters
+      [loading]="orderService.isLoading()"
+      (filtersChanged)="onFiltersChanged($event)"
+    />
+
+    @if (orderService.errorMessage(); as error) {
+      <div class="auth-alert auth-alert--error" role="alert" style="margin-top: 1rem">
+        {{ error }}
+      </div>
+    }
+
+    @if (orderService.isLoading() && orderService.orderList().length === 0) {
+      <div class="ord-skeleton-stack" aria-busy="true">
+        @for (row of [1, 2, 3]; track row) {
+          <div class="acct-skeleton" style="height: 140px"></div>
+        }
+      </div>
+    } @else if (orderService.orderList().length === 0) {
+      <div class="ord-empty">
+        <p><strong>No orders match your current selection.</strong></p>
+        <p>
+          When you place an order through checkout, it will appear here with real-time milestones.
+        </p>
+        <a routerLink="/products" class="auth-btn" style="width: auto; margin-top: 0.75rem">
+          Browse Storefront
+        </a>
+      </div>
+    } @else {
+      <div class="ord-list-stack">
+        @for (item of orderService.orderList(); track item.id) {
+          <app-order-card
+            [order]="item"
+            [busy]="orderService.isSubmitting()"
+            (cancelRequested)="openCancelDialog($event)"
+          />
+        }
+      </div>
+
+      @if (orderService.pagination(); as pageMeta) {
+        @if (pageMeta.totalPages > 1) {
+          <nav class="ord-pagination" aria-label="Order history pagination">
+            <button
+              type="button"
+              class="auth-btn auth-btn--secondary"
+              style="width: auto"
+              [disabled]="!pageMeta.hasPreviousPage || orderService.isLoading()"
+              (click)="onPageChange(pageMeta.currentPage - 1)"
+            >
+              ← Previous
+            </button>
+            <span>Page {{ pageMeta.currentPage }} of {{ pageMeta.totalPages }}</span>
+            <button
+              type="button"
+              class="auth-btn auth-btn--secondary"
+              style="width: auto"
+              [disabled]="!pageMeta.hasNextPage || orderService.isLoading()"
+              (click)="onPageChange(pageMeta.currentPage + 1)"
+            >
+              Next →
+            </button>
+          </nav>
+        }
+      }
+    }
+  </div>
+
+  @if (cancellingOrder(); as target) {
+    <div
+      class="ord-cancel-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cancel-ord-heading"
+    >
+      <div class="ord-cancel-modal__card">
+        <h3 id="cancel-ord-heading">Cancel Order {{ target.orderNumber }}</h3>
+        <p>
+          Cancelling this eligible order will restore reserved stock. Refund processing coordinates
+          only through the verified payment gateway workflow.
+        </p>
+
+        @if (cancelValidationError(); as err) {
+          <div class="auth-alert auth-alert--error">{{ err }}</div>
+        }
+
+        <label for="cancel-reason-input" class="ord-cancel-modal__label">Cancellation Reason</label>
+        <textarea
+          id="cancel-reason-input"
+          rows="3"
+          maxlength="300"
+          placeholder="Ordered a different variant / changed delivery schedule..."
+          [ngModel]="cancellationReason()"
+          (ngModelChange)="cancellationReason.set($event)"
+        ></textarea>
+
+        <div class="ord-cancel-modal__actions">
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            (click)="closeCancelDialog()"
+          >
+            Keep Order
+          </button>
+          <button
+            type="button"
+            class="auth-btn ord-btn--danger"
+            style="width: auto"
+            [disabled]="orderService.isSubmitting()"
+            (click)="confirmCancellation()"
+          >
+            {{ orderService.isSubmitting() ? 'Cancelling...' : 'Confirm Cancellation' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</app-account-shell>

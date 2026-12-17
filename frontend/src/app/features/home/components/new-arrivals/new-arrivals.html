@@ -1,0 +1,21 @@
+@if (products().length > 0) {
+  <section id="new-arrivals" class="new-arrivals-section" aria-labelledby="new-arrivals-title">
+    <div class="container">
+      <app-section-heading
+        headingId="new-arrivals-title"
+        eyebrow="Just Landed"
+        title="New Arrivals"
+        subtitle="Freshly stocked releases across smartphones, wearables, fashion, and coffee."
+        actionLabel="Explore New Arrivals"
+        actionRoute="/products"
+        [actionQueryParams]="{ sort: 'newest' }"
+      />
+
+      <div class="product-grid">
+        @for (product of products(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+}

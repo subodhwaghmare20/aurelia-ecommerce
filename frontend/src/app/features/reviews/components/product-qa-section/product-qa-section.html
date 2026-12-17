@@ -1,0 +1,170 @@
+<section id="product-qa" class="qa-section" aria-labelledby="qa-heading">
+  <div class="rev-section__head">
+    <div>
+      <h2 id="qa-heading" class="rev-section__title">Questions &amp; Answers</h2>
+      <p class="rev-section__sub">
+        Ask verified buyers and support specialists about {{ productName() }}
+      </p>
+    </div>
+
+    @if (authService.isAuthenticated()) {
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+        (click)="showAskForm.set(!showAskForm())"
+      >
+        {{ showAskForm() ? 'Close Question Form' : 'Ask a Question' }}
+      </button>
+    } @else {
+      <a routerLink="/login" class="auth-btn auth-btn--secondary" style="width: auto">
+        Sign in to Ask
+      </a>
+    }
+  </div>
+
+  @if (showAskForm() && authService.isAuthenticated()) {
+    <form class="qa-ask-form" (ngSubmit)="onAskSubmit()">
+      @if (questionValidation(); as qVal) {
+        <div class="auth-alert auth-alert--error" role="alert">{{ qVal }}</div>
+      } @else if (questionService.submitError(); as sErr) {
+        <div class="auth-alert auth-alert--error" role="alert">{{ sErr }}</div>
+      }
+      <label for="qa-question-input">Your Question (10–500 characters)</label>
+      <textarea
+        id="qa-question-input"
+        rows="2"
+        maxlength="500"
+        placeholder="Ask about compatibility, sizing, included accessories..."
+        [ngModel]="questionDraft()"
+        (ngModelChange)="questionDraft.set($event)"
+      ></textarea>
+      <button
+        type="submit"
+        class="auth-btn"
+        style="width: auto"
+        [disabled]="questionService.isSubmitting()"
+      >
+        {{ questionService.isSubmitting() ? 'Submitting...' : 'Submit Question' }}
+      </button>
+    </form>
+  }
+
+  @if (questionService.errorMessage(); as error) {
+    <div class="auth-alert auth-alert--error" role="alert">{{ error }}</div>
+  }
+
+  @if (questionService.isLoading() && questionService.questions().length === 0) {
+    <div class="rev-skeleton" aria-busy="true"></div>
+  } @else if (questionService.questions().length === 0) {
+    <div class="rev-empty">
+      No approved questions for {{ productName() }} yet. Be the first to ask!
+    </div>
+  } @else {
+    <div class="qa-list">
+      @for (q of questionService.questions(); track q.id) {
+        <article class="qa-card">
+          <div class="qa-card__question">
+            <span class="qa-tag">Q</span>
+            <div class="qa-card__q-body">
+              <p class="qa-card__q-text">{{ q.questionText }}</p>
+              <span class="qa-card__meta">
+                Asked by {{ q.authorDisplayName }} on {{ q.createdAt | date: 'mediumDate' }}
+              </span>
+            </div>
+            @if (authorization.hasPermission('questions:answer')) {
+              <button type="button" class="rev-action-btn" (click)="openAnswerBox(q.id)">
+                Answer
+              </button>
+            }
+          </div>
+
+          @if (activeAnswerQuestionId() === q.id) {
+            <form class="qa-answer-form" (ngSubmit)="onAnswerSubmit(q.id)">
+              @if (answerValidation(); as aVal) {
+                <div class="auth-alert auth-alert--error" role="alert">{{ aVal }}</div>
+              }
+              <textarea
+                rows="2"
+                maxlength="1500"
+                placeholder="Write a helpful product answer..."
+                [ngModel]="answerDraft()"
+                (ngModelChange)="answerDraft.set($event)"
+              ></textarea>
+              <div style="display: flex; gap: 0.5rem">
+                <button
+                  type="submit"
+                  class="auth-btn"
+                  style="width: auto"
+                  [disabled]="questionService.isSubmitting()"
+                >
+                  Post Answer
+                </button>
+                <button
+                  type="button"
+                  class="auth-btn auth-btn--secondary"
+                  style="width: auto"
+                  (click)="activeAnswerQuestionId.set(null)"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          }
+
+          @if (q.answers.length > 0) {
+            <div class="qa-answers">
+              @for (ans of q.answers; track ans.id) {
+                <div class="qa-answer-row">
+                  <span class="qa-tag qa-tag--answer">A</span>
+                  <div>
+                    <p class="qa-answer-row__text">{{ ans.answerText }}</p>
+                    <div class="qa-answer-row__meta">
+                      <span>{{ ans.authorDisplayName }}</span>
+                      <span
+                        class="qa-author-badge"
+                        [class.is-verified]="ans.authorType === 'verified_purchaser'"
+                        [class.is-staff]="
+                          ans.authorType === 'admin' || ans.authorType === 'support'
+                        "
+                      >
+                        {{ formatAuthorBadge(ans.authorType) }}
+                      </span>
+                      <time>{{ ans.createdAt | date: 'mediumDate' }}</time>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </article>
+      }
+    </div>
+
+    @if (questionService.pagination(); as pageMeta) {
+      @if (pageMeta.totalPages > 1) {
+        <nav class="ord-pagination" aria-label="Product questions pagination">
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            [disabled]="!pageMeta.hasPreviousPage || questionService.isLoading()"
+            (click)="onPageChange(pageMeta.currentPage - 1)"
+          >
+            ← Previous
+          </button>
+          <span>Page {{ pageMeta.currentPage }} of {{ pageMeta.totalPages }}</span>
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            [disabled]="!pageMeta.hasNextPage || questionService.isLoading()"
+            (click)="onPageChange(pageMeta.currentPage + 1)"
+          >
+            Next →
+          </button>
+        </nav>
+      }
+    }
+  }
+</section>

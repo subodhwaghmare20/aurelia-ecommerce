@@ -1,0 +1,155 @@
+<app-account-shell [loading]="recentlyViewedService.isLoading()">
+  <div class="acct-card">
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
+      "
+    >
+      <div>
+        <h2 class="acct-card__title">Recently Viewed ({{ entries().length }})</h2>
+        <p class="acct-card__desc" style="margin-bottom: 0">
+          Products you have opened, sorted from most recent visit (max 30 saved).
+        </p>
+      </div>
+
+      @if (entries().length > 0) {
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto; color: #b91c1c; border-color: #fecaca; background: #fef2f2"
+          (click)="confirmClearOpen.set(true)"
+        >
+          Clear History
+        </button>
+      }
+    </div>
+
+    @if (error()) {
+      <div class="auth-alert auth-alert--error" role="alert">{{ error() }}</div>
+    } @else if (recentlyViewedService.isLoading() && entries().length === 0) {
+      <div class="wish-grid">
+        @for (idx of [1, 2, 3, 4]; track idx) {
+          <div class="acct-skeleton" style="height: 260px"></div>
+        }
+      </div>
+    } @else if (entries().length === 0) {
+      <div class="acct-card" style="text-align: center; padding: 2rem">
+        <p style="margin: 0 0 1rem; color: #475569">You have no recently viewed products yet.</p>
+        <a routerLink="/products" class="auth-btn" style="width: auto">Browse Catalog</a>
+      </div>
+    } @else {
+      <div class="wish-grid">
+        @for (entry of entries(); track entry.productId) {
+          <article class="wish-card">
+            <div>
+              <a [routerLink]="['/products', entry.product.slug]" class="wish-card__media">
+                <img
+                  [src]="entry.product.mainImage.url || '/images/products/headphones.svg'"
+                  [alt]="entry.product.name"
+                  class="wish-card__img"
+                />
+              </a>
+              <span class="wish-card__brand">{{ entry.product.brand.name }}</span>
+              <a [routerLink]="['/products', entry.product.slug]" class="wish-card__title">
+                {{ entry.product.name }}
+              </a>
+              <app-price-display
+                [currentPrice]="entry.product.pricing.sellingPrice"
+                [originalPrice]="entry.product.pricing.originalPrice"
+                [discountPercentage]="entry.product.pricing.discountPercentage"
+              />
+              <div
+                style="
+                  margin-top: 0.45rem;
+                  display: flex;
+                  gap: 0.5rem;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <app-offer-badge
+                  [label]="
+                    entry.product.availability === 'in_stock'
+                      ? 'In Stock'
+                      : entry.product.availability === 'limited_stock'
+                        ? 'Limited Stock'
+                        : 'Out of Stock'
+                  "
+                  [variant]="
+                    entry.product.availability === 'out_of_stock' ? 'stock-low' : 'stock-ok'
+                  "
+                />
+                <span style="font-size: 0.76rem; color: #64748b">
+                  Viewed {{ entry.viewedAt | date: 'short' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="wish-card__actions">
+              <button
+                type="button"
+                class="auth-btn"
+                style="min-height: 36px; padding: 0.4rem 0.75rem; font-size: 0.84rem"
+                [disabled]="
+                  entry.product.availability === 'out_of_stock' ||
+                  isAddToCartPending(entry.productId)
+                "
+                (click)="addToCart(entry.product)"
+              >
+                {{ isAddToCartPending(entry.productId) ? 'Adding...' : 'Add to Cart' }}
+              </button>
+
+              <button
+                type="button"
+                class="auth-btn auth-btn--secondary"
+                style="min-height: 36px; padding: 0.4rem 0.75rem; font-size: 0.84rem"
+                (click)="removeItem(entry.productId)"
+              >
+                Remove from History
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</app-account-shell>
+
+@if (confirmClearOpen()) {
+  <div
+    class="acct-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Confirm clear history"
+  >
+    <div class="acct-modal">
+      <h3 style="margin: 0 0 0.5rem">Clear viewing history?</h3>
+      <p style="margin: 0 0 1.25rem; color: #475569; font-size: 0.92rem">
+        This permanently removes all products from your recently viewed history.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end">
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+          (click)="confirmClearOpen.set(false)"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="auth-btn"
+          style="width: auto; background: #b91c1c"
+          (click)="confirmClearAll()"
+        >
+          Clear History
+        </button>
+      </div>
+    </div>
+  </div>
+}

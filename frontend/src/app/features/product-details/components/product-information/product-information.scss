@@ -1,0 +1,201 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.prod-info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+  }
+
+  &__brand {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $color-secondary;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__sku {
+    font-family: $font-family-mono;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $color-text-primary;
+
+    @include respond-above($breakpoint-md) {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__rating-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-4;
+  }
+
+  &__rating-link:hover {
+    text-decoration: underline;
+  }
+
+  &__no-rating,
+  &__condition {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    text-transform: capitalize;
+  }
+
+  &__stock-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__stock-msg {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    font-weight: $font-weight-medium;
+  }
+
+  &__purchase-box {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    padding-top: $space-2;
+  }
+
+  &__qty-row {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+  }
+
+  &__qty-label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text-secondary;
+  }
+
+  &__cta-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: $space-3;
+
+    @include respond-above($breakpoint-sm) {
+      grid-template-columns: 1fr 1fr auto;
+    }
+  }
+
+  &__btn {
+    min-height: 2.85rem;
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color $transition-fast;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &--primary {
+      background-color: $color-primary;
+      color: $color-text-inverse;
+      grid-column: 1 / -1;
+
+      @include respond-above($breakpoint-sm) {
+        grid-column: auto;
+      }
+
+      &:hover:not(:disabled) {
+        background-color: $color-primary-hover;
+      }
+    }
+
+    &--accent {
+      background-color: $color-secondary;
+      color: $color-text-inverse;
+
+      &:hover:not(:disabled) {
+        background-color: #92400e;
+      }
+    }
+
+    &--wishlist {
+      width: 2.85rem;
+      padding: 0;
+      border: 1px solid $color-border-medium;
+      background-color: $color-surface;
+      color: $color-text-secondary;
+
+      &:hover {
+        color: $color-error;
+        background-color: $color-surface-muted;
+      }
+    }
+
+    &--wishlisted {
+      color: $color-error;
+      border-color: $color-error-bg;
+      background-color: $color-error-bg;
+    }
+
+    &--compare {
+      border: 1px solid $color-border-medium;
+      background-color: $color-surface;
+      color: $color-text-primary;
+
+      &:hover {
+        background-color: $color-surface-muted;
+      }
+    }
+
+    &--comparing {
+      border-color: $color-primary;
+      background-color: #eff6ff;
+      color: $color-primary;
+    }
+  }
+
+  &__compare-row {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    flex-wrap: wrap;
+    margin-top: $space-2;
+  }
+
+  &__compare-link {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}

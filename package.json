@@ -1,0 +1,37 @@
+{
+  "name": "ecommerce-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Large-scale, production-ready MEAN stack e-commerce application with Angular SSR and Express 5.",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently --names \"BACKEND,FRONTEND\" --prefix-colors \"cyan,magenta\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run start",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:backend": "npm --prefix backend run start",
+    "start:ssr": "npm --prefix frontend run serve:ssr:frontend",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "npm --prefix backend run lint",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "npm --prefix backend run test",
+    "test:backend:unit": "npm --prefix backend run test:unit",
+    "test:backend:integration": "npm --prefix backend run test:integration",
+    "test:frontend": "npm --prefix frontend run test",
+    "test:e2e": "playwright test --config=e2e/playwright.config.ts",
+    "test:coverage": "npm --prefix backend run test:coverage && npm --prefix frontend run test:coverage",
+    "audit:security": "npm --prefix backend audit --omit=dev && npm --prefix frontend audit --omit=dev",
+    "format": "prettier --write \"backend/src/**/*.ts\" \"frontend/src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\"",
+    "format:check": "prettier --check \"backend/src/**/*.ts\" \"frontend/src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\"",
+    "qa:all": "npm run format:check && npm run typecheck && npm run lint && npm run build && npm run test && npm run audit:security"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^9.1.2",
+    "prettier": "^3.8.1"
+  }
+}

@@ -1,0 +1,76 @@
+<app-account-shell [loading]="loading()">
+  <div class="acct-card">
+    <h2 class="acct-card__title">Account &amp; Privacy Preferences</h2>
+    <p class="acct-card__desc">
+      Customize display language, interface theme, currency preference, and marketing consent.
+    </p>
+
+    @if (loading() && languages().length === 0) {
+      <div class="acct-skeleton" style="height: 180px"></div>
+    } @else {
+      <form class="auth-form" [formGroup]="form" (ngSubmit)="onSave()" novalidate>
+        @if (error()) {
+          <div class="auth-alert auth-alert--error" role="alert">{{ error() }}</div>
+        }
+        @if (saveMessage()) {
+          <div class="auth-alert auth-alert--success" role="status">{{ saveMessage() }}</div>
+        }
+
+        <div class="auth-row-2">
+          <div class="auth-field">
+            <label class="auth-field__label" for="pref-lang">Preferred Language</label>
+            <select id="pref-lang" class="auth-input" formControlName="preferredLanguage">
+              @for (lang of languages(); track lang.code) {
+                <option [value]="lang.code">{{ lang.label }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-field__label" for="pref-currency">Preferred Display Currency</label>
+            <select id="pref-currency" class="auth-input" formControlName="preferredCurrency">
+              @for (curr of currencies(); track curr.code) {
+                <option [value]="curr.code">{{ curr.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="auth-alert auth-alert--info" role="note">
+          Changing display currency preference saves your selection for personalization only and
+          does not alter catalog pricing or checkout billing currency.
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-field__label" for="pref-theme">Theme Preference</label>
+          <select id="pref-theme" class="auth-input" formControlName="themePreference">
+            @for (theme of themes(); track theme) {
+              <option [value]="theme">{{ theme }}</option>
+            }
+          </select>
+        </div>
+
+        <div style="border-top: 1px solid #e2e8f0; padding-top: 0.75rem">
+          <app-preference-toggle
+            toggleId="pref-marketing-consent"
+            label="Marketing Email Consent"
+            description="Opt in to receive seasonal offers and personalized storefront news. No marketing messages are sent without explicit consent."
+            [checked]="marketingConsent()"
+            (toggled)="onMarketingToggle($event)"
+          />
+        </div>
+
+        <div>
+          <button
+            type="submit"
+            class="auth-btn"
+            style="width: auto; min-width: 180px"
+            [disabled]="saving()"
+          >
+            {{ saving() ? 'Saving...' : 'Save Preferences' }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</app-account-shell>

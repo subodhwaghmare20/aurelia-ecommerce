@@ -1,0 +1,12 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.deals-section {
+  padding-block: $space-10;
+  background-color: $color-surface;
+  border-block: 1px solid $color-border-light;
+
+  @include respond-above($breakpoint-lg) {
+    padding-block: $space-12;
+  }
+}

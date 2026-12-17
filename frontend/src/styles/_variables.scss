@@ -1,0 +1,118 @@
+// ==========================================================================
+// Global Design System Tokens
+// ==========================================================================
+
+// Brand & Palette Colors
+$color-primary: #111827; // Deep charcoal-slate (premium retail primary)
+$color-primary-hover: #1f2937;
+$color-secondary: #b45309; // Warm refined amber-gold accent
+$color-secondary-soft: #fef3c7;
+
+// Surfaces & Backgrounds
+$color-bg: #f8fafc; // Clean light-gray canvas
+$color-surface: #ffffff; // Pure white elevated card/header surface
+$color-surface-muted: #f1f5f9; // Subtle secondary surface
+$color-surface-dark: #0f172a; // Announcement bar & footer contrast surface
+
+// Text Colors (WCAG AA compliant contrast)
+$color-text-primary: #0f172a;
+$color-text-secondary: #475569;
+$color-text-muted: #64748b;
+$color-text-inverse: #f8fafc;
+
+// Border Colors
+$color-border-light: #e2e8f0;
+$color-border-medium: #cbd5e1;
+$color-border-focus: #111827;
+
+// Semantic Status Colors
+$color-success: #15803d;
+$color-success-bg: #dcfce7;
+$color-warning: #b45309;
+$color-warning-bg: #fef3c7;
+$color-error: #b91c1c;
+$color-error-bg: #fee2e2;
+$color-info: #0369a1;
+$color-info-bg: #e0f2fe;
+
+// Typography Scale
+$font-family-sans:
+  'Inter',
+  -apple-system,
+  BlinkMacSystemFont,
+  'Segoe UI',
+  Roboto,
+  Oxygen,
+  Ubuntu,
+  Cantarell,
+  sans-serif;
+$font-family-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.125rem; // 18px
+$font-size-xl: 1.25rem; // 20px
+$font-size-2xl: 1.5rem; // 24px
+$font-size-3xl: 1.875rem; // 30px
+$font-size-4xl: 2.25rem; // 36px
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.65;
+
+// Spacing Scale (4px base unit)
+$space-1: 0.25rem; // 4px
+$space-2: 0.5rem; // 8px
+$space-3: 0.75rem; // 12px
+$space-4: 1rem; // 16px
+$space-5: 1.25rem; // 20px
+$space-6: 1.5rem; // 24px
+$space-8: 2rem; // 32px
+$space-10: 2.5rem; // 40px
+$space-12: 3rem; // 48px
+$space-16: 4rem; // 64px
+
+// Layout & Container
+$container-max-width: 1320px;
+$container-padding-x: $space-4;
+$container-padding-x-lg: $space-8;
+
+// Border Radius
+$radius-sm: 0.25rem; // 4px
+$radius-md: 0.5rem; // 8px
+$radius-lg: 0.75rem; // 12px
+$radius-xl: 1rem; // 16px
+$radius-full: 9999px;
+
+// Box Shadows
+$shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+$shadow-sm:
+  0 1px 3px 0 rgb(15 23 42 / 0.07),
+  0 1px 2px -1px rgb(15 23 42 / 0.05);
+$shadow-md:
+  0 4px 6px -1px rgb(15 23 42 / 0.07),
+  0 2px 4px -2px rgb(15 23 42 / 0.05);
+$shadow-lg:
+  0 10px 15px -3px rgb(15 23 42 / 0.08),
+  0 4px 6px -4px rgb(15 23 42 / 0.04);
+
+// Transitions
+$transition-fast: 150ms ease;
+$transition-base: 200ms ease;
+
+// Z-Index Layers
+$z-header: 100;
+$z-dropdown: 200;
+$z-drawer: 300;
+
+// Responsive Breakpoints
+$breakpoint-sm: 640px; // Mobile landscape
+$breakpoint-md: 768px; // Tablet
+$breakpoint-lg: 1024px; // Laptop
+$breakpoint-xl: 1280px; // Desktop

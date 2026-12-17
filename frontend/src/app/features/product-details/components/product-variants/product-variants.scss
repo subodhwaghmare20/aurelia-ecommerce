@@ -1,0 +1,79 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.variants {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__label-row {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-xs;
+  }
+
+  &__label {
+    color: $color-text-secondary;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__value {
+    color: $color-text-primary;
+    font-weight: $font-weight-bold;
+  }
+
+  &__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__option {
+    padding: $space-2 $space-3;
+    min-height: 2.35rem;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-medium;
+    background-color: $color-surface;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    transition:
+      border-color $transition-fast,
+      background-color $transition-fast;
+
+    &:hover:not(:disabled) {
+      border-color: $color-primary;
+      background-color: $color-surface-muted;
+    }
+
+    &--selected {
+      border-color: $color-primary;
+      background-color: $color-primary;
+      color: $color-text-inverse;
+
+      &:hover:not(:disabled) {
+        background-color: $color-primary-hover;
+      }
+    }
+
+    &--unavailable {
+      opacity: 0.45;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      background-color: $color-surface-muted;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<div class="container details-page">
+  @if (isLoading()) {
+    <div class="details-skeleton" aria-busy="true" aria-label="Loading product details">
+      <div class="details-skeleton__gallery"></div>
+      <div class="details-skeleton__info">
+        <div class="details-skeleton__line details-skeleton__line--sm"></div>
+        <div class="details-skeleton__line details-skeleton__line--lg"></div>
+        <div class="details-skeleton__line details-skeleton__line--md"></div>
+        <div class="details-skeleton__block"></div>
+      </div>
+    </div>
+  } @else if (isNotFound()) {
+    <app-empty-state
+      title="Product not found"
+      message="This product may have been archived, unpublished, or the URL slug is invalid."
+      actionLabel="Browse All Products"
+      (actionClicked)="goToCatalog()"
+    />
+  } @else if (errorMessage(); as err) {
+    <app-error-state title="Unable to load product" [message]="err" (retryClicked)="reloadPage()" />
+  } @else if (product(); as prod) {
+    <app-breadcrumb [items]="breadcrumbs()" />
+
+    <div class="details-hero">
+      <div class="details-hero__gallery">
+        <app-product-gallery [images]="galleryImages()" [productName]="prod.name" />
+      </div>
+
+      <div class="details-hero__info">
+        <app-product-information
+          [product]="prod"
+          [selectedVariant]="selectedVariant()"
+          (variantSelected)="onVariantSelected($event)"
+        />
+      </div>
+    </div>
+
+    <div class="details-sections">
+      <app-product-tabs [product]="prod" />
+
+      <app-product-reviews-section
+        [productId]="prod.id"
+        [productName]="prod.name"
+        [fallbackAverage]="prod.rating.average"
+        [fallbackCount]="prod.rating.count"
+      />
+
+      <app-product-qa-section [productId]="prod.id" [productName]="prod.name" />
+
+      <app-related-products [apiProducts]="relatedProducts()" [categorySlug]="prod.category.slug" />
+
+      @defer (on idle) {
+        <app-recently-viewed-section [excludeProductId]="prod.id" [limit]="4" />
+      } @placeholder {
+        <div aria-hidden="true"></div>
+      }
+    </div>
+  }
+</div>

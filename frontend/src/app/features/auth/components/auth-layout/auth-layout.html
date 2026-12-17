@@ -1,0 +1,58 @@
+<section class="auth-shell">
+  <div class="auth-shell__panel">
+    <aside class="auth-aside" aria-label="Storefront security highlights">
+      <a routerLink="/" class="auth-aside__brand">
+        <span class="auth-aside__logo" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3 3 8.25v7.5L12 21l9-5.25v-7.5L12 3Z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 12 21 8.25M12 12v9M12 12 3 8.25"
+            />
+          </svg>
+        </span>
+        <span class="auth-aside__name">{{ apiConfig.appName }}</span>
+      </a>
+
+      <div class="auth-aside__body">
+        <span class="auth-aside__pill">{{ badgeText() }}</span>
+        <h2 class="auth-aside__title">Curated shopping backed by end-to-end account protection.</h2>
+        <p class="auth-aside__copy">
+          Encrypted Argon2id credentials, short-lived signed sessions, and instant session
+          revocation keep your storefront profile secure.
+        </p>
+
+        <ul class="auth-aside__list">
+          <li>HttpOnly cookie sessions with automatic rotation</li>
+          <li>Verified email alerts for password changes</li>
+          <li>Fast checkout readiness &amp; saved delivery preferences</li>
+        </ul>
+      </div>
+
+      <p class="auth-aside__footer">Need help? Return to <a routerLink="/">storefront home</a>.</p>
+    </aside>
+
+    <div class="auth-card">
+      <header class="auth-card__header">
+        <h1 class="auth-card__title">{{ heading() }}</h1>
+        <p class="auth-card__subtitle">{{ subheading() }}</p>
+      </header>
+
+      <div class="auth-card__content">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+</section>

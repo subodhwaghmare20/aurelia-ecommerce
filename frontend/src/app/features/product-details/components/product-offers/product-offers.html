@@ -1,0 +1,22 @@
+<section class="offers-box" aria-labelledby="offers-heading">
+  <div class="offers-box__header">
+    <h3 id="offers-heading" class="offers-box__title">Available Offers</h3>
+    @if (badge(); as saleLabel) {
+      <span class="offers-box__sale-tag">{{ saleLabel }}</span>
+    }
+  </div>
+
+  <ul class="offers-box__list">
+    @for (offer of offers(); track offer.id) {
+      <li class="offers-box__item">
+        <span class="offers-box__item-title">
+          {{ offer.title }}
+          @if (offer.isDemo) {
+            <span class="offers-box__demo-tag">Demo</span>
+          }
+        </span>
+        <p class="offers-box__item-desc">{{ offer.description }}</p>
+      </li>
+    }
+  </ul>
+</section>

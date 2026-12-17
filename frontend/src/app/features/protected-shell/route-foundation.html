@@ -1,0 +1,27 @@
+<section class="container" style="padding: 2.5rem 1.25rem; max-width: 820px; margin: 0 auto">
+  <h1 style="margin: 0 0 0.5rem">{{ sectionTitle() }}</h1>
+  <p style="color: #475569; margin: 0 0 1.25rem">
+    Route protection foundation verified. Active roles:
+    <strong>{{ authorization.roles().join(', ') }}</strong>
+  </p>
+
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem">
+    <span *appHasPermission="'products:manage'" class="auth-alert auth-alert--info">
+      Permission Action Visible: Add / Edit Product (<code>products:manage</code>)
+    </span>
+    <span
+      *appHasPermission="['inventory:manage', 'inventory:update']; mode: 'any'"
+      class="auth-alert auth-alert--info"
+    >
+      Permission Action Visible: Inventory Adjustment
+    </span>
+    <span *appHasPermission="'orders:manage'" class="auth-alert auth-alert--info">
+      Permission Action Visible: Order Management (<code>orders:manage</code>)
+    </span>
+    <span *appHasPermission="'roles:assign'" class="auth-alert auth-alert--success">
+      Super-Admin Action Visible: Assign Roles (<code>roles:assign</code>)
+    </span>
+  </div>
+
+  <a routerLink="/" class="auth-link">Back to Storefront Home</a>
+</section>

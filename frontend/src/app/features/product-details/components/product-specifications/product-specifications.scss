@@ -1,0 +1,53 @@
+@use 'styles/variables' as *;
+
+.spec-table-wrap {
+  overflow-x: auto;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+
+  tr {
+    border-bottom: 1px solid $color-border-light;
+    display: flex;
+    flex-direction: column;
+    padding-block: $space-2;
+
+    @media (min-width: $breakpoint-sm) {
+      display: table-row;
+      padding-block: 0;
+    }
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: $space-1 0;
+
+    @media (min-width: $breakpoint-sm) {
+      padding: $space-3 $space-4;
+    }
+  }
+
+  th {
+    color: $color-text-secondary;
+    font-weight: $font-weight-semibold;
+    width: auto;
+
+    @media (min-width: $breakpoint-sm) {
+      width: 34%;
+      background-color: $color-bg;
+    }
+  }
+
+  td {
+    color: $color-text-primary;
+  }
+}
+
+.spec-empty {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}

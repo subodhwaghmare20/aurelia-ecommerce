@@ -1,0 +1,165 @@
+<app-account-shell>
+  <div class="acct-card">
+    <div class="ord-panel-head" style="margin-bottom: 1rem">
+      <div>
+        <h2 class="acct-card__title" style="margin: 0">My Product Reviews</h2>
+        <p class="acct-card__desc" style="margin: 0.25rem 0 0">
+          View published, pending, or moderated reviews you submitted for purchased items.
+        </p>
+      </div>
+      <a routerLink="/products" class="auth-btn auth-btn--secondary" style="width: auto">
+        Browse Products
+      </a>
+    </div>
+
+    @if (reviewService.errorMessage(); as error) {
+      <div class="auth-alert auth-alert--error" role="alert">{{ error }}</div>
+    }
+
+    @if (reviewService.isLoading() && reviewService.myReviews().length === 0) {
+      <div class="ord-skeleton-stack" aria-busy="true">
+        <div class="acct-skeleton" style="height: 120px"></div>
+        <div class="acct-skeleton" style="height: 120px"></div>
+      </div>
+    } @else if (reviewService.myReviews().length === 0) {
+      <div class="ord-empty">
+        <p><strong>You have not submitted any product reviews yet.</strong></p>
+        <p>Once an order is delivered, you can submit a verified review from the product page.</p>
+        <a routerLink="/account/orders" class="auth-btn" style="width: auto; margin-top: 0.75rem">
+          View My Orders
+        </a>
+      </div>
+    } @else {
+      <div class="rev-account-list">
+        @for (rev of reviewService.myReviews(); track rev.id) {
+          <article class="rev-account-card">
+            <div class="rev-account-card__top">
+              <div class="rev-account-card__product">
+                @if (rev.productImage) {
+                  <img
+                    [src]="rev.productImage"
+                    [alt]="rev.productName || 'Product'"
+                    class="rev-account-card__thumb"
+                  />
+                }
+                <div>
+                  @if (rev.productSlug) {
+                    <a [routerLink]="['/products', rev.productSlug]" class="rev-account-card__name">
+                      {{ rev.productName || 'Reviewed Product' }}
+                    </a>
+                  } @else {
+                    <span class="rev-account-card__name">{{ rev.productName || 'Product' }}</span>
+                  }
+                  <div class="rev-account-card__meta">
+                    <app-star-rating [rating]="rev.rating" [reviewCount]="1" />
+                    <time>{{ rev.createdAt | date: 'mediumDate' }}</time>
+                  </div>
+                </div>
+              </div>
+
+              <span class="rev-status-badge" [class]="'is-' + rev.status">
+                {{ formatStatusLabel(rev.status) }}
+              </span>
+            </div>
+
+            @if (rev.title) {
+              <h3 class="rev-account-card__title">{{ rev.title }}</h3>
+            }
+            <p class="rev-account-card__desc">{{ rev.description }}</p>
+
+            @if (rev.moderationReason) {
+              <div class="auth-alert auth-alert--error" style="margin-top: 0.5rem">
+                Moderation Note: {{ rev.moderationReason }}
+              </div>
+            }
+
+            <div class="rev-account-card__actions">
+              @if (rev.canEdit) {
+                <button
+                  type="button"
+                  class="auth-btn auth-btn--secondary"
+                  style="width: auto"
+                  (click)="startEdit(rev)"
+                >
+                  Edit Review
+                </button>
+              }
+
+              @if (confirmDeleteId() === rev.id) {
+                <button
+                  type="button"
+                  class="auth-btn ord-btn--danger"
+                  style="width: auto"
+                  [disabled]="reviewService.isSubmitting()"
+                  (click)="onConfirmDelete(rev.id)"
+                >
+                  Confirm Delete
+                </button>
+                <button
+                  type="button"
+                  class="auth-btn auth-btn--secondary"
+                  style="width: auto"
+                  (click)="confirmDeleteId.set(null)"
+                >
+                  Cancel
+                </button>
+              } @else if (rev.canDelete) {
+                <button
+                  type="button"
+                  class="auth-btn auth-btn--secondary ord-btn--danger"
+                  style="width: auto"
+                  (click)="confirmDeleteId.set(rev.id)"
+                >
+                  Delete
+                </button>
+              }
+            </div>
+
+            @if (editingReview()?.id === rev.id) {
+              <div class="rev-submit-panel" style="margin-top: 1rem">
+                <h4>Edit Your Review</h4>
+                <app-review-form
+                  [initialRating]="rev.rating"
+                  [initialTitle]="rev.title"
+                  [initialDescription]="rev.description"
+                  [existingImages]="rev.images"
+                  [submitting]="reviewService.isSubmitting()"
+                  [serverError]="reviewService.submitError()"
+                  submitLabel="Save Changes"
+                  (submitted)="onSaveEdit($event)"
+                  (cancelled)="editingReview.set(null)"
+                />
+              </div>
+            }
+          </article>
+        }
+      </div>
+
+      @if (reviewService.myPagination(); as pageMeta) {
+        @if (pageMeta.totalPages > 1) {
+          <nav class="ord-pagination" aria-label="My reviews pagination">
+            <button
+              type="button"
+              class="auth-btn auth-btn--secondary"
+              style="width: auto"
+              [disabled]="!pageMeta.hasPreviousPage || reviewService.isLoading()"
+              (click)="onPageChange(pageMeta.currentPage - 1)"
+            >
+              ← Previous
+            </button>
+            <span>Page {{ pageMeta.currentPage }} of {{ pageMeta.totalPages }}</span>
+            <button
+              type="button"
+              class="auth-btn auth-btn--secondary"
+              style="width: auto"
+              [disabled]="!pageMeta.hasNextPage || reviewService.isLoading()"
+              (click)="onPageChange(pageMeta.currentPage + 1)"
+            >
+              Next →
+            </button>
+          </nav>
+        }
+      }
+    }
+  </div>
+</app-account-shell>

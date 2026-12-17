@@ -1,0 +1,9 @@
+.home-storefront {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-loading,
+.home-empty {
+  padding-block: 2.5rem;
+}

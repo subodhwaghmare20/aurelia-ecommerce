@@ -1,0 +1,60 @@
+<nav class="desktop-nav" aria-label="Category navigation">
+  <div class="container">
+    <ul class="desktop-nav__list">
+      @for (category of categories; track category.id) {
+        <li
+          class="desktop-nav__item"
+          (mouseenter)="category.children?.length ? openDropdown(category.id) : closeDropdown()"
+          (mouseleave)="closeDropdown()"
+          (focusin)="category.children?.length ? openDropdown(category.id) : closeDropdown()"
+        >
+          <a
+            [routerLink]="category.route"
+            class="desktop-nav__link"
+            [class.desktop-nav__link--active]="previewService.activeCategorySlug() === category.id"
+            [attr.aria-haspopup]="category.children?.length ? 'true' : null"
+            [attr.aria-expanded]="
+              category.children?.length ? openDropdownId() === category.id : null
+            "
+            (click)="selectCategory(category.id)"
+          >
+            <span>{{ category.label }}</span>
+            @if (category.children?.length) {
+              <svg
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
+            }
+          </a>
+
+          @if (category.children?.length && openDropdownId() === category.id) {
+            <div class="desktop-nav__dropdown" role="menu">
+              <p class="desktop-nav__dropdown-heading">{{ category.label }}</p>
+              <ul class="desktop-nav__dropdown-list">
+                @for (sub of category.children; track sub.label) {
+                  <li role="none">
+                    <a
+                      role="menuitem"
+                      [routerLink]="sub.route"
+                      class="desktop-nav__dropdown-link"
+                      (click)="selectCategory(category.id)"
+                    >
+                      {{ sub.label }}
+                    </a>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</nav>

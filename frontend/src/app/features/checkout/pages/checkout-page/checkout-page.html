@@ -1,0 +1,102 @@
+<section class="chk-page" aria-labelledby="checkout-main-heading">
+  <div class="container">
+    <div class="chk-page__head">
+      <div>
+        <h1 id="checkout-main-heading" class="chk-page__title">Checkout</h1>
+        <p class="chk-page__sub">
+          Complete your delivery address, shipping estimate, and order review before payment.
+        </p>
+      </div>
+
+      <a routerLink="/cart" class="auth-btn auth-btn--secondary" style="width: auto">
+        ← Return to Cart
+      </a>
+    </div>
+
+    @if (checkoutService.isLoading() && !checkoutService.session()) {
+      <div class="acct-card" aria-busy="true">
+        <div class="acct-skeleton" style="height: 240px"></div>
+      </div>
+    } @else if (checkoutService.errorMessage(); as error) {
+      <div class="acct-card" role="alert">
+        <div class="auth-alert auth-alert--error" style="margin-bottom: 1rem">{{ error }}</div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+          @if (checkoutService.isExpired()) {
+            <button
+              type="button"
+              class="auth-btn"
+              style="width: auto"
+              (click)="onRestartExpiredCheckout()"
+            >
+              Start Fresh Checkout Session
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="auth-btn"
+              style="width: auto"
+              (click)="initializeCheckoutSession()"
+            >
+              Retry Checkout
+            </button>
+          }
+          <a routerLink="/cart" class="auth-btn auth-btn--secondary" style="width: auto">
+            Back to Shopping Cart
+          </a>
+        </div>
+      </div>
+    } @else if (checkoutService.session(); as session) {
+      <app-checkout-stepper
+        [currentStep]="checkoutService.currentStep()"
+        [highestUnlockedStep]="checkoutService.highestUnlockedStep()"
+        (stepSelected)="onStepSelected($event)"
+      />
+
+      <app-cart-stock-warning [warnings]="session.warnings" />
+
+      <div class="cart-layout">
+        <div class="chk-main-col">
+          @switch (checkoutService.currentStep()) {
+            @case (1) {
+              <app-delivery-address-selector
+                [selectedAddressId]="session.selectedAddressId"
+                [submitting]="checkoutService.isMutating()"
+                (addressConfirmed)="onAddressConfirmed($event)"
+              />
+            }
+            @case (2) {
+              <app-shipping-method-selector
+                [options]="checkoutService.shippingOptions()"
+                [deliveryNote]="checkoutService.shippingDeliveryNote()"
+                [selectedMethod]="session.shippingMethod"
+                [loading]="checkoutService.isMutating()"
+                (backClicked)="onStepSelected(1)"
+                (shippingConfirmed)="onShippingConfirmed($event)"
+              />
+            }
+            @case (3) {
+              <app-checkout-review-page
+                [externalSession]="session"
+                (backClicked)="onStepSelected(2)"
+              />
+            }
+            @case (4) {
+              <app-payment-preparation-page
+                [externalSession]="session"
+                (backClicked)="onStepSelected(3)"
+              />
+            }
+          }
+        </div>
+
+        <div class="chk-summary-col">
+          <app-checkout-summary
+            [summary]="session.summary"
+            [checkoutReference]="session.checkoutReference"
+            [sessionId]="session.sessionId"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</section>

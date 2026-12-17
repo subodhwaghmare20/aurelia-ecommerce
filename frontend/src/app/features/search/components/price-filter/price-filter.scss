@@ -1,0 +1,82 @@
+@use 'styles/variables' as *;
+
+.facet-group {
+  border-bottom: 1px solid $color-surface-muted;
+  padding-bottom: $space-4;
+
+  &__heading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text-secondary;
+  }
+}
+
+.price-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $space-3;
+}
+
+.price-clear {
+  font-size: $font-size-xs;
+  color: $color-secondary;
+  font-weight: $font-weight-semibold;
+}
+
+.price-slider {
+  margin-bottom: $space-3;
+
+  input[type='range'] {
+    width: 100%;
+    accent-color: $color-primary;
+  }
+
+  &__labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: $color-text-muted;
+  }
+}
+
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+
+  &__field {
+    flex: 1;
+    min-width: 0;
+
+    input {
+      width: 100%;
+      padding: $space-1 $space-2;
+      border: 1px solid $color-border-medium;
+      border-radius: $radius-sm;
+      font-size: $font-size-xs;
+    }
+  }
+
+  &__dash {
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+  }
+
+  &__apply {
+    padding: $space-1 $space-3;
+    border-radius: $radius-sm;
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.price-error {
+  margin-top: $space-2;
+  font-size: $font-size-xs;
+  color: $color-error;
+}

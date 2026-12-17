@@ -1,0 +1,72 @@
+<form class="ord-filters" (ngSubmit)="onApply()" aria-label="Filter order history">
+  <div class="ord-filters__field">
+    <label for="ord-search">Order Number</label>
+    <input
+      id="ord-search"
+      name="search"
+      type="search"
+      placeholder="e.g. ORD-20261206"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+  </div>
+
+  <div class="ord-filters__field">
+    <label for="ord-status">Fulfillment Status</label>
+    <select id="ord-status" name="status" [ngModel]="status()" (ngModelChange)="status.set($event)">
+      <option value="">All Statuses</option>
+      <option value="confirmed">Confirmed</option>
+      <option value="processing">Processing</option>
+      <option value="packed">Packed</option>
+      <option value="shipped">Shipped</option>
+      <option value="out_for_delivery">Out for Delivery</option>
+      <option value="delivered">Delivered</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  </div>
+
+  <div class="ord-filters__field">
+    <label for="ord-from">From Date</label>
+    <input
+      id="ord-from"
+      name="dateFrom"
+      type="date"
+      [ngModel]="dateFrom()"
+      (ngModelChange)="dateFrom.set($event)"
+    />
+  </div>
+
+  <div class="ord-filters__field">
+    <label for="ord-to">To Date</label>
+    <input
+      id="ord-to"
+      name="dateTo"
+      type="date"
+      [ngModel]="dateTo()"
+      (ngModelChange)="dateTo.set($event)"
+    />
+  </div>
+
+  <div class="ord-filters__field">
+    <label for="ord-sort">Sort</label>
+    <select id="ord-sort" name="sort" [ngModel]="sort()" (ngModelChange)="sort.set($event)">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+    </select>
+  </div>
+
+  <div class="ord-filters__actions">
+    <button type="submit" class="auth-btn" style="width: auto" [disabled]="loading()">
+      Apply Filters
+    </button>
+    <button
+      type="button"
+      class="auth-btn auth-btn--secondary"
+      style="width: auto"
+      [disabled]="loading()"
+      (click)="onReset()"
+    >
+      Reset
+    </button>
+  </div>
+</form>

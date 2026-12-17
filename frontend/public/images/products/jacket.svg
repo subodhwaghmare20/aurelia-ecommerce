@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Tailored Utility Jacket">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf6f0" />
+      <stop offset="100%" stop-color="#ece2d4" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <path d="M156 96 L200 116 L244 96 L296 138 L272 174 L250 158 V284 H150 V158 L128 174 L104 138 Z" fill="#334155" />
+      <line x1="200" y1="116" x2="200" y2="284" stroke="#0f172a" stroke-width="5" />
+      <rect x="160" y="198" width="28" height="34" rx="4" fill="#1e293b" />
+      <rect x="212" y="198" width="28" height="34" rx="4" fill="#1e293b" />
+</svg>

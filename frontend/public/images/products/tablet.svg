@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="11-inch Studio Tablet">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e5e7eb" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="108" y="88" width="184" height="222" rx="18" fill="#0f172a" />
+      <rect x="120" y="102" width="160" height="194" rx="8" fill="#1e293b" />
+      <rect x="138" y="122" width="124" height="72" rx="8" fill="#38bdf8" opacity="0.28" />
+      <rect x="138" y="210" width="90" height="10" rx="5" fill="#94a3b8" />
+      <rect x="138" y="232" width="120" height="10" rx="5" fill="#64748b" />
+</svg>

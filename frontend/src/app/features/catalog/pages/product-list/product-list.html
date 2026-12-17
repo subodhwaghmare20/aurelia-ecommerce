@@ -1,0 +1,56 @@
+<div class="container catalog-page">
+  <app-breadcrumb [items]="breadcrumbs()" />
+
+  <header class="catalog-header">
+    <h1 class="catalog-header__title">{{ pageHeading() }}</h1>
+    <p class="catalog-header__description">{{ pageDescription() }}</p>
+  </header>
+
+  <div class="catalog-layout">
+    <app-product-filter-sidebar
+      [categories]="categories()"
+      [brands]="brands()"
+      [activeFilters]="activeFilters()"
+      [availableAttributes]="availableAttributes()"
+      [lockedCategorySlug]="lockedCategorySlug()"
+      [lockedBrandSlug]="lockedBrandSlug()"
+      [isMobileOpen]="isMobileFiltersOpen()"
+      (filtersApplied)="onFiltersApplied($event)"
+      (filtersCleared)="onClearAllFilters()"
+      (closeMobile)="isMobileFiltersOpen.set(false)"
+    />
+
+    <div class="catalog-content">
+      <app-catalog-toolbar
+        [pagination]="pagination()"
+        [currentSort]="activeFilters().sort ?? 'popularity'"
+        [activeFilterCount]="activeFilterCount()"
+        (sortChanged)="onSortChange($event)"
+        (openMobileFilters)="isMobileFiltersOpen.set(true)"
+      />
+
+      @if (isLoading()) {
+        <app-product-grid-skeleton [count]="8" />
+      } @else if (isNotFound()) {
+        <app-empty-state
+          title="Collection not found"
+          message="This category or brand does not exist or is currently unavailable. Explore all published products instead."
+          actionLabel="Browse All Products"
+          (actionClicked)="onBrowseAll()"
+        />
+      } @else if (errorMessage(); as error) {
+        <app-error-state [message]="error" (retryClicked)="retryLoad()" />
+      } @else if (products().length === 0) {
+        <app-empty-state
+          title="No matching products"
+          message="No products match your current filter or search criteria. Clear filters to explore the full catalog."
+          actionLabel="Clear All Filters"
+          (actionClicked)="onClearAllFilters()"
+        />
+      } @else {
+        <app-product-grid [products]="products()" />
+        <app-catalog-pagination [pagination]="pagination()" (pageChanged)="onPageChange($event)" />
+      }
+    </div>
+  </div>
+</div>

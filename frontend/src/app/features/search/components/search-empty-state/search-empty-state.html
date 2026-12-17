@@ -1,0 +1,39 @@
+<div class="search-empty" role="status">
+  <h2 class="search-empty__title">
+    @if (query()) {
+      No products found for “{{ query() }}”
+    } @else {
+      No products match your selected filters
+    }
+  </h2>
+
+  <ul class="search-empty__tips">
+    @for (tip of tips; track tip) {
+      <li>{{ tip }}</li>
+    }
+  </ul>
+
+  <div class="search-empty__actions">
+    <button type="button" class="search-empty__btn" (click)="clearFilters.emit()">
+      Clear All Filters
+    </button>
+    @for (term of suggestedQueries; track term) {
+      <button type="button" class="search-empty__chip" (click)="quickSearch.emit(term)">
+        Try “{{ term }}”
+      </button>
+    }
+  </div>
+
+  @if (popularCategories().length > 0) {
+    <div class="search-empty__cats">
+      <p class="search-empty__cats-title">Popular Categories</p>
+      <div class="search-empty__cat-links">
+        @for (cat of popularCategories().slice(0, 6); track cat.id) {
+          <a [routerLink]="['/products/category', cat.slug]" class="search-empty__cat-link">
+            {{ cat.name }}
+          </a>
+        }
+      </div>
+    </div>
+  }
+</div>

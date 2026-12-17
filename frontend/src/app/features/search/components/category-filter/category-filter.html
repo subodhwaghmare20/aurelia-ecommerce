@@ -1,0 +1,33 @@
+<section class="facet-group" aria-label="Category filters">
+  <h3 class="facet-group__heading">Categories</h3>
+  <ul class="cat-filter-list">
+    @for (cat of categoryTree(); track cat.id) {
+      <li>
+        <label class="facet-check">
+          <input type="checkbox" [checked]="isSelected(cat.slug)" (change)="toggleSlug(cat.slug)" />
+          <span class="facet-check__label">{{ cat.name }}</span>
+          @if (countBySlug().get(cat.slug); as cnt) {
+            <span class="facet-check__count">({{ cnt }})</span>
+          }
+        </label>
+
+        @if (cat.subcategories.length > 0) {
+          <ul class="cat-filter-list__subs">
+            @for (sub of cat.subcategories; track sub.id) {
+              <li>
+                <label class="facet-check facet-check--sub">
+                  <input
+                    type="checkbox"
+                    [checked]="isSelected(sub.slug)"
+                    (change)="toggleSlug(sub.slug)"
+                  />
+                  <span class="facet-check__label">{{ sub.name }}</span>
+                </label>
+              </li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ul>
+</section>

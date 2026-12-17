@@ -1,0 +1,54 @@
+<section class="facet-group" aria-label="Price filter">
+  <div class="price-head">
+    <h3 class="facet-group__heading">Price (INR)</h3>
+    @if (minPrice() !== undefined || maxPrice() !== undefined) {
+      <button type="button" class="price-clear" (click)="clear()">Clear</button>
+    }
+  </div>
+
+  <div class="price-slider">
+    <label for="price-max-slider" class="sr-only">Maximum price slider</label>
+    <input
+      id="price-max-slider"
+      type="range"
+      [min]="boundsMin()"
+      [max]="sliderMax()"
+      step="500"
+      [value]="sliderValue()"
+      (input)="onSliderInput($event)"
+    />
+    <div class="price-slider__labels">
+      <span>₹{{ boundsMin() }}</span>
+      <span>Up to ₹{{ sliderValue() }}</span>
+    </div>
+  </div>
+
+  <div class="price-inputs">
+    <label class="price-inputs__field">
+      <span class="sr-only">Minimum price</span>
+      <input
+        type="number"
+        min="0"
+        placeholder="Min ₹"
+        [ngModel]="draftMin()"
+        (ngModelChange)="draftMin.set($event)"
+      />
+    </label>
+    <span class="price-inputs__dash">–</span>
+    <label class="price-inputs__field">
+      <span class="sr-only">Maximum price</span>
+      <input
+        type="number"
+        min="0"
+        placeholder="Max ₹"
+        [ngModel]="draftMax()"
+        (ngModelChange)="draftMax.set($event)"
+      />
+    </label>
+    <button type="button" class="price-inputs__apply" (click)="apply()">Apply</button>
+  </div>
+
+  @if (validationError(); as err) {
+    <p class="price-error" role="alert">{{ err }}</p>
+  }
+</section>

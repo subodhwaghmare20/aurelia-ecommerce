@@ -1,0 +1,51 @@
+<section class="delivery-box" aria-labelledby="delivery-heading">
+  <h3 id="delivery-heading" class="delivery-box__title">Delivery &amp; Returns</h3>
+
+  <form class="delivery-box__form" [formGroup]="form" (ngSubmit)="onCheck()" novalidate>
+    <label for="delivery-pincode" class="sr-only">Enter 6-digit Indian PIN code</label>
+    <input
+      id="delivery-pincode"
+      type="text"
+      inputmode="numeric"
+      maxlength="6"
+      formControlName="pincode"
+      placeholder="Enter 6-digit PIN code (e.g. 560001)"
+      class="delivery-box__input"
+      [attr.aria-invalid]="
+        (form.controls.pincode.invalid && (form.controls.pincode.touched || hasAttempted())) || null
+      "
+    />
+    <button type="submit" class="delivery-box__btn">Check</button>
+  </form>
+
+  @if (form.controls.pincode.invalid && (form.controls.pincode.touched || hasAttempted())) {
+    <p class="delivery-box__error" role="alert">
+      Please enter a valid 6-digit Indian PIN code (e.g. 400001 or 560001).
+    </p>
+  }
+
+  @if (result(); as check) {
+    <div class="delivery-box__result" role="status" aria-live="polite">
+      <p class="delivery-box__result-main">
+        PIN <strong>{{ check.pincode }}</strong>: {{ check.estimatedWindow }}
+      </p>
+      <p class="delivery-box__result-sub">{{ check.shippingFeeNote }}</p>
+      <p class="delivery-box__demo-note">{{ check.isDemoNotice }}</p>
+    </div>
+  } @else {
+    <p class="delivery-box__hint">{{ shippingHeadline() }}</p>
+  }
+
+  <ul class="delivery-box__policies">
+    <li>
+      {{ returnEligible() ? returnWindowDays() + '-day return eligible' : 'Non-returnable item' }}
+    </li>
+    <li>
+      {{
+        replacementEligible()
+          ? replacementWindowDays() + '-day replacement eligible'
+          : 'No replacement policy'
+      }}
+    </li>
+  </ul>
+</section>

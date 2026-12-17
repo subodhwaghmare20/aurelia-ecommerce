@@ -1,0 +1,46 @@
+<aside class="cart-summary-card ord-price-card" aria-label="Order price summary">
+  <h2 class="cart-summary-card__title">{{ title() }}</h2>
+
+  <dl class="cart-summary-card__rows">
+    <div class="cart-summary-card__row">
+      <dt>Items Subtotal (MRP)</dt>
+      <dd>{{ formatInr(pricing().subtotal) }}</dd>
+    </div>
+
+    @if (pricing().itemDiscountsPaise > 0) {
+      <div class="cart-summary-card__row cart-summary-card__row--discount">
+        <dt>Item Discounts</dt>
+        <dd>-{{ formatInr(pricing().itemDiscounts) }}</dd>
+      </div>
+    }
+
+    @if (pricing().couponDiscountPaise > 0) {
+      <div class="cart-summary-card__row cart-summary-card__row--discount">
+        <dt>Coupon Discount</dt>
+        <dd>-{{ formatInr(pricing().couponDiscount) }}</dd>
+      </div>
+    }
+
+    <div class="cart-summary-card__row">
+      <dt>Shipping Charges</dt>
+      <dd>
+        {{ pricing().shippingChargesPaise === 0 ? 'FREE' : formatInr(pricing().shippingCharges) }}
+      </dd>
+    </div>
+
+    <div class="cart-summary-card__row">
+      <dt>
+        Taxes &amp; GST
+        @if (pricing().exclusiveTaxPaise === 0 && pricing().taxAmountPaise > 0) {
+          <span>(Included in item prices)</span>
+        }
+      </dt>
+      <dd>{{ formatInr(pricing().taxAmount) }}</dd>
+    </div>
+
+    <div class="cart-summary-card__row cart-summary-card__row--total">
+      <dt>Grand Total ({{ pricing().currency }})</dt>
+      <dd>{{ formatInr(pricing().grandTotal) }}</dd>
+    </div>
+  </dl>
+</aside>

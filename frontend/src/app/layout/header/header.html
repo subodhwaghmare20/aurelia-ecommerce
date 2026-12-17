@@ -1,0 +1,208 @@
+<header class="site-header">
+  <div class="container site-header__main">
+    <div class="site-header__brand-group">
+      <button
+        type="button"
+        class="site-header__menu-toggle"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        aria-controls="primary-navigation"
+        aria-label="Open category navigation menu"
+        (click)="toggleMobileMenu()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+          />
+        </svg>
+      </button>
+
+      <a routerLink="/" class="brand-logo" (click)="closeMobileMenu()">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3 3 8.25v7.5L12 21l9-5.25v-7.5L12 3Z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 12 21 8.25M12 12v9M12 12 3 8.25"
+            />
+          </svg>
+        </span>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">{{ apiConfig.appName }}</span>
+          <span class="brand-logo__tagline">Curated Storefront</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="site-header__search">
+      <app-search-bar />
+    </div>
+
+    <div class="header-actions" aria-label="Account, wishlist and cart shortcuts">
+      @if (authService.user(); as currentUser) {
+        <a
+          [routerLink]="currentUser.emailVerified ? '/account' : '/verify-email'"
+          class="header-action"
+          [attr.aria-label]="'Customer account for ' + currentUser.firstName"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z"
+            />
+          </svg>
+          <span class="header-action__label">
+            Hi, {{ currentUser.firstName }}
+            @if (!currentUser.emailVerified) {
+              (Verify)
+            }
+          </span>
+        </a>
+
+        @defer (when authService.isAuthenticated()) {
+          <app-notification-bell [adminMode]="false" />
+        } @placeholder {
+          <span class="sr-only"></span>
+        }
+
+        <button type="button" class="header-action" aria-label="Sign out" (click)="onLogoutClick()">
+          <span class="header-action__label">Sign Out</span>
+        </button>
+      } @else {
+        <a routerLink="/login" class="header-action" aria-label="Sign in to customer account">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z"
+            />
+          </svg>
+          <span class="header-action__label">Sign In</span>
+        </a>
+      }
+
+      <a
+        routerLink="/compare"
+        class="header-action"
+        [attr.aria-label]="'Compare products with ' + comparisonService.compareCount() + ' items'"
+      >
+        <span class="header-action__icon-wrap">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"
+            />
+          </svg>
+          <span class="header-action__badge">{{ comparisonService.compareCount() }}</span>
+        </span>
+        <span class="header-action__label">Compare</span>
+      </a>
+
+      <a
+        routerLink="/account/wishlist"
+        class="header-action"
+        [attr.aria-label]="'Wishlist with ' + wishlistService.wishlistCount() + ' items'"
+      >
+        <span class="header-action__icon-wrap">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+            />
+          </svg>
+          <span class="header-action__badge">{{ wishlistService.wishlistCount() }}</span>
+        </span>
+        <span class="header-action__label">Wishlist</span>
+      </a>
+
+      <a
+        routerLink="/cart"
+        class="header-action header-action--cart"
+        [attr.aria-label]="'Shopping cart with ' + cartService.itemCount() + ' items'"
+      >
+        <span class="header-action__icon-wrap">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"
+            />
+          </svg>
+          <span class="header-action__badge">{{ cartService.itemCount() }}</span>
+        </span>
+        <span class="header-action__label">Cart</span>
+      </a>
+    </div>
+  </div>
+
+  <app-main-nav />
+  @defer (when isMobileMenuOpen()) {
+    <app-mobile-menu [isOpen]="isMobileMenuOpen()" (closeMenu)="closeMobileMenu()" />
+  } @placeholder {
+    <span></span>
+  }
+</header>

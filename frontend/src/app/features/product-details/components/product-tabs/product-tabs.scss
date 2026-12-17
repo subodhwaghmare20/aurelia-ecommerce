@@ -1,0 +1,127 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.product-tabs {
+  @include surface-card;
+  overflow: hidden;
+
+  &__bar {
+    display: none;
+    border-bottom: 1px solid $color-border-light;
+    background-color: $color-bg;
+    padding-inline: $space-4;
+    gap: $space-2;
+
+    @include respond-above($breakpoint-md) {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  &__tab {
+    padding: $space-4 $space-3;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+
+    &--active {
+      color: $color-primary;
+      border-bottom-color: $color-primary;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__accordion-item {
+    border-bottom: 1px solid $color-border-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include respond-above($breakpoint-md) {
+      border-bottom: none;
+    }
+  }
+
+  &__accordion-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-4;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    background-color: $color-bg;
+    text-align: left;
+
+    @include respond-above($breakpoint-md) {
+      display: none;
+    }
+  }
+
+  &__panel {
+    padding: $space-5;
+
+    @include respond-above($breakpoint-md) {
+      padding: $space-6;
+    }
+  }
+}
+
+.info-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-1;
+    padding-bottom: $space-2;
+    border-bottom: 1px solid $color-surface-muted;
+    font-size: $font-size-sm;
+
+    @include respond-above($breakpoint-sm) {
+      grid-template-columns: 14rem 1fr;
+      gap: $space-4;
+    }
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    dt {
+      color: $color-text-secondary;
+      font-weight: $font-weight-semibold;
+    }
+
+    dd {
+      margin: 0;
+      color: $color-text-primary;
+    }
+  }
+}
+
+.policy-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-relaxed;
+
+  strong {
+    color: $color-text-primary;
+  }
+}

@@ -1,0 +1,138 @@
+<form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (serverError()) {
+    <div class="auth-alert auth-alert--error" role="alert">{{ serverError() }}</div>
+  }
+
+  <div class="auth-row-2">
+    <div class="auth-field">
+      <label class="auth-field__label" for="reg-first-name">
+        First Name <span class="auth-field__req" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="reg-first-name"
+        type="text"
+        class="auth-input"
+        [class.auth-input--invalid]="
+          form.controls.firstName.invalid && form.controls.firstName.touched
+        "
+        formControlName="firstName"
+        autocomplete="given-name"
+        placeholder="Aarav"
+      />
+      <div class="auth-field__errors" aria-live="polite">
+        @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
+          <span>Enter 2 to 80 characters.</span>
+        }
+      </div>
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="reg-last-name">
+        Last Name <span class="auth-field__req" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="reg-last-name"
+        type="text"
+        class="auth-input"
+        [class.auth-input--invalid]="
+          form.controls.lastName.invalid && form.controls.lastName.touched
+        "
+        formControlName="lastName"
+        autocomplete="family-name"
+        placeholder="Sharma"
+      />
+      <div class="auth-field__errors" aria-live="polite">
+        @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+          <span>Enter 2 to 80 characters.</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-field">
+    <label class="auth-field__label" for="reg-email">
+      Email Address <span class="auth-field__req" aria-hidden="true">*</span>
+    </label>
+    <input
+      id="reg-email"
+      type="email"
+      class="auth-input"
+      [class.auth-input--invalid]="form.controls.email.invalid && form.controls.email.touched"
+      formControlName="email"
+      autocomplete="email"
+      placeholder="aarav@example.com"
+    />
+    <div class="auth-field__errors" aria-live="polite">
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <span>Enter a valid email address.</span>
+      }
+    </div>
+  </div>
+
+  <div class="auth-field">
+    <label class="auth-field__label" for="reg-mobile">
+      Mobile Number <span class="auth-field__req" aria-hidden="true">*</span>
+    </label>
+    <input
+      id="reg-mobile"
+      type="tel"
+      class="auth-input"
+      [class.auth-input--invalid]="
+        form.controls.mobileNumber.invalid && form.controls.mobileNumber.touched
+      "
+      formControlName="mobileNumber"
+      autocomplete="tel"
+      placeholder="+919876543210"
+    />
+    <div class="auth-field__errors" aria-live="polite">
+      @if (form.controls.mobileNumber.touched && form.controls.mobileNumber.invalid) {
+        <span>Enter a valid mobile number (8-15 digits, optional + code).</span>
+      }
+    </div>
+  </div>
+
+  <app-password-input
+    inputId="reg-password"
+    label="Password"
+    [control]="form.controls.password"
+    autocomplete="new-password"
+    placeholder="Create a strong password"
+    [showStrength]="true"
+  />
+
+  <app-password-input
+    inputId="reg-confirm-password"
+    label="Confirm Password"
+    [control]="form.controls.confirmPassword"
+    autocomplete="new-password"
+    placeholder="Re-enter password"
+    [mismatchError]="hasPasswordMismatch"
+  />
+
+  <div class="auth-field">
+    <label class="auth-check">
+      <input type="checkbox" formControlName="acceptedTerms" />
+      <span>
+        I agree to the Aurelia Commerce Terms of Service and Privacy Notice for customer account
+        management.
+      </span>
+    </label>
+    <div class="auth-field__errors" aria-live="polite">
+      @if (form.controls.acceptedTerms.touched && form.controls.acceptedTerms.invalid) {
+        <span>You must accept the terms to register.</span>
+      }
+    </div>
+  </div>
+
+  <button type="submit" class="auth-btn" [disabled]="submitting() || form.invalid">
+    @if (submitting()) {
+      <span>Creating account...</span>
+    } @else {
+      <span>Create Account</span>
+    }
+  </button>
+
+  <p class="auth-divider">
+    Already have an account? <a routerLink="/login" class="auth-link">Sign in</a>
+  </p>
+</form>

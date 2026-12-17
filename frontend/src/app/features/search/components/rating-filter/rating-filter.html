@@ -1,0 +1,32 @@
+<section class="facet-group" aria-label="Customer rating filter">
+  <h3 class="facet-group__heading">Customer Rating</h3>
+  <div class="facet-chips">
+    @for (stars of ratingOptions; track stars) {
+      <button
+        type="button"
+        class="facet-chip"
+        [class.facet-chip--active]="selectedRating() === stars"
+        [attr.aria-pressed]="selectedRating() === stars"
+        (click)="toggleRating(stars)"
+      >
+        {{ stars }}★ &amp; above
+      </button>
+    }
+  </div>
+</section>
+
+<section class="facet-group" aria-label="Discount filter">
+  <h3 class="facet-group__heading">Discount</h3>
+  <div class="facet-list">
+    @for (opt of discountOptions; track opt.value) {
+      <label class="facet-check">
+        <input
+          type="checkbox"
+          [checked]="selectedDiscount() === opt.value"
+          (change)="toggleDiscount(opt.value)"
+        />
+        <span>{{ opt.label }}</span>
+      </label>
+    }
+  </div>
+</section>

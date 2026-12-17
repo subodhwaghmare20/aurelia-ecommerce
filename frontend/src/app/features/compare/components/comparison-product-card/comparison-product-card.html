@@ -1,0 +1,62 @@
+<div class="cmp-prod-head">
+  <div style="display: flex; justify-content: flex-end">
+    <button
+      type="button"
+      class="auth-btn auth-btn--secondary"
+      style="width: auto; min-height: 28px; padding: 0.2rem 0.55rem; font-size: 0.78rem"
+      [attr.aria-label]="'Remove ' + product().name + ' from comparison'"
+      (click)="removeClicked.emit(product())"
+    >
+      Remove
+    </button>
+  </div>
+
+  <a
+    [routerLink]="['/products', product().slug]"
+    style="display: flex; justify-content: center; padding: 0.35rem 0"
+  >
+    <img
+      [src]="product().mainImage.url || '/images/products/headphones.svg'"
+      [alt]="product().name"
+      style="width: 110px; height: 110px; object-fit: contain"
+    />
+  </a>
+
+  <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase">
+    {{ product().brand.name }}
+  </span>
+
+  <a
+    [routerLink]="['/products', product().slug]"
+    style="color: #0f172a; font-weight: 600; font-size: 0.92rem; text-decoration: none"
+  >
+    {{ product().name }}
+  </a>
+
+  <app-price-display
+    [currentPrice]="product().pricing.sellingPrice"
+    [originalPrice]="product().pricing.originalPrice"
+    [discountPercentage]="product().pricing.discountPercentage"
+  />
+
+  <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.35rem">
+    <button
+      type="button"
+      class="auth-btn auth-btn--secondary"
+      style="width: auto; min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.78rem"
+      (click)="onWishlistToggle()"
+    >
+      {{ isWishlisted() ? 'Wishlisted ♥' : 'Wishlist ♡' }}
+    </button>
+
+    <button
+      type="button"
+      class="auth-btn"
+      style="width: auto; min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.78rem"
+      [disabled]="product().availability === 'out_of_stock' || isAddingToCart()"
+      (click)="onAddToCart()"
+    >
+      {{ isAddingToCart() ? 'Adding...' : 'Add to Cart' }}
+    </button>
+  </div>
+</div>

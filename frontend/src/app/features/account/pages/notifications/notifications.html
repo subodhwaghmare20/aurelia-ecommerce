@@ -1,0 +1,127 @@
+<app-account-shell [loading]="loading()">
+  <div class="acct-card">
+    <div
+      style="
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      "
+    >
+      <h2 class="acct-card__title" style="margin: 0">Communication &amp; Notification Settings</h2>
+      <a
+        routerLink="/account/notifications/inbox"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+      >
+        Open Notification Inbox →
+      </a>
+    </div>
+    <p class="acct-card__desc">
+      Manage transactional emails, in-app alerts, and promotional communication consent. Essential
+      security alerts remain enabled to protect your account.
+    </p>
+
+    @if (loading()) {
+      <div class="acct-skeleton" style="height: 220px"></div>
+    } @else {
+      @if (error()) {
+        <div class="auth-alert auth-alert--error" role="alert" style="margin-bottom: 1rem">
+          {{ error() }}
+        </div>
+      }
+      @if (saveMessage()) {
+        <div class="auth-alert auth-alert--success" role="status" style="margin-bottom: 1rem">
+          {{ saveMessage() }}
+        </div>
+      }
+
+      <div>
+        <app-preference-toggle
+          toggleId="notif-inapp"
+          label="In-App Notifications"
+          description="Show real-time alerts in the storefront notification bell and inbox."
+          [checked]="prefs().inAppNotifications ?? true"
+          (toggled)="updateField('inAppNotifications', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-email"
+          label="Transactional Emails"
+          description="Receive order, shipping, return, refund, and support updates by email."
+          [checked]="prefs().emailNotifications ?? true"
+          (toggled)="updateField('emailNotifications', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-orders"
+          label="Order &amp; Payment Updates"
+          description="Order confirmation, status transitions, and payment receipts."
+          [checked]="prefs().orderUpdates"
+          (toggled)="updateField('orderUpdates', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-shipments"
+          label="Shipment &amp; Delivery Updates"
+          description="Carrier dispatch and out-for-delivery milestones."
+          [checked]="prefs().shipmentUpdates ?? true"
+          (toggled)="updateField('shipmentUpdates', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-returns"
+          label="Returns &amp; Refunds"
+          description="Return approvals, inspections, and refund settlement progress."
+          [checked]="prefs().returnUpdates ?? true"
+          (toggled)="updateField('returnUpdates', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-support"
+          label="Support Ticket Replies"
+          description="Notifications when our support team responds to your requests."
+          [checked]="prefs().supportUpdates ?? true"
+          (toggled)="updateField('supportUpdates', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-promo-email"
+          label="Promotional Emails"
+          description="Curated member discounts, seasonal campaigns, and price drops."
+          [checked]="prefs().promotionalEmails ?? prefs().promotions"
+          (toggled)="updateField('promotionalEmails', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-promo-sms"
+          label="Promotional SMS"
+          description="Flash deals and restock alerts via SMS when supported."
+          [checked]="prefs().promotionalSms ?? false"
+          (toggled)="updateField('promotionalSms', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-announcements"
+          label="Product Announcements"
+          description="New category launches and flagship releases."
+          [checked]="prefs().productAnnouncements ?? false"
+          (toggled)="updateField('productAnnouncements', $event)"
+        />
+        <app-preference-toggle
+          toggleId="notif-security"
+          label="Security Alerts"
+          description="Password updates and unusual session activity warnings."
+          [checked]="prefs().securityAlerts"
+          (toggled)="updateField('securityAlerts', $event)"
+        />
+      </div>
+
+      <div style="margin-top: 1.25rem">
+        <button
+          type="button"
+          class="auth-btn"
+          style="width: auto; min-width: 210px"
+          [disabled]="saving()"
+          (click)="saveSettings()"
+        >
+          {{ saving() ? 'Saving...' : 'Save Notification Settings' }}
+        </button>
+      </div>
+    }
+  </div>
+</app-account-shell>

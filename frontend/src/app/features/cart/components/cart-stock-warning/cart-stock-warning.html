@@ -1,0 +1,10 @@
+@if (warnings().length > 0) {
+  <div class="cart-warnings" role="status" aria-live="polite">
+    <strong class="cart-warnings__heading">Cart updates &amp; stock notices</strong>
+    <ul class="cart-warnings__list">
+      @for (warning of warnings(); track $index) {
+        <li>{{ warning.message }}</li>
+      }
+    </ul>
+  </div>
+}

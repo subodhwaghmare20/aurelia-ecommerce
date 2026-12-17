@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Electronics category illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="86" y="102" width="228" height="148" rx="14" fill="#0f172a" />
+      <rect x="98" y="114" width="204" height="120" rx="6" fill="#334155" />
+      <path d="M104 218 L156 164 L198 196 L246 146 L296 218 Z" fill="#64748b" opacity="0.55" />
+      <path d="M62 254 H338 L322 276 H78 Z" fill="#1e293b" />
+      <rect x="174" y="258" width="52" height="5" rx="2.5" fill="#94a3b8" />
+</svg>

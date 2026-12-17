@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+deploy/.env.*
+!deploy/.env.production.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Build outputs
+dist/
+frontend/dist/
+backend/dist/
+out-tsc/
+
+# Angular cache & build artifacts
+frontend/.angular/cache/
+frontend/.sass-cache/
+frontend/coverage/
+backend/coverage/
+e2e/test-results/
+test-results/
+playwright-report/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Local dev uploaded media
+backend/uploads/
+backend/private-uploads/

@@ -1,0 +1,32 @@
+<div class="cmp-controls">
+  <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center">
+    <label class="auth-check" style="align-items: center">
+      <input
+        type="checkbox"
+        [checked]="highlightDifferences()"
+        (change)="highlightToggled.emit(!highlightDifferences())"
+      />
+      <span>Highlight differences</span>
+    </label>
+
+    <label class="auth-check" style="align-items: center">
+      <input
+        type="checkbox"
+        [checked]="showDifferencesOnly()"
+        (change)="onlyDifferencesToggled.emit(!showDifferencesOnly())"
+      />
+      <span>Show differences only</span>
+    </label>
+  </div>
+
+  @if (productCount() > 0) {
+    <button
+      type="button"
+      class="auth-btn auth-btn--secondary"
+      style="width: auto; min-height: 38px; padding: 0.4rem 0.9rem"
+      (click)="clearClicked.emit()"
+    >
+      Clear Comparison ({{ productCount() }}/4)
+    </button>
+  }
+</div>

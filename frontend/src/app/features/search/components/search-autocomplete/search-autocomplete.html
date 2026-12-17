@@ -1,0 +1,74 @@
+<div
+  id="header-search-suggestions"
+  class="autocomplete-panel"
+  role="listbox"
+  aria-label="Search suggestions"
+>
+  @if (isLoading()) {
+    <div class="autocomplete-panel__status" role="status">Searching catalog...</div>
+  } @else if (options().length === 0) {
+    <div class="autocomplete-panel__empty">
+      No matching products or categories found for "{{ query() }}". Press Enter to run a full
+      search.
+    </div>
+  } @else {
+    @if (!query().trim() && hasRecentSearches()) {
+      <div class="autocomplete-panel__top-bar">
+        <span class="autocomplete-panel__heading">Recent &amp; Popular</span>
+        <button
+          type="button"
+          class="autocomplete-panel__clear-recent"
+          (mousedown)="$event.preventDefault()"
+          (click)="clearRecentClicked.emit()"
+        >
+          Clear Recent
+        </button>
+      </div>
+    }
+
+    <ul class="autocomplete-panel__list">
+      @for (opt of options(); track opt.id; let idx = $index) {
+        <li [id]="'search-opt-' + idx" role="option" [attr.aria-selected]="activeIndex() === idx">
+          <button
+            type="button"
+            class="autocomplete-item"
+            [class.autocomplete-item--active]="activeIndex() === idx"
+            (mousedown)="$event.preventDefault()"
+            (click)="optionSelected.emit(opt)"
+          >
+            @if (opt.kind === 'product' && opt.thumbnailUrl) {
+              <img
+                [ngSrc]="opt.thumbnailUrl"
+                [alt]="opt.label"
+                width="40"
+                height="40"
+                class="autocomplete-item__thumb"
+              />
+            } @else {
+              <span class="autocomplete-item__badge">{{ opt.kind }}</span>
+            }
+
+            <span class="autocomplete-item__copy">
+              <span class="autocomplete-item__label">
+                @for (seg of highlightSegments(opt.label); track $index) {
+                  @if (seg.match) {
+                    <mark class="autocomplete-item__mark">{{ seg.text }}</mark>
+                  } @else {
+                    <span>{{ seg.text }}</span>
+                  }
+                }
+              </span>
+              @if (opt.subtitle) {
+                <span class="autocomplete-item__sub">{{ opt.subtitle }}</span>
+              }
+            </span>
+
+            @if (opt.price !== undefined) {
+              <span class="autocomplete-item__price">{{ formatPrice(opt.price) }}</span>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

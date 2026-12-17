@@ -1,0 +1,50 @@
+@use 'styles/variables' as *;
+
+.facet-group {
+  border-bottom: 1px solid $color-surface-muted;
+  padding-bottom: $space-4;
+
+  &__heading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text-secondary;
+    margin-bottom: $space-3;
+  }
+}
+
+.facet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.facet-chip {
+  padding: 4px $space-2;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border-medium;
+  background-color: $color-bg;
+  font-size: $font-size-xs;
+  color: $color-text-primary;
+
+  &--active {
+    background-color: $color-primary;
+    border-color: $color-primary;
+    color: $color-text-inverse;
+  }
+}
+
+.facet-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.facet-check {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-xs;
+  cursor: pointer;
+}

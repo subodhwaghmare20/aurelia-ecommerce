@@ -1,0 +1,30 @@
+@use 'styles/variables' as *;
+
+.price-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $space-2;
+
+  &--lg &__current {
+    font-size: $font-size-3xl;
+  }
+
+  &__current {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+  }
+
+  &__original {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    text-decoration: line-through;
+  }
+
+  &__discount {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-success;
+  }
+}

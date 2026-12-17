@@ -1,0 +1,86 @@
+<section class="cmp-page" aria-labelledby="compare-heading">
+  <div class="container">
+    <div
+      style="
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      "
+    >
+      <div>
+        <h1 id="compare-heading" style="margin: 0 0 0.25rem; font-size: 1.65rem; color: #0f172a">
+          Product Comparison
+        </h1>
+        <p style="margin: 0; color: #475569; font-size: 0.94rem">
+          Compare up to {{ maxProducts }} products from the same category side-by-side.
+          @if (comparisonService.comparisonData()?.category; as cat) {
+            <span
+              >Category: <strong>{{ cat.name }}</strong></span
+            >
+          }
+        </p>
+      </div>
+
+      <a
+        routerLink="/products"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto; min-height: 40px; padding: 0.5rem 1rem"
+      >
+        Browse Products to Compare
+      </a>
+    </div>
+
+    @if (comparisonService.isLoading()) {
+      <div class="account-panel" style="padding: 2rem; text-align: center">
+        Loading comparison matrix...
+      </div>
+    } @else if (comparisonService.errorMessage(); as error) {
+      <div class="account-panel" role="alert" style="padding: 1.5rem">
+        <p class="auth-alert auth-alert--error" style="margin-bottom: 1rem">{{ error }}</p>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            (click)="onRetry()"
+          >
+            Retry Comparison
+          </button>
+          <button type="button" class="auth-btn" style="width: auto" (click)="onClearAll()">
+            Reset Comparison List
+          </button>
+        </div>
+      </div>
+    } @else if (comparisonService.compareCount() === 0) {
+      <div class="account-panel" style="text-align: center; padding: 3rem 1.5rem">
+        <h2 style="margin: 0 0 0.5rem; color: #0f172a">No products selected for comparison</h2>
+        <p style="margin: 0 auto 1.25rem; max-width: 480px; color: #475569">
+          Click the Compare button on any product card or product details page to inspect prices,
+          availability, and technical specifications side-by-side.
+        </p>
+        <a routerLink="/products" class="auth-btn" style="display: inline-flex; width: auto">
+          Explore Catalogue
+        </a>
+      </div>
+    } @else if (comparisonService.comparisonData(); as data) {
+      <app-comparison-differences
+        [highlightDifferences]="highlightDifferences()"
+        [showDifferencesOnly]="showDifferencesOnly()"
+        [productCount]="data.products.length"
+        (highlightToggled)="onToggleHighlight($event)"
+        (onlyDifferencesToggled)="onToggleDifferencesOnly($event)"
+        (clearClicked)="onClearAll()"
+      />
+
+      <app-comparison-table
+        [data]="data"
+        [highlightDifferences]="highlightDifferences()"
+        [showDifferencesOnly]="showDifferencesOnly()"
+        (removeClicked)="onRemoveProduct($event)"
+      />
+    }
+  </div>
+</section>

@@ -1,0 +1,233 @@
+<div
+  class="gallery"
+  role="region"
+  [attr.aria-label]="productName() + ' image gallery'"
+  (keydown)="onKeyDown($event)"
+>
+  <div class="gallery__stage">
+    <div
+      class="gallery__viewport"
+      [class.gallery__viewport--zoomed]="isZoomed() || isHoverZooming()"
+      (mousemove)="onMouseMove($event)"
+      (mouseleave)="onMouseLeave()"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+    >
+      @if (isImageLoading()) {
+        <div class="gallery__loader" aria-hidden="true"></div>
+      }
+
+      <button
+        type="button"
+        class="gallery__zoom-surface"
+        [attr.aria-label]="isZoomed() ? 'Reset image zoom' : 'Zoom in on product image'"
+        (click)="toggleClickZoom()"
+      >
+        <img
+          [ngSrc]="activeImage().url"
+          [alt]="activeImage().alt || productName()"
+          width="400"
+          height="400"
+          priority
+          class="gallery__main-img"
+          [style.transform-origin]="zoomOriginX() + '% ' + zoomOriginY() + '%'"
+          (load)="onImageLoad()"
+          (error)="onImageError(activeImage().url)"
+        />
+      </button>
+
+      @if (normalizedImages().length > 1) {
+        <button
+          type="button"
+          class="gallery__nav gallery__nav--prev"
+          aria-label="Previous product image"
+          (click)="previousImage()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="gallery__nav gallery__nav--next"
+          aria-label="Next product image"
+          (click)="nextImage()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      }
+
+      <button
+        type="button"
+        class="gallery__fullscreen-btn"
+        aria-label="Open full-screen image viewer"
+        (click)="openFullscreen()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <p class="gallery__hint">
+      Hover or click image to zoom · {{ activeIndex() + 1 }} of {{ normalizedImages().length }}
+    </p>
+  </div>
+
+  @if (normalizedImages().length > 1) {
+    <div class="gallery__thumbs" role="list" aria-label="Product thumbnails">
+      @for (img of normalizedImages(); track img.url + '-' + $index; let idx = $index) {
+        <button
+          type="button"
+          role="listitem"
+          class="gallery__thumb"
+          [class.gallery__thumb--active]="activeIndex() === idx"
+          [attr.aria-label]="'View image ' + (idx + 1) + ': ' + (img.alt || productName())"
+          [attr.aria-current]="activeIndex() === idx ? 'true' : null"
+          (click)="selectImage(idx)"
+        >
+          <img
+            [ngSrc]="brokenUrls().has(img.url) ? '/images/products/headphones.svg' : img.url"
+            [alt]="img.alt || productName()"
+            width="80"
+            height="80"
+            loading="lazy"
+            class="gallery__thumb-img"
+            (error)="onImageError(img.url)"
+          />
+        </button>
+      }
+    </div>
+  }
+</div>
+
+@if (isFullscreenOpen()) {
+  <div
+    class="gallery-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="productName() + ' full-screen image viewer'"
+    (keydown)="onKeyDown($event)"
+  >
+    <button
+      type="button"
+      class="gallery-modal__backdrop"
+      aria-label="Close full-screen viewer"
+      (click)="closeFullscreen()"
+    ></button>
+
+    <div class="gallery-modal__content">
+      <div class="gallery-modal__header">
+        <span class="gallery-modal__counter">
+          {{ activeIndex() + 1 }} / {{ normalizedImages().length }} — {{ productName() }}
+        </span>
+        <button
+          type="button"
+          class="gallery-modal__close"
+          aria-label="Close full-screen image viewer"
+          (click)="closeFullscreen()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="gallery-modal__stage">
+        @if (normalizedImages().length > 1) {
+          <button
+            type="button"
+            class="gallery-modal__nav"
+            aria-label="Previous image"
+            (click)="previousImage()"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+              />
+            </svg>
+          </button>
+        }
+
+        <img
+          [ngSrc]="activeImage().url"
+          [alt]="activeImage().alt || productName()"
+          width="600"
+          height="600"
+          class="gallery-modal__img"
+          (error)="onImageError(activeImage().url)"
+        />
+
+        @if (normalizedImages().length > 1) {
+          <button
+            type="button"
+            class="gallery-modal__nav"
+            aria-label="Next image"
+            (click)="nextImage()"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}

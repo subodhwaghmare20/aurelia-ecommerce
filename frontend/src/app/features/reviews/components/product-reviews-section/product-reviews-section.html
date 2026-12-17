@@ -1,0 +1,158 @@
+<section id="reviews-summary" class="rev-section" aria-labelledby="reviews-heading">
+  <div class="rev-section__head">
+    <div>
+      <h2 id="reviews-heading" class="rev-section__title">Ratings &amp; Customer Reviews</h2>
+      <p class="rev-section__sub">
+        Verified customer feedback and aggregated ratings for {{ productName() }}
+      </p>
+    </div>
+
+    @if (authService.isAuthenticated()) {
+      @if (reviewService.eligibility(); as elig) {
+        @if (elig.eligible) {
+          <button
+            type="button"
+            class="auth-btn"
+            style="width: auto"
+            (click)="showReviewForm.set(!showReviewForm())"
+          >
+            {{ showReviewForm() ? 'Close Review Form' : 'Write a Product Review' }}
+          </button>
+        }
+      }
+    } @else {
+      <a
+        routerLink="/login"
+        [queryParams]="{ returnUrl: '/products' }"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+      >
+        Sign in to Review
+      </a>
+    }
+  </div>
+
+  <app-review-summary-card
+    [summary]="effectiveSummary()"
+    [productName]="productName()"
+    [selectedStar]="selectedStar()"
+    (starSelected)="onStarFilter($event)"
+  />
+
+  @if (authService.isAuthenticated()) {
+    @if (reviewService.eligibility(); as elig) {
+      @if (!elig.eligible && !showReviewForm()) {
+        <div class="rev-elig-note" role="status">
+          <strong>Review Eligibility:</strong> {{ elig.reason }}
+        </div>
+      }
+      @if (elig.eligible && showReviewForm()) {
+        <div class="rev-submit-panel">
+          <h3>Share Your Review</h3>
+          <app-review-form
+            [submitting]="reviewService.isSubmitting()"
+            [serverError]="reviewService.submitError()"
+            submitLabel="Submit Review"
+            (submitted)="onSubmitReview($event)"
+            (cancelled)="showReviewForm.set(false)"
+          />
+        </div>
+      }
+    }
+  } @else {
+    <div class="rev-elig-note">
+      Please <a routerLink="/login">sign in</a> with your customer account to submit a verified
+      purchase review, vote helpful, or report reviews.
+    </div>
+  }
+
+  <div class="rev-controls" role="region" aria-label="Filter and sort reviews">
+    <div class="rev-controls__filters">
+      <label class="rev-check">
+        <input
+          type="checkbox"
+          [ngModel]="verifiedOnly()"
+          (ngModelChange)="verifiedOnly.set($event); onFilterChange()"
+        />
+        <span>Verified purchases only</span>
+      </label>
+
+      <label class="rev-check">
+        <input
+          type="checkbox"
+          [ngModel]="withImages()"
+          (ngModelChange)="withImages.set($event); onFilterChange()"
+        />
+        <span>With customer photos</span>
+      </label>
+
+      @if (selectedStar(); as star) {
+        <button type="button" class="rev-clear-chip" (click)="onStarFilter(null)">
+          {{ star }}★ filter ×
+        </button>
+      }
+    </div>
+
+    <div class="rev-controls__sort">
+      <label for="rev-sort-select">Sort by</label>
+      <select
+        id="rev-sort-select"
+        [ngModel]="sort()"
+        (ngModelChange)="sort.set($event); onFilterChange()"
+      >
+        <option value="recent">Most Recent</option>
+        <option value="oldest">Oldest First</option>
+        <option value="highest">Highest Rated</option>
+        <option value="lowest">Lowest Rated</option>
+        <option value="helpful">Most Helpful</option>
+      </select>
+    </div>
+  </div>
+
+  @if (reviewService.errorMessage(); as error) {
+    <div class="auth-alert auth-alert--error" role="alert">{{ error }}</div>
+  }
+
+  @if (reviewService.isLoading() && reviewService.reviews().length === 0) {
+    <div class="rev-skeleton" aria-busy="true"></div>
+  } @else if (reviewService.reviews().length === 0) {
+    <div class="rev-empty">No approved reviews match your current filters yet.</div>
+  } @else {
+    <div class="rev-list">
+      @for (rev of reviewService.reviews(); track rev.id) {
+        <app-review-card
+          [review]="rev"
+          [isAuthenticated]="authService.isAuthenticated()"
+          (helpfulToggled)="onHelpfulToggled($event)"
+          (reportSubmitted)="onReportSubmitted($event)"
+        />
+      }
+    </div>
+
+    @if (reviewService.pagination(); as pageMeta) {
+      @if (pageMeta.totalPages > 1) {
+        <nav class="ord-pagination" aria-label="Product reviews pagination">
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            [disabled]="!pageMeta.hasPreviousPage || reviewService.isLoading()"
+            (click)="onPageChange(pageMeta.currentPage - 1)"
+          >
+            ← Previous
+          </button>
+          <span>Page {{ pageMeta.currentPage }} of {{ pageMeta.totalPages }}</span>
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto"
+            [disabled]="!pageMeta.hasNextPage || reviewService.isLoading()"
+            (click)="onPageChange(pageMeta.currentPage + 1)"
+          >
+            Next →
+          </button>
+        </nav>
+      }
+    }
+  }
+</section>

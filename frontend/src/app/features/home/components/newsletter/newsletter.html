@@ -1,0 +1,50 @@
+<section id="newsletter-section" class="newsletter-section" aria-labelledby="newsletter-title">
+  <div class="container">
+    <div class="newsletter-box">
+      <div class="newsletter-box__copy">
+        <p class="newsletter-box__eyebrow">Stay Updated</p>
+        <h2 id="newsletter-title" class="newsletter-box__title">
+          Get Early Access to Flash Deals &amp; New Launches
+        </h2>
+        <p class="newsletter-box__desc">
+          Receive weekly curated offers and seasonal alerts. Zero spam, unsubscribe anytime.
+        </p>
+      </div>
+
+      <form class="newsletter-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="newsletter-form__row">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input
+            id="newsletter-email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email address (e.g. you@example.com)"
+            class="newsletter-form__input"
+            [attr.aria-invalid]="
+              (emailControl.invalid && (emailControl.touched || hasAttemptedSubmit())) || null
+            "
+            aria-describedby="newsletter-feedback"
+          />
+          <button type="submit" class="newsletter-form__submit">Subscribe</button>
+        </div>
+
+        <div id="newsletter-feedback" class="newsletter-form__feedback" aria-live="polite">
+          @if (emailControl.invalid && (emailControl.touched || hasAttemptedSubmit())) {
+            <p class="newsletter-form__error" role="alert">
+              @if (emailControl.hasError('required')) {
+                Please enter your email address.
+              } @else if (emailControl.hasError('email')) {
+                Please enter a valid email address (for example, name@domain.com).
+              }
+            </p>
+          } @else if (submittedEmail(); as email) {
+            <p class="newsletter-form__success" role="status">
+              Demo preview: "{{ email }}" passed client-side validation. Live newsletter
+              subscription is not connected to a backend service yet.
+            </p>
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

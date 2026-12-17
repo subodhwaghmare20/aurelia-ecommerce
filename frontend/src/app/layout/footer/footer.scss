@@ -1,0 +1,175 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.site-footer {
+  background-color: $color-surface-dark;
+  color: $color-text-inverse;
+  margin-top: auto;
+
+  &__top-bar {
+    background-color: $color-primary-hover;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  &__top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4;
+    padding-block: $space-3;
+  }
+
+  &__top-note {
+    font-size: $font-size-xs;
+    color: $color-border-medium;
+  }
+
+  &__back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-1 $space-3;
+    border-radius: $radius-md;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-inverse;
+
+    &:hover {
+      background-color: rgb(255 255 255 / 0.1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-text-inverse;
+      outline-offset: 2px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-8;
+    padding-block: $space-12;
+
+    @include respond-above($breakpoint-sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-above($breakpoint-lg) {
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      gap: $space-8;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    margin-bottom: $space-3;
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    color: $color-border-medium;
+    line-height: $line-height-relaxed;
+    max-width: 34ch;
+    margin-bottom: $space-5;
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-md;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    color: $color-text-inverse;
+
+    &:hover {
+      background-color: rgb(255 255 255 / 0.12);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-text-inverse;
+      outline-offset: 2px;
+    }
+  }
+
+  &__heading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $color-border-medium;
+    margin-bottom: $space-4;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__link {
+    display: inline-block;
+    font-size: $font-size-sm;
+    color: $color-text-inverse;
+    opacity: 0.85;
+    padding-block: 2px;
+
+    &:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-text-inverse;
+      outline-offset: 2px;
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    padding-block: $space-5;
+    font-size: $font-size-xs;
+    color: $color-border-medium;
+  }
+
+  &__bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    align-items: center;
+    text-align: center;
+
+    @include respond-above($breakpoint-md) {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  &__payments {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-2;
+  }
+
+  &__payment-pill {
+    padding: 3px $space-2;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: $radius-sm;
+    font-size: 0.7rem;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.03em;
+    color: $color-text-inverse;
+  }
+}

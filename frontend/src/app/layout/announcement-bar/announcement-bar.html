@@ -1,0 +1,79 @@
+@if (!isDismissed()) {
+  <div
+    class="announcement-bar"
+    role="region"
+    aria-label="Promotional announcements"
+    (mouseenter)="setPaused(true)"
+    (mouseleave)="setPaused(false)"
+    (focusin)="setPaused(true)"
+    (focusout)="setPaused(false)"
+  >
+    <div class="container announcement-bar__inner">
+      <div class="announcement-bar__controls">
+        <button
+          type="button"
+          class="announcement-bar__nav-btn"
+          aria-label="Previous announcement"
+          (click)="previousMessage()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <p class="announcement-bar__text" aria-live="polite">
+          {{ currentMessage() }}
+        </p>
+
+        <button
+          type="button"
+          class="announcement-bar__nav-btn"
+          aria-label="Next announcement"
+          (click)="nextMessage()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="announcement-bar__right">
+        <span class="announcement-bar__meta">INR ₹ · IN</span>
+        <button
+          type="button"
+          class="announcement-bar__close"
+          aria-label="Dismiss announcement bar"
+          (click)="dismiss()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+}

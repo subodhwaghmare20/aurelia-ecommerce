@@ -1,0 +1,29 @@
+@if (brands().length > 0) {
+  <section id="brand-showcase" class="brand-section" aria-labelledby="brand-showcase-title">
+    <div class="container">
+      <app-section-heading
+        headingId="brand-showcase-title"
+        eyebrow="Authorized Partners"
+        title="Brand Showcase"
+        subtitle="Shop genuine products from trusted global technology and lifestyle brands."
+        actionLabel="All Products"
+        actionRoute="/products"
+      />
+
+      <ul class="brand-grid">
+        @for (brand of brands(); track brand.id) {
+          <li>
+            <a
+              [routerLink]="['/products/brand', brand.slug]"
+              class="brand-tile"
+              [attr.aria-label]="'Explore ' + brand.name + ' products'"
+            >
+              <span class="brand-tile__wordmark">{{ brand.name }}</span>
+              <span class="brand-tile__tagline">{{ brand.tagline }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

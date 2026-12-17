@@ -1,0 +1,63 @@
+<app-auth-layout
+  heading="Email verification"
+  subheading="Verify your email address to protect your account and unlock profile actions."
+  badgeText="Account Verification"
+>
+  <div class="auth-form">
+    @if (noticeMessage() && !verified()) {
+      <div class="auth-alert auth-alert--info" role="status">{{ noticeMessage() }}</div>
+    }
+
+    @if (verifying()) {
+      <div class="auth-alert auth-alert--info" role="status">
+        Verifying your confirmation link...
+      </div>
+    } @else if (verified()) {
+      <div class="auth-alert auth-alert--success" role="status">
+        <strong>Email verified!</strong> Your email address has been confirmed.
+      </div>
+      <a routerLink="/login" class="auth-btn">Continue to Sign In</a>
+      <a routerLink="/" class="auth-btn auth-btn--secondary">Browse Storefront</a>
+    } @else {
+      @if (verifyError()) {
+        <div class="auth-alert auth-alert--error" role="alert">{{ verifyError() }}</div>
+      }
+
+      <form class="auth-form" [formGroup]="resendForm" (ngSubmit)="onResend()" novalidate>
+        @if (resendMessage()) {
+          <div class="auth-alert auth-alert--success" role="status">{{ resendMessage() }}</div>
+        }
+        @if (resendError()) {
+          <div class="auth-alert auth-alert--error" role="alert">{{ resendError() }}</div>
+        }
+
+        <div class="auth-field">
+          <label class="auth-field__label" for="verify-resend-email">
+            Need a new verification link? Enter your email
+          </label>
+          <input
+            id="verify-resend-email"
+            type="email"
+            class="auth-input"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+          />
+          <div class="auth-field__errors" aria-live="polite">
+            @if (resendForm.controls.email.touched && resendForm.controls.email.invalid) {
+              <span>Enter a valid email address.</span>
+            }
+          </div>
+        </div>
+
+        <button type="submit" class="auth-btn" [disabled]="resending() || resendForm.invalid">
+          @if (resending()) {
+            <span>Sending email...</span>
+          } @else {
+            <span>Resend Verification Email</span>
+          }
+        </button>
+      </form>
+    }
+  </div>
+</app-auth-layout>

@@ -1,0 +1,12 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.catalog-grid {
+  @include respond-above($breakpoint-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include respond-above($breakpoint-xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

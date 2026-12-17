@@ -1,0 +1,92 @@
+<section class="search-page" aria-labelledby="search-page-title">
+  <div class="search-page__container">
+    <div class="search-page__breadcrumb">
+      <app-breadcrumb [items]="breadcrumbs()" />
+    </div>
+
+    <app-search-results-header
+      [query]="filterState().q"
+      [totalCount]="results()?.pagination?.totalProducts ?? 0"
+      [currentSort]="filterState().sort"
+      [activeFilterCount]="activeFilterCount()"
+      [relatedCategories]="results()?.relatedCategories ?? []"
+      (sortChanged)="onSortChange($event)"
+      (openMobileFilters)="mobileDrawerOpen.set(true)"
+    />
+
+    <app-active-filter-chips
+      [state]="filterState()"
+      (chipRemoved)="onChipRemoved($event)"
+      (clearAll)="onClearAllFilters()"
+    />
+
+    <div class="search-page__layout">
+      <aside class="search-page__sidebar" aria-label="Product filters">
+        <app-filter-sidebar
+          [categoryTree]="categoryTree()"
+          [brands]="brands()"
+          [facets]="facets()"
+          [state]="filterState()"
+          (categoriesChanged)="onCategoriesChange($event)"
+          (brandsChanged)="onBrandsChange($event)"
+          (priceChanged)="onPriceChange($event)"
+          (ratingChanged)="onRatingChange($event)"
+          (discountChanged)="onDiscountChange($event)"
+          (includeOutOfStockChanged)="onIncludeOutOfStockChange($event)"
+          (attributeToggled)="onAttributeToggle($event)"
+          (clearAll)="onClearAllFilters()"
+        />
+      </aside>
+
+      <div class="search-page__main" aria-live="polite">
+        @if (loading()) {
+          <app-product-grid-skeleton [count]="8" />
+        } @else if (error()) {
+          <app-error-state
+            title="Search unavailable"
+            [message]="error()!"
+            (retryClicked)="retry()"
+          />
+        } @else if (results(); as data) {
+          @if (data.products.length === 0) {
+            <app-search-empty-state
+              [query]="filterState().q"
+              [popularCategories]="popularCategories()"
+              (clearFilters)="onClearAllFilters()"
+              (quickSearch)="onQuickSearch($event)"
+            />
+          } @else {
+            <app-product-grid [products]="data.products" />
+
+            @if (data.pagination.totalPages > 1) {
+              <div class="search-page__pagination">
+                <app-catalog-pagination
+                  [pagination]="data.pagination"
+                  (pageChanged)="onPageChange($event)"
+                />
+              </div>
+            }
+          }
+        }
+      </div>
+    </div>
+  </div>
+
+  <app-filter-drawer
+    [isOpen]="mobileDrawerOpen()"
+    [categoryTree]="categoryTree()"
+    [brands]="brands()"
+    [facets]="facets()"
+    [state]="filterState()"
+    [activeFilterCount]="activeFilterCount()"
+    (closeDrawer)="mobileDrawerOpen.set(false)"
+    (categoriesChanged)="onCategoriesChange($event)"
+    (brandsChanged)="onBrandsChange($event)"
+    (priceChanged)="onPriceChange($event)"
+    (ratingChanged)="onRatingChange($event)"
+    (discountChanged)="onDiscountChange($event)"
+    (includeOutOfStockChanged)="onIncludeOutOfStockChange($event)"
+    (attributeToggled)="onAttributeToggle($event)"
+    (clearAll)="onClearAllFilters()"
+  />
+</section>

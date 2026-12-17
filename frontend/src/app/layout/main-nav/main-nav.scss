@@ -1,0 +1,100 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.desktop-nav {
+  display: none;
+  border-top: 1px solid $color-border-light;
+  background-color: $color-surface;
+
+  @include respond-above($breakpoint-lg) {
+    display: block;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-1;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: $space-3 $space-2;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition:
+      color $transition-fast,
+      border-color $transition-fast;
+
+    @include respond-above($breakpoint-xl) {
+      font-size: $font-size-sm;
+      padding: $space-3;
+    }
+
+    &:hover,
+    &--active {
+      color: $color-text-primary;
+    }
+
+    &--active {
+      font-weight: $font-weight-semibold;
+      border-bottom-color: $color-primary;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 14rem;
+    padding: $space-3;
+    background-color: $color-surface;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-md;
+    box-shadow: $shadow-lg;
+    z-index: $z-dropdown;
+  }
+
+  &__dropdown-heading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: $space-1 $space-2 $space-2;
+    border-bottom: 1px solid $color-surface-muted;
+    margin-bottom: $space-2;
+  }
+
+  &__dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__dropdown-link {
+    display: block;
+    padding: $space-2;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+
+    &:hover {
+      background-color: $color-surface-muted;
+      color: $color-text-primary;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+@if (groups().length > 0) {
+  <div class="variants" role="group" aria-label="Product variant options">
+    @for (group of groups(); track group.key) {
+      <div class="variants__group">
+        <div class="variants__label-row">
+          <span class="variants__label">{{ group.label }}:</span>
+          <span class="variants__value">{{ selectedAttributes()[group.key] || 'Select' }}</span>
+        </div>
+
+        <div class="variants__options">
+          @for (option of group.options; track option.value) {
+            <button
+              type="button"
+              class="variants__option"
+              [class.variants__option--selected]="option.selected"
+              [class.variants__option--unavailable]="!option.available"
+              [disabled]="!option.available"
+              [attr.aria-pressed]="option.selected"
+              [attr.aria-label]="
+                group.label + ' ' + option.value + (option.available ? '' : ' (Unavailable)')
+              "
+              (click)="onSelectOption(group.key, option.value, option.available)"
+            >
+              {{ option.value }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

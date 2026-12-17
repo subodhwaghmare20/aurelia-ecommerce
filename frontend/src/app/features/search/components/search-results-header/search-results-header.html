@@ -1,0 +1,55 @@
+<header class="search-header">
+  <div class="search-header__top">
+    <div>
+      <h1 class="search-header__title">
+        @if (query()) {
+          Search Results for “{{ query() }}”
+        } @else {
+          Discover Products
+        }
+      </h1>
+      <p class="search-header__count">
+        {{ totalCount() }} {{ totalCount() === 1 ? 'product' : 'products' }} found
+      </p>
+    </div>
+
+    @if (relatedCategories().length > 0) {
+      <div class="search-header__cats" aria-label="Related category suggestions">
+        <span class="search-header__cats-label">Related Categories:</span>
+        @for (cat of relatedCategories(); track cat.id) {
+          <a [routerLink]="['/products/category', cat.slug]" class="search-header__cat-pill">
+            {{ cat.name }}
+          </a>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="search-header__toolbar">
+    <button type="button" class="search-header__filter-btn" (click)="openMobileFilters.emit()">
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3 4.5h18M6.75 12h10.5M10.5 19.5h3"
+        />
+      </svg>
+      <span>Filters</span>
+      @if (activeFilterCount() > 0) {
+        <span class="search-header__filter-badge">{{ activeFilterCount() }}</span>
+      }
+    </button>
+
+    <div class="search-header__sort">
+      <app-sort-dropdown [currentSort]="currentSort()" (sortChanged)="sortChanged.emit($event)" />
+    </div>
+  </div>
+</header>

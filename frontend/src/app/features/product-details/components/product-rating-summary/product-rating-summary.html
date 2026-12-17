@@ -1,0 +1,27 @@
+<section id="reviews-summary" class="rating-summary" aria-labelledby="reviews-heading">
+  <h2 id="reviews-heading" class="rating-summary__title">Ratings &amp; Customer Reviews</h2>
+
+  @if (count() > 0) {
+    <div class="rating-summary__grid">
+      <div class="rating-summary__score-card">
+        <p class="rating-summary__score">{{ average().toFixed(1) }}<span>/5</span></p>
+        <app-star-rating [rating]="average()" [reviewCount]="count()" />
+        <p class="rating-summary__total">Based on {{ formattedCount() }} product ratings</p>
+      </div>
+
+      <div class="rating-summary__placeholder">
+        <h3 class="rating-summary__subhead">Customer Reviews Module Coming Next</h3>
+        <p class="rating-summary__note">
+          Verified buyer reviews, star-level rating breakdowns, and review submission for
+          {{ productName() }} will be enabled when the Ratings &amp; Reviews module is implemented.
+        </p>
+      </div>
+    </div>
+  } @else {
+    <div class="rating-summary__empty">
+      <p class="rating-summary__note">
+        No ratings or customer reviews have been submitted for {{ productName() }} yet.
+      </p>
+    </div>
+  }
+</section>

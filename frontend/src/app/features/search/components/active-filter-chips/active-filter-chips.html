@@ -1,0 +1,20 @@
+@if (chips().length > 0) {
+  <div class="active-chips" role="region" aria-label="Active search filters">
+    <ul class="active-chips__list">
+      @for (chip of chips(); track chip.key) {
+        <li>
+          <button
+            type="button"
+            class="active-chip"
+            [attr.aria-label]="'Remove filter ' + chip.label"
+            (click)="chipRemoved.emit(chip)"
+          >
+            <span>{{ chip.label }}</span>
+            <span aria-hidden="true" class="active-chip__x">×</span>
+          </button>
+        </li>
+      }
+    </ul>
+    <button type="button" class="active-chips__clear" (click)="clearAll.emit()">Clear All</button>
+  </div>
+}

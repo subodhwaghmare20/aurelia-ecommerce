@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Flagship 5G Smartphone">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="136" y="76" width="128" height="240" rx="22" fill="#0f172a" />
+      <rect x="144" y="86" width="112" height="220" rx="16" fill="#1e293b" />
+      <rect x="150" y="96" width="100" height="196" rx="10" fill="#334155" />
+      <circle cx="200" cy="108" r="4" fill="#0f172a" />
+      <circle cx="176" cy="144" r="14" fill="#38bdf8" opacity="0.7" />
+      <circle cx="222" cy="182" r="24" fill="#b45309" opacity="0.6" />
+</svg>

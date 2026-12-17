@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Architect LED Desk Lamp">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e5e7eb" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="148" y="268" width="104" height="14" rx="7" fill="#0f172a" />
+      <path d="M200 268 L148 184 L216 120" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M196 106 L262 132 L242 158 L184 134 Z" fill="#0f172a" />
+      <ellipse cx="222" cy="158" rx="22" ry="8" fill="#fbbf24" opacity="0.65" />
+</svg>

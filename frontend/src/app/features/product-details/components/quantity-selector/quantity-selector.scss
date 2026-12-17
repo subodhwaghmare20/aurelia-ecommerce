@@ -1,0 +1,44 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.qty-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid $color-border-medium;
+  border-radius: $radius-md;
+  background-color: $color-surface;
+  overflow: hidden;
+
+  &__btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+
+    &:hover:not(:disabled) {
+      background-color: $color-surface-muted;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__value {
+    min-width: 2.5rem;
+    text-align: center;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    border-inline: 1px solid $color-border-light;
+    padding-block: $space-2;
+  }
+}

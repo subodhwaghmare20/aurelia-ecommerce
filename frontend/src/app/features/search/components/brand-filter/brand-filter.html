@@ -1,0 +1,35 @@
+<section class="facet-group" aria-label="Brand filters">
+  <h3 class="facet-group__heading">Brands</h3>
+
+  <div class="brand-search">
+    <label for="brand-filter-search" class="sr-only">Search brands</label>
+    <input
+      id="brand-filter-search"
+      type="search"
+      class="brand-search__input"
+      placeholder="Search brands..."
+      [ngModel]="brandSearch()"
+      (ngModelChange)="brandSearch.set($event)"
+    />
+  </div>
+
+  <ul class="brand-list">
+    @for (brand of mergedBrands(); track brand.slug) {
+      <li>
+        <label class="facet-check">
+          <input
+            type="checkbox"
+            [checked]="isSelected(brand.slug)"
+            (change)="toggleBrand(brand.slug)"
+          />
+          <span class="facet-check__label">{{ brand.name }}</span>
+          @if (brand.count > 0) {
+            <span class="facet-check__count">({{ brand.count }})</span>
+          }
+        </label>
+      </li>
+    } @empty {
+      <li class="brand-list__empty">No matching brands</li>
+    }
+  </ul>
+</section>

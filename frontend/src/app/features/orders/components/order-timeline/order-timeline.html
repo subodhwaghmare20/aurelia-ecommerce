@@ -1,0 +1,57 @@
+<div class="ord-timeline">
+  <ol class="ord-timeline__steps" aria-label="Order fulfillment milestones">
+    @for (step of milestones(); track step.key) {
+      <li
+        class="ord-timeline__step"
+        [class.is-completed]="step.completed"
+        [class.is-current]="step.current"
+        [class.is-pending]="!step.completed"
+      >
+        <div class="ord-timeline__marker" aria-hidden="true">
+          @if (step.completed) {
+            <span>✓</span>
+          } @else {
+            <span>○</span>
+          }
+        </div>
+        <div class="ord-timeline__content">
+          <div class="ord-timeline__head">
+            <strong>{{ step.label }}</strong>
+            @if (step.occurredAt) {
+              <time class="ord-timeline__time">{{ step.occurredAt | date: 'medium' }}</time>
+            } @else {
+              <span class="ord-timeline__pending-label">Pending</span>
+            }
+          </div>
+          <p class="ord-timeline__desc">{{ step.description }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+
+  @if (isTerminalBranch()) {
+    <div class="ord-timeline__branch" role="status">
+      <strong>Current Status:</strong>
+      <span style="text-transform: capitalize">{{ currentStatus().replace('_', ' ') }}</span>
+    </div>
+  }
+
+  @if (history().length > 0) {
+    <div class="ord-history-log">
+      <h4 class="ord-history-log__title">Recorded Order Events</h4>
+      <ul class="ord-history-log__list">
+        @for (ev of history(); track ev.id) {
+          <li class="ord-history-log__item">
+            <div>
+              <strong style="text-transform: capitalize">{{
+                ev.newStatus.replaceAll('_', ' ')
+              }}</strong>
+              <p>{{ ev.description }}</p>
+            </div>
+            <time>{{ ev.occurredAt | date: 'medium' }}</time>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

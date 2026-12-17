@@ -1,0 +1,55 @@
+<div class="search-sidebar">
+  <div class="search-sidebar__head">
+    <h2 class="search-sidebar__title">Refine Results</h2>
+    <button type="button" class="search-sidebar__clear" (click)="clearAll.emit()">Clear All</button>
+  </div>
+
+  <div class="search-sidebar__groups">
+    <app-category-filter
+      [categoryTree]="categoryTree()"
+      [facetCounts]="facets().categories"
+      [selectedSlugs]="state().categories"
+      (selectionChanged)="categoriesChanged.emit($event)"
+    />
+
+    <app-brand-filter
+      [brands]="brands()"
+      [facetCounts]="facets().brands"
+      [selectedSlugs]="state().brands"
+      (selectionChanged)="brandsChanged.emit($event)"
+    />
+
+    <app-price-filter
+      [minPrice]="state().minPrice"
+      [maxPrice]="state().maxPrice"
+      [boundsMin]="facets().priceRange.min"
+      [boundsMax]="facets().priceRange.max"
+      (priceApplied)="priceChanged.emit($event)"
+    />
+
+    <app-rating-filter
+      [selectedRating]="state().minRating"
+      [selectedDiscount]="state().minDiscount"
+      (ratingChanged)="ratingChanged.emit($event)"
+      (discountChanged)="discountChanged.emit($event)"
+    />
+
+    <section class="facet-group" aria-label="Availability filter">
+      <h3 class="facet-group__heading">Availability</h3>
+      <label class="facet-check">
+        <input
+          type="checkbox"
+          [checked]="!!state().includeOutOfStock"
+          (change)="includeOutOfStockChanged.emit(!state().includeOutOfStock)"
+        />
+        <span>Include Out of Stock Products</span>
+      </label>
+    </section>
+
+    <app-attribute-filter
+      [attributeGroups]="facets().attributes"
+      [selectedAttributes]="state().attributes"
+      (attributeToggled)="attributeToggled.emit($event)"
+    />
+  </div>
+</div>

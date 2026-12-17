@@ -1,0 +1,108 @@
+@if (isOpen()) {
+  <div
+    class="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile category navigation"
+    (keydown.escape)="closeMenu.emit()"
+  >
+    <button
+      type="button"
+      class="mobile-drawer__backdrop"
+      aria-label="Close mobile navigation"
+      (click)="closeMenu.emit()"
+    ></button>
+
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__header">
+        <span class="mobile-drawer__title">Browse Categories</span>
+        <button
+          type="button"
+          class="mobile-drawer__close"
+          aria-label="Close menu"
+          (click)="closeMenu.emit()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="mobile-drawer__list">
+        @for (category of categories; track category.id) {
+          <li class="mobile-drawer__item">
+            @if (category.children?.length) {
+              <div class="mobile-drawer__row">
+                <a
+                  [routerLink]="category.route"
+                  class="mobile-drawer__link"
+                  [class.mobile-drawer__link--active]="
+                    previewService.activeCategorySlug() === category.id
+                  "
+                  (click)="selectCategory(category.id)"
+                >
+                  {{ category.label }}
+                </a>
+                <button
+                  type="button"
+                  class="mobile-drawer__expand"
+                  [attr.aria-expanded]="expandedCategoryId() === category.id"
+                  [attr.aria-label]="'Toggle ' + category.label + ' subcategories'"
+                  (click)="toggleCategory(category.id)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    [class.mobile-drawer__chevron--open]="expandedCategoryId() === category.id"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+
+              @if (expandedCategoryId() === category.id) {
+                <ul class="mobile-drawer__sublist">
+                  @for (sub of category.children; track sub.label) {
+                    <li>
+                      <a
+                        [routerLink]="sub.route"
+                        class="mobile-drawer__sublink"
+                        (click)="selectCategory(category.id)"
+                      >
+                        {{ sub.label }}
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
+            } @else {
+              <a
+                [routerLink]="category.route"
+                class="mobile-drawer__link mobile-drawer__link--solo"
+                [class.mobile-drawer__link--active]="
+                  previewService.activeCategorySlug() === category.id
+                "
+                (click)="selectCategory(category.id)"
+              >
+                {{ category.label }}
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+}

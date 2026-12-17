@@ -1,0 +1,28 @@
+<app-account-shell [loading]="loading()">
+  @if (loading() && !authService.user()) {
+    <div class="acct-skeleton" style="height: 220px"></div>
+  } @else if (loadError()) {
+    <div class="acct-card">
+      <div class="auth-alert auth-alert--error" role="alert">{{ loadError() }}</div>
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto; margin-top: 1rem"
+        (click)="fetchProfile()"
+      >
+        Retry
+      </button>
+    </div>
+  } @else if (authService.user(); as currentUser) {
+    <app-profile-image-upload [user]="currentUser" />
+
+    <app-profile-form
+      [user]="currentUser"
+      [saving]="saving()"
+      [serverError]="serverError()"
+      [successMessage]="successMessage()"
+      [verificationNotice]="verificationNotice()"
+      (saved)="onSaveProfile($event)"
+    />
+  }
+</app-account-shell>

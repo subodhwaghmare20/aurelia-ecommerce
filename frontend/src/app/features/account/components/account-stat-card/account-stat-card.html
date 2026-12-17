@@ -1,0 +1,9 @@
+<article class="acct-stat-card">
+  <h2 class="acct-stat-card__label">{{ label() }}</h2>
+  @if (moduleAvailable() && value() !== null) {
+    <p class="acct-stat-card__value">{{ value() }}</p>
+  } @else {
+    <p class="acct-stat-card__value" style="font-size: 1rem; color: #64748b">Not Yet Active</p>
+    <p class="acct-stat-card__note">{{ unavailableLabel() }}</p>
+  }
+</article>

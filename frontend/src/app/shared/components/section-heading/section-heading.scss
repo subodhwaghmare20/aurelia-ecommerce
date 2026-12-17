@@ -1,0 +1,70 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-bottom: $space-6;
+
+  @include respond-above($breakpoint-md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  &__eyebrow {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color-secondary;
+    margin-bottom: $space-1;
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    line-height: $line-height-tight;
+    letter-spacing: -0.015em;
+  }
+
+  &__subtitle {
+    margin-top: $space-1;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    max-width: 58ch;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    align-self: flex-start;
+    padding: $space-2 $space-4;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-medium;
+    background-color: $color-surface;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    white-space: nowrap;
+    transition:
+      background-color $transition-fast,
+      border-color $transition-fast;
+
+    @include respond-above($breakpoint-md) {
+      align-self: flex-end;
+    }
+
+    &:hover {
+      background-color: $color-surface-muted;
+      border-color: $color-primary;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

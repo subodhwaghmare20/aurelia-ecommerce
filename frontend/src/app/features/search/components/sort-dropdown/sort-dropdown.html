@@ -1,0 +1,15 @@
+<div class="sort-dropdown">
+  <label for="search-sort-select" class="sort-dropdown__label">Sort by</label>
+  <select
+    id="search-sort-select"
+    class="sort-dropdown__select"
+    [value]="currentSort()"
+    (change)="onSelect($event)"
+  >
+    @for (opt of sortOptions; track opt.value) {
+      <option [value]="opt.value" [selected]="opt.value === currentSort()">
+        {{ opt.label }}
+      </option>
+    }
+  </select>
+</div>

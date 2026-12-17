@@ -1,0 +1,79 @@
+<div class="search-bar-wrap">
+  <form
+    class="search-bar"
+    role="search"
+    aria-label="Global product search"
+    (submit)="onSubmit($event)"
+  >
+    <label for="header-search-input" class="sr-only">Search products, brands, and categories</label>
+    <span class="search-bar__icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m21 21-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"
+        />
+      </svg>
+    </span>
+
+    <input
+      id="header-search-input"
+      type="search"
+      role="combobox"
+      class="search-bar__input"
+      [formControl]="searchControl"
+      placeholder="Search products, brands, SKUs, or categories..."
+      autocomplete="off"
+      aria-autocomplete="list"
+      [attr.aria-expanded]="isFocused()"
+      aria-controls="header-search-suggestions"
+      [attr.aria-activedescendant]="activeIndex() >= 0 ? 'search-opt-' + activeIndex() : null"
+      (focus)="onFocus()"
+      (blur)="closeDropdown()"
+      (keydown)="onKeyDown($event)"
+    />
+
+    @if (hasQuery()) {
+      <button
+        type="button"
+        class="search-bar__clear"
+        aria-label="Clear search query"
+        (mousedown)="$event.preventDefault()"
+        (click)="clearInput()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    }
+
+    <button type="submit" class="search-bar__submit" aria-label="Submit search">Search</button>
+  </form>
+
+  @if (isFocused()) {
+    <app-search-autocomplete
+      [query]="currentQuery()"
+      [options]="options()"
+      [activeIndex]="activeIndex()"
+      [isLoading]="isLoading()"
+      [hasRecentSearches]="recentSearches().length > 0"
+      (optionSelected)="selectOption($event)"
+      (clearRecentClicked)="onClearRecent()"
+    />
+  }
+</div>

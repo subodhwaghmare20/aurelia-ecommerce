@@ -1,0 +1,21 @@
+@if (products().length > 0) {
+  <section id="best-sellers" class="best-sellers-section" aria-labelledby="best-sellers-title">
+    <div class="container">
+      <app-section-heading
+        headingId="best-sellers-title"
+        eyebrow="Customer Favorites"
+        title="Best-Selling Products"
+        subtitle="Top-rated essentials trusted by thousands of shoppers across India."
+        actionLabel="View All"
+        actionRoute="/products"
+        [actionQueryParams]="{ sort: 'rating' }"
+      />
+
+      <div class="product-grid">
+        @for (product of products(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+}

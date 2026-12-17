@@ -1,0 +1,25 @@
+@if (products().length > 0) {
+  <section
+    id="featured-products"
+    class="featured-section"
+    aria-labelledby="featured-products-title"
+  >
+    <div class="container">
+      <app-section-heading
+        headingId="featured-products-title"
+        eyebrow="Curated Picks"
+        title="Featured Products"
+        subtitle="Standout devices and wardrobe pieces selected for build quality and everyday value."
+        actionLabel="View All"
+        actionRoute="/products"
+        [actionQueryParams]="{ featured: 'true' }"
+      />
+
+      <div class="product-grid">
+        @for (product of products(); track product.id) {
+          <app-product-card [product]="product" variant="featured" />
+        }
+      </div>
+    </div>
+  </section>
+}

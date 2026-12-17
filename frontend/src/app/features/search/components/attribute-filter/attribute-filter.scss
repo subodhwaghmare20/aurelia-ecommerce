@@ -1,0 +1,41 @@
+@use 'styles/variables' as *;
+
+.facet-group {
+  border-bottom: 1px solid $color-surface-muted;
+  padding-bottom: $space-4;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &__heading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text-secondary;
+    margin-bottom: $space-3;
+  }
+}
+
+.attr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+}
+
+.attr-chip {
+  padding: 4px $space-2;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border-medium;
+  background-color: $color-bg;
+  font-size: 0.72rem;
+  color: $color-text-secondary;
+
+  &--active {
+    background-color: $color-primary;
+    border-color: $color-primary;
+    color: $color-text-inverse;
+  }
+}

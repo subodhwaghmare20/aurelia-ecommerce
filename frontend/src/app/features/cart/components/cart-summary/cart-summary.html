@@ -1,0 +1,134 @@
+<aside class="cart-summary" aria-labelledby="cart-summary-heading">
+  <h2 id="cart-summary-heading" class="cart-summary__title">Order Summary</h2>
+
+  <dl class="cart-summary__rows">
+    <div class="cart-summary__row">
+      <dt>Subtotal ({{ summary().itemCount }} item{{ summary().itemCount === 1 ? '' : 's' }})</dt>
+      <dd>{{ formatCurrency(summary().subtotal) }}</dd>
+    </div>
+
+    <div class="cart-summary__row cart-summary__row--savings">
+      <dt>Product Discount</dt>
+      <dd>
+        @if (summary().productDiscount > 0) {
+          -{{ formatCurrency(summary().productDiscount) }}
+        } @else {
+          {{ formatCurrency(0) }}
+        }
+      </dd>
+    </div>
+
+    @if ((summary().automaticDiscount ?? 0) > 0) {
+      <div class="cart-summary__row cart-summary__row--savings">
+        <dt>Automatic Offer Discount</dt>
+        <dd>-{{ formatCurrency(summary().automaticDiscount ?? 0) }}</dd>
+      </div>
+    }
+
+    <div class="cart-summary__row">
+      <dt>
+        Coupon Discount
+        <span class="cart-summary__subnote">{{ summary().couponPlaceholderNote }}</span>
+      </dt>
+      <dd>
+        @if (summary().couponDiscount > 0) {
+          -{{ formatCurrency(summary().couponDiscount) }}
+        } @else {
+          {{ formatCurrency(0) }}
+        }
+      </dd>
+    </div>
+
+    <div class="cart-summary__row">
+      <dt>
+        Tax
+        <span class="cart-summary__subnote">
+          {{
+            summary().taxMode === 'inclusive'
+              ? 'Included in selling prices'
+              : summary().taxMode === 'mixed'
+                ? 'Includes GST & exclusive item tax'
+                : 'Exclusive GST calculated by backend'
+          }}
+        </span>
+      </dt>
+      <dd>{{ formatCurrency(summary().totalTax) }}</dd>
+    </div>
+
+    <div class="cart-summary__row">
+      <dt>
+        Shipping
+        <span class="cart-summary__subnote">{{ summary().shippingRuleDescription }}</span>
+      </dt>
+      <dd>
+        @if (summary().shippingCharge === 0) {
+          <span class="cart-summary__free">Free</span>
+        } @else {
+          {{ formatCurrency(summary().shippingCharge) }}
+        }
+      </dd>
+    </div>
+
+    @if (summary().additionalCharges > 0) {
+      <div class="cart-summary__row">
+        <dt>{{ summary().additionalChargeLabel || 'Additional Charges' }}</dt>
+        <dd>{{ formatCurrency(summary().additionalCharges) }}</dd>
+      </div>
+    }
+  </dl>
+
+  @if (summary().amountToFreeShipping > 0) {
+    <p class="cart-summary__shipping-tip">
+      Add <strong>{{ formatCurrency(summary().amountToFreeShipping) }}</strong> more for free
+      delivery.
+    </p>
+  }
+
+  <div class="cart-summary__total">
+    <span>Total Payable</span>
+    <strong>{{ formatCurrency(summary().totalPayable) }}</strong>
+  </div>
+
+  <app-discount-breakdown [summary]="summary()" />
+
+  <app-applied-coupon
+    [coupons]="summary().appliedCoupons ?? []"
+    [removing]="cartService.couponPending()"
+    (removeClicked)="onRemoveCoupon($event)"
+  />
+
+  <app-coupon-input
+    [submitting]="cartService.couponPending()"
+    [errorMessage]="cartService.couponError()"
+    [successMessage]="cartService.couponSuccess()"
+    [resetSignal]="inputResetCounter()"
+    (applyCoupon)="onApplyCoupon($event)"
+  />
+
+  <app-available-offers
+    [campaigns]="promotionService.activeOffers()"
+    [coupons]="couponService.myCoupons()"
+    [applying]="cartService.couponPending()"
+    (couponSelected)="onApplyCoupon($event)"
+  />
+
+  @if (hasBlockedItems()) {
+    <p class="auth-alert auth-alert--error" style="margin-bottom: 0.85rem; font-size: 0.85rem">
+      Remove unavailable or out-of-stock items before checkout.
+    </p>
+  }
+
+  <button
+    type="button"
+    class="auth-btn"
+    [disabled]="!canPrepareCheckout()"
+    (click)="validateClicked.emit()"
+  >
+    {{ isValidating() ? 'Validating Cart with Backend...' : 'Proceed to Checkout' }}
+  </button>
+
+  <p class="cart-summary__footnote">
+    All prices, taxes, discounts, and stock limits are verified in real time by the backend.
+    Delivery address selection and shipping calculation happen next in Checkout.
+  </p>
+</aside>

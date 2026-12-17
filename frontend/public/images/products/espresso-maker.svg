@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Compact Espresso Maker">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f7f6" />
+      <stop offset="100%" stop-color="#e4e8e6" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="120" y="96" width="160" height="190" rx="16" fill="#1e293b" />
+      <rect x="138" y="164" width="124" height="96" rx="8" fill="#0f172a" />
+      <rect x="174" y="142" width="52" height="22" rx="4" fill="#94a3b8" />
+      <rect x="226" y="148" width="60" height="10" rx="5" fill="#b45309" />
+      <rect x="176" y="212" width="48" height="40" rx="8" fill="#ffffff" />
+</svg>

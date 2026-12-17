@@ -1,0 +1,39 @@
+<a
+  [routerLink]="['/products/category', category().slug]"
+  class="category-card"
+  [attr.aria-label]="category().name + ': ' + category().description"
+>
+  <div class="category-card__media">
+    <img
+      [ngSrc]="category().image"
+      [alt]="category().name + ' category'"
+      width="400"
+      height="400"
+      loading="lazy"
+      class="category-card__img"
+    />
+  </div>
+
+  <div class="category-card__body">
+    <h3 class="category-card__name">{{ category().name }}</h3>
+    <p class="category-card__desc">{{ category().description }}</p>
+    <span class="category-card__cta">
+      <span>{{ category().ctaLabel }}</span>
+      <svg
+        viewBox="0 0 24 24"
+        width="14"
+        height="14"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+        />
+      </svg>
+    </span>
+  </div>
+</a>

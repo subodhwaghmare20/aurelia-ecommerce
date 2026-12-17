@@ -1,0 +1,48 @@
+<nav class="acct-sidebar" aria-label="Account sections">
+  <ul class="acct-nav-list">
+    @for (item of visibleItems(); track item.id) {
+      <li>
+        @if (item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="acct-nav-link--active"
+            [routerLinkActiveOptions]="{ exact: item.route === '/account' }"
+            class="acct-nav-link"
+            (click)="navigateClicked.emit()"
+          >
+            <span class="acct-nav-left">
+              <span aria-hidden="true">•</span>
+              <span>{{ item.label }}</span>
+            </span>
+          </a>
+        } @else {
+          <button
+            type="button"
+            class="acct-nav-link acct-nav-link--disabled"
+            disabled
+            [attr.title]="item.label + ' will be enabled in ' + item.placeholderModule"
+          >
+            <span class="acct-nav-left">
+              <span aria-hidden="true">•</span>
+              <span>{{ item.label }}</span>
+            </span>
+            <span class="acct-soon-tag">{{ item.placeholderModule }}</span>
+          </button>
+        }
+      </li>
+    }
+
+    <li style="margin-top: 0.5rem; border-top: 1px solid #f1f5f9; padding-top: 0.5rem">
+      <button
+        type="button"
+        class="acct-nav-link acct-nav-link--danger"
+        (click)="logoutClicked.emit()"
+      >
+        <span class="acct-nav-left">
+          <span aria-hidden="true">↪</span>
+          <span>Logout</span>
+        </span>
+      </button>
+    </li>
+  </ul>
+</nav>

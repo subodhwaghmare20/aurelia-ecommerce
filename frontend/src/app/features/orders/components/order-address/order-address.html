@@ -1,0 +1,26 @@
+<section class="ord-address-card" [attr.aria-label]="heading()">
+  <div class="ord-address-card__head">
+    <h3>{{ heading() }}</h3>
+    <span class="ord-chip">{{ address().addressType }}</span>
+  </div>
+  <p class="ord-address-card__name">{{ address().fullName }}</p>
+  <p>
+    {{ address().addressLine1 }}
+    @if (address().addressLine2) {
+      <span>, {{ address().addressLine2 }}</span>
+    }
+  </p>
+  @if (address().landmark) {
+    <p>Landmark: {{ address().landmark }}</p>
+  }
+  <p>
+    {{ address().city }}, {{ address().state }} – {{ address().postalCode }},
+    {{ address().country }}
+  </p>
+  <p class="ord-address-card__contact">
+    Mobile: {{ address().mobile }}
+    @if (address().alternateMobile) {
+      <span> · Alt: {{ address().alternateMobile }}</span>
+    }
+  </p>
+</section>

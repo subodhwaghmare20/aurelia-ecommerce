@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Wireless Noise Cancelling Headphones">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <path d="M118 206 V186 A82 82 0 0 1 282 186 V206" fill="none" stroke="#0f172a" stroke-width="18" stroke-linecap="round"/>
+      <rect x="96" y="188" width="44" height="86" rx="20" fill="#1e293b" />
+      <rect x="260" y="188" width="44" height="86" rx="20" fill="#1e293b" />
+      <rect x="130" y="200" width="12" height="62" rx="6" fill="#b45309" />
+      <rect x="258" y="200" width="12" height="62" rx="6" fill="#b45309" />
+</svg>

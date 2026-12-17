@@ -1,0 +1,32 @@
+<div class="cart-summary">
+  <h2 class="cart-summary__title">Payment Summary</h2>
+
+  <dl class="cart-summary__rows">
+    <div class="cart-summary__row">
+      <dt>Checkout Reference</dt>
+      <dd>{{ payment().checkoutReference }}</dd>
+    </div>
+    <div class="cart-summary__row">
+      <dt>Payment Reference</dt>
+      <dd>{{ payment().paymentReference }}</dd>
+    </div>
+    <div class="cart-summary__row">
+      <dt>Gateway Provider</dt>
+      <dd>{{ payment().provider.toUpperCase() }} ({{ payment().environment.toUpperCase() }})</dd>
+    </div>
+    <div class="cart-summary__row">
+      <dt>Currency</dt>
+      <dd>{{ payment().currency }}</dd>
+    </div>
+  </dl>
+
+  <div class="cart-summary__total">
+    <span>Payable Amount</span>
+    <strong>{{ formatAmount(payment().amount) }}</strong>
+  </div>
+
+  <p class="cart-summary__footnote">
+    Verification runs strictly on our servers. Aurelia Commerce never collects or stores your card
+    numbers, CVV, or UPI PINs.
+  </p>
+</div>

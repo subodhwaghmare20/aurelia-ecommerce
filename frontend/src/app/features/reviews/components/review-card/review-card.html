@@ -1,0 +1,104 @@
+<article class="rev-card" [attr.aria-label]="'Review by ' + review().authorDisplayName">
+  <header class="rev-card__head">
+    <div>
+      <strong class="rev-card__author">{{ review().authorDisplayName }}</strong>
+      @if (review().verifiedPurchase) {
+        <span class="rev-verified-badge">✓ Verified Purchase</span>
+      }
+      @if (review().isOwnReview) {
+        <span class="rev-own-badge">Your Review</span>
+      }
+    </div>
+    <time class="rev-card__date">{{ review().createdAt | date: 'mediumDate' }}</time>
+  </header>
+
+  <div class="rev-card__rating-row">
+    <app-star-rating [rating]="review().rating" [reviewCount]="1" />
+    @if (review().title) {
+      <h4 class="rev-card__title">{{ review().title }}</h4>
+    }
+  </div>
+
+  <p class="rev-card__body">{{ review().description }}</p>
+
+  @if (review().images.length > 0) {
+    <div class="rev-card__gallery" aria-label="Customer uploaded photos">
+      @for (img of review().images; track img.storageKey) {
+        <a
+          [href]="reviewService.resolveMediaUrl(img.url)"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rev-card__photo-link"
+        >
+          <img
+            [src]="reviewService.resolveMediaUrl(img.url)"
+            [alt]="img.alt"
+            loading="lazy"
+            class="rev-card__photo"
+          />
+        </a>
+      }
+    </div>
+  }
+
+  <footer class="rev-card__footer">
+    <button
+      type="button"
+      class="rev-action-btn"
+      [class.is-voted]="review().viewerHasVotedHelpful"
+      [disabled]="!isAuthenticated() || review().isOwnReview"
+      (click)="onHelpful()"
+    >
+      {{ review().viewerHasVotedHelpful ? 'Helpful ✓' : 'Helpful' }}
+      ({{ review().helpfulVotesCount }})
+    </button>
+
+    @if (isAuthenticated() && !review().isOwnReview && !reportSent()) {
+      <button type="button" class="rev-action-btn" (click)="showReportForm.set(!showReportForm())">
+        Report
+      </button>
+    } @else if (reportSent()) {
+      <span class="rev-card__reported">Reported for review</span>
+    }
+  </footer>
+
+  @if (showReportForm()) {
+    <div class="rev-report-box">
+      <label [attr.for]="'reason-' + review().id">Reason for reporting</label>
+      <select
+        [id]="'reason-' + review().id"
+        [ngModel]="reportReason()"
+        (ngModelChange)="reportReason.set($event)"
+      >
+        <option value="spam">Spam</option>
+        <option value="offensive">Offensive Content</option>
+        <option value="irrelevant">Irrelevant Content</option>
+        <option value="fake_review">Fake Review</option>
+        <option value="advertising">Advertising</option>
+        <option value="other">Other</option>
+      </select>
+
+      <input
+        type="text"
+        maxlength="400"
+        placeholder="Optional context (max 400 characters)"
+        [ngModel]="reportDetails()"
+        (ngModelChange)="reportDetails.set($event)"
+      />
+
+      <div class="rev-report-box__actions">
+        <button type="button" class="auth-btn" style="width: auto" (click)="onSubmitReport()">
+          Submit Report
+        </button>
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+          (click)="showReportForm.set(false)"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  }
+</article>

@@ -1,0 +1,114 @@
+name: Aurelia Commerce CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Format, Typecheck, Lint, Test, Build & Security Audit
+    runs-on: ubuntu-24.04
+
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+
+    env:
+      NODE_ENV: test
+      MONGODB_URI: mongodb://127.0.0.1:27017/ecommerce_platform
+      MONGODB_TEST_URI: mongodb://127.0.0.1:27017/ecommerce_platform_test
+      JWT_ACCESS_SECRET: ci-test-access-secret-minimum-32-characters-long
+      JWT_REFRESH_SECRET: ci-test-refresh-secret-minimum-32-characters-long
+      FRONTEND_URL: http://localhost:4000
+      PUBLIC_SITE_URL: http://localhost:4000
+
+    steps:
+      - name: Checkout revision
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install locked dependencies
+        run: |
+          npm ci
+          npm --prefix backend ci
+          npm --prefix frontend ci
+
+      - name: Prettier format check
+        run: npm run format:check
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: ESLint checks
+        run: npm run lint
+
+      - name: Backend unit & integration tests
+        run: npm --prefix backend run test
+
+      - name: Frontend Angular unit & component tests
+        run: npm --prefix frontend run test -- --watch=false
+
+      - name: Production builds (Express + Angular SSR)
+        run: npm run build
+
+      - name: Production dependency vulnerability audit
+        run: npm run audit:security
+
+  deploy-production:
+    name: Build Containers & Deploy Production Release
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    environment: production
+
+    steps:
+      - name: Checkout approved revision
+        uses: actions/checkout@v4
+
+      - name: Verify production container builds
+        run: |
+          docker build -f backend/Dockerfile -t aurelia-backend:${{ github.sha }} .
+          docker build -f frontend/Dockerfile -t aurelia-frontend-ssr:${{ github.sha }} .
+
+      - name: Sync production MongoDB indexes (non-destructive)
+        if: vars.RUN_INDEX_SYNC == 'true'
+        env:
+          NODE_ENV: production
+          MONGODB_URI: ${{ secrets.PROD_MONGODB_URI }}
+          JWT_ACCESS_SECRET: ${{ secrets.PROD_JWT_ACCESS_SECRET }}
+          JWT_REFRESH_SECRET: ${{ secrets.PROD_JWT_REFRESH_SECRET }}
+          FRONTEND_URL: ${{ vars.PROD_FRONTEND_URL }}
+        run: |
+          npm --prefix backend ci
+          npm --prefix backend run build
+          npm --prefix backend run db:sync-indexes:prod
+
+      - name: Trigger hosting platform deployment hook
+        if: secrets.DEPLOY_WEBHOOK_URL != ''
+        env:
+          DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
+        run: |
+          curl -fsSL -X POST "$DEPLOY_WEBHOOK_URL"
+
+      - name: Post-deploy HTTP readiness & SEO smoke check
+        if: vars.PROD_PUBLIC_URL != '' && vars.PROD_API_URL != ''
+        env:
+          PROD_PUBLIC_URL: ${{ vars.PROD_PUBLIC_URL }}
+          PROD_API_URL: ${{ vars.PROD_API_URL }}
+        run: |
+          curl -fsSL "${PROD_API_URL}/health"
+          curl -fsSL -I "${PROD_PUBLIC_URL}/" | head -n 5
+          curl -fsSL "${PROD_PUBLIC_URL}/robots.txt"
+          curl -fsSL "${PROD_PUBLIC_URL}/sitemap.xml" | head -n 10

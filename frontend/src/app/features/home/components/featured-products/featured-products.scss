@@ -1,0 +1,10 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.featured-section {
+  padding-block: $space-10;
+
+  @include respond-above($breakpoint-lg) {
+    padding-block: $space-12;
+  }
+}

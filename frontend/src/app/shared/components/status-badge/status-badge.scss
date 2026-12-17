@@ -1,0 +1,45 @@
+@use 'styles/variables' as *;
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+
+  &__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: $radius-full;
+    background-color: currentColor;
+  }
+
+  &--success {
+    color: $color-success;
+    background-color: $color-success-bg;
+  }
+
+  &--warning {
+    color: $color-warning;
+    background-color: $color-warning-bg;
+  }
+
+  &--error {
+    color: $color-error;
+    background-color: $color-error-bg;
+  }
+
+  &--info {
+    color: $color-info;
+    background-color: $color-info-bg;
+  }
+
+  &--neutral {
+    color: $color-text-secondary;
+    background-color: $color-surface-muted;
+  }
+}

@@ -1,0 +1,19 @@
+@if (visibleRows().length > 0) {
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <caption class="sr-only">
+        Technical and product specifications
+      </caption>
+      <tbody>
+        @for (spec of visibleRows(); track spec.key + '-' + spec.label) {
+          <tr>
+            <th scope="row">{{ spec.label }}</th>
+            <td>{{ spec.value }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="spec-empty">No detailed specifications are listed for this product yet.</p>
+}

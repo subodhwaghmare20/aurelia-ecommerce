@@ -1,0 +1,224 @@
+<aside
+  class="filter-sidebar"
+  [class.filter-sidebar--mobile-open]="isMobileOpen()"
+  aria-label="Product catalog filters"
+>
+  @if (isMobileOpen()) {
+    <button
+      type="button"
+      class="filter-sidebar__backdrop"
+      aria-label="Close filter drawer"
+      (click)="closeMobile.emit()"
+    ></button>
+  }
+
+  <div class="filter-sidebar__panel">
+    <div class="filter-sidebar__header">
+      <h2 class="filter-sidebar__title">Filters</h2>
+      <div class="filter-sidebar__header-actions">
+        <button type="button" class="filter-sidebar__clear-link" (click)="onClearAll()">
+          Clear All
+        </button>
+        @if (isMobileOpen()) {
+          <button
+            type="button"
+            class="filter-sidebar__close"
+            aria-label="Close filters"
+            (click)="closeMobile.emit()"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="filter-sidebar__sections">
+      <section class="filter-group" aria-label="Category navigation">
+        <h3 class="filter-group__heading">Categories</h3>
+        <ul class="filter-cat-list">
+          <li>
+            <a
+              routerLink="/products"
+              class="filter-cat-list__link"
+              [class.filter-cat-list__link--active]="!lockedCategorySlug()"
+              (click)="closeMobile.emit()"
+            >
+              All Products
+            </a>
+          </li>
+          @for (cat of categories(); track cat.id) {
+            <li>
+              <a
+                [routerLink]="['/products/category', cat.slug]"
+                class="filter-cat-list__link"
+                [class.filter-cat-list__link--active]="lockedCategorySlug() === cat.slug"
+                (click)="closeMobile.emit()"
+              >
+                {{ cat.name }}
+              </a>
+              @if (cat.subcategories.length > 0) {
+                <ul class="filter-cat-list__subs">
+                  @for (sub of cat.subcategories; track sub.id) {
+                    <li>
+                      <a
+                        [routerLink]="['/products/category', sub.slug]"
+                        class="filter-cat-list__sublink"
+                        [class.filter-cat-list__link--active]="lockedCategorySlug() === sub.slug"
+                        (click)="closeMobile.emit()"
+                      >
+                        {{ sub.name }}
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+
+      @if (!lockedBrandSlug() && brands().length > 0) {
+        <section class="filter-group" aria-label="Brand filter">
+          <h3 class="filter-group__heading">Brands</h3>
+          <ul class="filter-check-list">
+            @for (brand of brands(); track brand.id) {
+              <li>
+                <label class="filter-check">
+                  <input
+                    type="checkbox"
+                    [checked]="draftBrand() === brand.slug"
+                    (change)="selectBrand(brand.slug)"
+                  />
+                  <span>{{ brand.name }}</span>
+                </label>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="filter-group" aria-label="Price range filter">
+        <h3 class="filter-group__heading">Price Range (INR)</h3>
+        <div class="price-presets">
+          @for (preset of pricePresets; track preset.label) {
+            <button type="button" class="price-preset-chip" (click)="selectPricePreset(preset)">
+              {{ preset.label }}
+            </button>
+          }
+        </div>
+
+        <div class="price-inputs">
+          <label class="price-inputs__field">
+            <span class="sr-only">Minimum price in INR</span>
+            <input
+              type="number"
+              min="0"
+              placeholder="Min ₹"
+              [ngModel]="draftMinPrice()"
+              (ngModelChange)="draftMinPrice.set($event)"
+            />
+          </label>
+          <span class="price-inputs__dash">–</span>
+          <label class="price-inputs__field">
+            <span class="sr-only">Maximum price in INR</span>
+            <input
+              type="number"
+              min="0"
+              placeholder="Max ₹"
+              [ngModel]="draftMaxPrice()"
+              (ngModelChange)="draftMaxPrice.set($event)"
+            />
+          </label>
+          @if (!isMobileOpen()) {
+            <button type="button" class="price-inputs__go" (click)="emitApplied()">Go</button>
+          }
+        </div>
+
+        @if (priceValidationError(); as err) {
+          <p class="filter-group__error" role="alert">{{ err }}</p>
+        }
+      </section>
+
+      <section class="filter-group" aria-label="Availability filter">
+        <h3 class="filter-group__heading">Availability</h3>
+        <div class="filter-check-list">
+          <label class="filter-check">
+            <input
+              type="checkbox"
+              [checked]="draftAvailability() === 'in_stock'"
+              (change)="selectAvailability('in_stock')"
+            />
+            <span>In Stock</span>
+          </label>
+          <label class="filter-check">
+            <input
+              type="checkbox"
+              [checked]="draftAvailability() === 'limited_stock'"
+              (change)="selectAvailability('limited_stock')"
+            />
+            <span>Limited Stock</span>
+          </label>
+          <label class="filter-check">
+            <input
+              type="checkbox"
+              [checked]="draftAvailability() === 'out_of_stock'"
+              (change)="selectAvailability('out_of_stock')"
+            />
+            <span>Include Out of Stock</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="filter-group" aria-label="Offers and highlights">
+        <h3 class="filter-group__heading">Offers &amp; Highlights</h3>
+        <div class="filter-check-list">
+          <label class="filter-check">
+            <input type="checkbox" [checked]="draftDiscount()" (change)="toggleDiscount()" />
+            <span>Discounted Deals Only</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" [checked]="draftFeatured()" (change)="toggleFeatured()" />
+            <span>Featured Products</span>
+          </label>
+        </div>
+      </section>
+
+      @if (availableAttributes().length > 0) {
+        @for (facet of availableAttributes(); track facet.key) {
+          <section class="filter-group" [attr.aria-label]="facet.key + ' attribute filter'">
+            <h3 class="filter-group__heading">{{ facet.key }}</h3>
+            <div class="attr-chips">
+              @for (val of facet.values; track val) {
+                <button
+                  type="button"
+                  class="attr-chip"
+                  [class.attr-chip--active]="draftAttributes()[facet.key] === val"
+                  (click)="selectAttribute(facet.key, val)"
+                >
+                  {{ val }}
+                </button>
+              }
+            </div>
+          </section>
+        }
+      }
+    </div>
+
+    @if (isMobileOpen()) {
+      <div class="filter-sidebar__mobile-footer">
+        <button type="button" class="btn-outline" (click)="onClearAll()">Clear All</button>
+        <button type="button" class="btn-solid" (click)="emitApplied()">Apply Filters</button>
+      </div>
+    }
+  </div>
+</aside>

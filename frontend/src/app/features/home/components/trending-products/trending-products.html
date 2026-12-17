@@ -1,0 +1,31 @@
+@if (products().length > 0) {
+  <section
+    id="trending-products"
+    class="trending-section"
+    aria-labelledby="trending-products-title"
+  >
+    <div class="container">
+      <div class="trending-section__panel">
+        <app-section-heading
+          headingId="trending-products-title"
+          eyebrow="Most Viewed This Week"
+          title="Trending Products"
+          subtitle="Fast-moving releases and community favorites gaining momentum right now."
+          actionLabel="View All"
+          actionRoute="/products"
+          [actionQueryParams]="{ sort: 'popularity' }"
+        />
+
+        <div class="product-grid">
+          @for (product of products(); track product.id) {
+            <app-product-card
+              [product]="product"
+              variant="trending"
+              actionLabel="Add Trending Item"
+            />
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+}

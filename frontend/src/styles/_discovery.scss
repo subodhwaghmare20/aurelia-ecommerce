@@ -1,0 +1,142 @@
+.wish-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.wish-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 1rem;
+
+  &__media {
+    align-items: center;
+    background: #f8fafc;
+    border-radius: 8px;
+    display: flex;
+    height: 180px;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+
+  &__img {
+    max-height: 160px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  &__brand {
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    color: #0f172a;
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 600;
+    margin: 0.25rem 0 0.5rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+}
+
+.cmp-page {
+  background: #f8fafc;
+  min-height: 65vh;
+  padding: 1.5rem 0 3.5rem;
+}
+
+.cmp-controls {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+}
+
+.cmp-table-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+.cmp-table {
+  border-collapse: collapse;
+  min-width: 680px;
+  width: 100%;
+
+  th,
+  td {
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #f1f5f9;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th:first-child,
+  td:first-child {
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.86rem;
+    font-weight: 600;
+    left: 0;
+    min-width: 170px;
+    position: sticky;
+    width: 190px;
+    z-index: 2;
+  }
+}
+
+.cmp-row--diff {
+  td:not(:first-child) {
+    background: #fffbeb;
+  }
+}
+
+.cmp-missing {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.cmp-prod-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 210px;
+}
+
+.rv-section {
+  padding: 2rem 0;
+
+  &__grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}

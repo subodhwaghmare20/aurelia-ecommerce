@@ -1,0 +1,117 @@
+<article class="cart-item" [class.cart-item--unavailable]="!item().isAvailable">
+  <div class="cart-item__media">
+    @if (item().productSlug) {
+      <a [routerLink]="['/products', item().productSlug]" [attr.aria-label]="'View ' + item().name">
+        <img
+          [src]="item().imageUrl || '/images/products/headphones.svg'"
+          [alt]="item().name"
+          class="cart-item__img"
+        />
+      </a>
+    } @else {
+      <img
+        [src]="item().imageUrl || '/images/products/headphones.svg'"
+        [alt]="item().name"
+        class="cart-item__img"
+      />
+    }
+  </div>
+
+  <div class="cart-item__body">
+    <div class="cart-item__top">
+      <div>
+        <span class="cart-item__brand">{{ item().brandName }}</span>
+        @if (item().productSlug) {
+          <a [routerLink]="['/products', item().productSlug]" class="cart-item__title">
+            {{ item().name }}
+          </a>
+        } @else {
+          <h3 class="cart-item__title">{{ item().name }}</h3>
+        }
+
+        <div class="cart-item__meta">
+          @if (item().sku) {
+            <span
+              >SKU: <strong>{{ item().sku }}</strong></span
+            >
+          }
+          @for (entry of variantEntries(); track entry[0]) {
+            <span
+              >{{ entry[0] }}: <strong>{{ entry[1] }}</strong></span
+            >
+          }
+        </div>
+      </div>
+
+      <div class="cart-item__subtotal">
+        @if (item().isAvailable) {
+          <span class="cart-item__subtotal-label">Item Subtotal</span>
+          <strong class="cart-item__subtotal-val">{{ formattedSubtotal() }}</strong>
+        }
+      </div>
+    </div>
+
+    <div class="cart-item__pricing-row">
+      <app-price-display
+        [currentPrice]="item().unitSellingPrice"
+        [originalPrice]="item().unitOriginalPrice"
+        [discountPercentage]="item().discountPercentage"
+      />
+      <app-offer-badge
+        [label]="availabilityBadge().label"
+        [variant]="availabilityBadge().variant"
+      />
+    </div>
+
+    @if (item().priceChanged; as pc) {
+      <p class="cart-item__notice cart-item__notice--price" role="status">
+        Price {{ pc.direction }} from ₹{{ pc.previousUnitPrice }} to ₹{{ pc.currentUnitPrice }} per
+        unit.
+      </p>
+    }
+
+    @if (item().stockAdjusted; as sa) {
+      <p class="cart-item__notice cart-item__notice--stock" role="status">
+        {{ sa.reason }}
+      </p>
+    }
+
+    @if (!item().isAvailable && item().unavailableReason) {
+      <p class="cart-item__notice cart-item__notice--error" role="alert">
+        {{ item().unavailableReason }} Remove or save for later before checkout.
+      </p>
+    }
+
+    <div class="cart-item__controls">
+      @if (item().isAvailable) {
+        <app-cart-quantity-selector
+          [quantity]="item().quantity"
+          [maxQuantity]="item().maxAllowedQuantity"
+          [disabled]="!item().isAvailable"
+          [pending]="pending()"
+          [productName]="item().name"
+          (quantityChanged)="quantityChanged.emit($event)"
+        />
+      }
+
+      <div class="cart-item__actions">
+        <button
+          type="button"
+          class="cart-link-btn"
+          [disabled]="pending() || !item().productSlug"
+          (click)="saveForLaterClicked.emit(item())"
+        >
+          Save for Later
+        </button>
+        <button
+          type="button"
+          class="cart-link-btn cart-link-btn--danger"
+          [disabled]="pending()"
+          (click)="removeClicked.emit(item())"
+        >
+          {{ pending() ? 'Updating...' : 'Remove' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</article>

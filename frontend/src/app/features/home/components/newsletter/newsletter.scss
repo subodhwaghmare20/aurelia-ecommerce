@@ -1,0 +1,121 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.newsletter-section {
+  padding-block: $space-10;
+  background-color: $color-bg;
+}
+
+.newsletter-box {
+  @include surface-card;
+  padding: $space-6;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+  align-items: center;
+
+  @include respond-above($breakpoint-md) {
+    padding: $space-8;
+  }
+
+  @include respond-above($breakpoint-lg) {
+    grid-template-columns: 1.2fr 1fr;
+    padding: $space-10;
+    gap: $space-10;
+  }
+
+  &__eyebrow {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color-secondary;
+    margin-bottom: $space-1;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    line-height: $line-height-tight;
+    margin-bottom: $space-2;
+
+    @include respond-above($breakpoint-md) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__desc {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    max-width: 48ch;
+  }
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    @include respond-above($breakpoint-sm) {
+      flex-direction: row;
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-medium;
+    background-color: $color-surface;
+    font-size: $font-size-sm;
+
+    &:focus {
+      outline: 2px solid $color-border-focus;
+      outline-offset: 1px;
+    }
+  }
+
+  &__submit {
+    padding: $space-3 $space-6;
+    border-radius: $radius-md;
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__feedback {
+    min-height: 1.25rem;
+  }
+
+  &__error {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $color-error;
+  }
+
+  &__success {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $color-success;
+    background-color: $color-success-bg;
+    padding: $space-2 $space-3;
+    border-radius: $radius-sm;
+  }
+}

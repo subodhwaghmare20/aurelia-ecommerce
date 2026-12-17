@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Mirrorless Digital Camera">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="92" y="134" width="216" height="144" rx="18" fill="#1e293b" />
+      <path d="M148 134 L164 108 H236 L252 134 Z" fill="#0f172a" />
+      <rect x="112" y="118" width="26" height="16" rx="4" fill="#b45309" />
+      <circle cx="200" cy="206" r="54" fill="#0f172a" stroke="#94a3b8" stroke-width="8" />
+      <circle cx="200" cy="206" r="34" fill="#334155" />
+      <circle cx="188" cy="194" r="10" fill="#38bdf8" opacity="0.65" />
+</svg>

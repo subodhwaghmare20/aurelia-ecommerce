@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Accessories category illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f6f8" />
+      <stop offset="100%" stop-color="#e5e7eb" />
+    </linearGradient>
+    <radialGradient id="pedestal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#111827" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#bg)" />
+  <ellipse cx="200" cy="316" rx="118" ry="20" fill="url(#pedestal)" />
+  <rect x="172" y="82" width="56" height="226" rx="14" fill="#334155" />
+      <circle cx="200" cy="195" r="64" fill="#0f172a" stroke="#cbd5e1" stroke-width="8" />
+      <circle cx="200" cy="195" r="48" fill="#ffffff" />
+      <line x1="200" y1="195" x2="200" y2="162" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+      <line x1="200" y1="195" x2="226" y2="205" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="200" cy="195" r="5" fill="#0f172a" />
+</svg>

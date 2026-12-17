@@ -1,0 +1,130 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.promo-section {
+  padding-block: $space-10;
+
+  @include respond-above($breakpoint-lg) {
+    padding-block: $space-12;
+  }
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-above($breakpoint-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.promo-card {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 1px solid $color-border-light;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform $transition-base,
+    box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+
+    .promo-card__img {
+      transform: scale(1.04);
+    }
+  }
+
+  &--dark {
+    background-color: $color-surface-dark;
+    color: $color-text-inverse;
+
+    .promo-card__desc {
+      color: $color-border-medium;
+    }
+
+    .promo-card__cta {
+      background-color: $color-surface;
+      color: $color-text-primary;
+    }
+  }
+
+  &--sand {
+    background-color: #faf6ef;
+    color: $color-text-primary;
+
+    .promo-card__desc {
+      color: $color-text-secondary;
+    }
+  }
+
+  &--light {
+    background-color: $color-surface;
+    color: $color-text-primary;
+
+    .promo-card__desc {
+      color: $color-text-secondary;
+    }
+  }
+
+  &__media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-base;
+  }
+
+  &__body {
+    flex: 1;
+    padding: $space-5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-2;
+  }
+
+  &__eyebrow {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $color-secondary;
+  }
+
+  &__heading {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    line-height: 1.3;
+  }
+
+  &__desc {
+    font-size: $font-size-sm;
+    line-height: 1.5;
+  }
+
+  &__cta {
+    margin-top: auto;
+    padding: $space-2 $space-4;
+    border-radius: $radius-md;
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

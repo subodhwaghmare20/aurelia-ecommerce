@@ -1,0 +1,63 @@
+<div class="ord-items">
+  @for (item of items(); track item.itemId) {
+    <article class="ord-item-row">
+      <a [routerLink]="['/products', item.productSlug]" class="ord-item-row__img-link">
+        <img [src]="item.productImage" [alt]="item.productName" class="ord-item-row__img" />
+      </a>
+
+      <div class="ord-item-row__body">
+        <div class="ord-item-row__title-row">
+          <a [routerLink]="['/products', item.productSlug]" class="ord-item-row__name">
+            {{ item.productName }}
+          </a>
+          <span class="ord-item-row__sku">SKU: {{ item.sku }}</span>
+        </div>
+
+        @if ((item.selectedVariant | keyvalue).length > 0) {
+          <div class="ord-item-row__meta">
+            @for (entry of item.selectedVariant | keyvalue; track entry.key) {
+              <span class="ord-chip">{{ entry.key }}: {{ entry.value }}</span>
+            }
+          </div>
+        }
+
+        <div class="ord-item-row__pricing">
+          <span
+            >Qty: <strong>{{ item.quantity }}</strong></span
+          >
+          <span>Unit Price: {{ formatInr(item.finalUnitPrice) }}</span>
+          @if (item.discountPerUnitPaise > 0) {
+            <span class="ord-item-row__orig">
+              MRP {{ formatInr(item.originalUnitPrice) }} (-{{ item.discountPercentage }}%)
+            </span>
+          }
+          <span>
+            Tax ({{ item.taxPercentage }}% {{ item.taxInclusive ? 'incl.' : 'excl.' }}):
+            {{ formatInr(item.taxAmount) }}
+          </span>
+        </div>
+
+        @if (item.selectedSpecifications.length > 0) {
+          <details class="ord-specs-toggle">
+            <summary>
+              Purchased specifications snapshot ({{ item.selectedSpecifications.length }})
+            </summary>
+            <dl class="ord-specs-list">
+              @for (spec of item.selectedSpecifications; track spec.key) {
+                <div>
+                  <dt>{{ spec.label }}</dt>
+                  <dd>{{ spec.value }}</dd>
+                </div>
+              }
+            </dl>
+          </details>
+        }
+      </div>
+
+      <div class="ord-item-row__total">
+        <span class="ord-item-row__total-label">Line Total</span>
+        <strong>{{ formatInr(item.lineTotal) }}</strong>
+      </div>
+    </article>
+  }
+</div>

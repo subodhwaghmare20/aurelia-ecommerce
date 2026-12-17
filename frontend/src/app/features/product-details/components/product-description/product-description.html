@@ -1,0 +1,23 @@
+<div class="prod-desc">
+  <p class="prod-desc__lead">{{ shortDescription() }}</p>
+  <p class="prod-desc__body">{{ fullDescription() }}</p>
+
+  @if (packageContents().length > 0) {
+    <div class="prod-desc__block">
+      <h4 class="prod-desc__subheading">In the Box / Package Contents</h4>
+      <ul class="prod-desc__list">
+        @for (item of packageContents(); track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (tags().length > 0) {
+    <div class="prod-desc__tags" aria-label="Product tags">
+      @for (tag of tags(); track tag) {
+        <span class="prod-desc__tag">#{{ tag }}</span>
+      }
+    </div>
+  }
+</div>

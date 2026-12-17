@@ -1,0 +1,20 @@
+@if (categories().length > 0) {
+  <section id="shop-by-category" class="home-section" aria-labelledby="category-section-title">
+    <div class="container">
+      <app-section-heading
+        headingId="category-section-title"
+        eyebrow="Curated Departments"
+        title="Shop By Category"
+        subtitle="Explore essentials across electronics, fashion, home, beauty, sports, and kitchen."
+        actionLabel="Browse All"
+        actionRoute="/products"
+      />
+
+      <div class="category-grid">
+        @for (category of categories(); track category.id) {
+          <app-category-card [category]="category" />
+        }
+      </div>
+    </div>
+  </section>
+}

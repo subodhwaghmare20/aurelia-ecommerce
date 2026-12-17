@@ -1,0 +1,17 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.trending-section {
+  padding-block: $space-6;
+
+  &__panel {
+    background-color: #fdfbf7;
+    border: 1px solid #f3e8d2;
+    border-radius: $radius-xl;
+    padding: $space-6;
+
+    @include respond-above($breakpoint-md) {
+      padding: $space-8;
+    }
+  }
+}

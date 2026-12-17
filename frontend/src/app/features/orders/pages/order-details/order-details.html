@@ -1,0 +1,270 @@
+<app-account-shell>
+  @if (orderService.isLoading() && !orderService.currentOrder()) {
+    <div class="acct-card" aria-busy="true">
+      <div class="acct-skeleton" style="height: 260px"></div>
+    </div>
+  } @else if (orderService.errorMessage(); as error) {
+    <div class="acct-card" role="alert">
+      <div class="auth-alert auth-alert--error" style="margin-bottom: 1rem">{{ error }}</div>
+      <a routerLink="/account/orders" class="auth-btn auth-btn--secondary" style="width: auto">
+        ← Back to My Orders
+      </a>
+    </div>
+  } @else if (orderService.currentOrder(); as order) {
+    <div class="ord-detail-stack">
+      <div class="acct-card ord-print-sheet">
+        <div class="ord-detail-top no-print">
+          <a routerLink="/account/orders" class="auth-btn auth-btn--secondary" style="width: auto">
+            ← Back to Orders
+          </a>
+
+          <div class="ord-detail-top__actions">
+            <button
+              type="button"
+              class="auth-btn auth-btn--secondary"
+              style="width: auto"
+              (click)="onPrintSummary()"
+            >
+              Print Order Summary
+            </button>
+
+            @if (order.cancellation.eligible) {
+              <button
+                type="button"
+                class="auth-btn auth-btn--secondary ord-btn--danger"
+                style="width: auto"
+                (click)="showCancelForm.set(!showCancelForm())"
+              >
+                {{ showCancelForm() ? 'Close Cancel Form' : 'Cancel Order' }}
+              </button>
+              <a
+                [routerLink]="['/account/orders', order.orderNumber, 'cancel']"
+                class="auth-btn auth-btn--secondary"
+                style="width: auto"
+              >
+                Partial / Review Cancel
+              </a>
+            }
+            @if (
+              order.fulfillmentStatus === 'delivered' ||
+              order.fulfillmentStatus === 'return_requested'
+            ) {
+              <a
+                routerLink="/account/returns/new"
+                [queryParams]="{ order: order.orderNumber }"
+                class="auth-btn auth-btn--secondary"
+                style="width: auto"
+              >
+                Request Return
+              </a>
+            }
+            <a
+              routerLink="/account/support/new"
+              [queryParams]="{ order: order.orderNumber }"
+              class="auth-btn auth-btn--secondary"
+              style="width: auto"
+            >
+              Get Order Support
+            </a>
+          </div>
+        </div>
+
+        <header class="ord-print-header">
+          <div>
+            <p class="ord-print-header__brand">
+              {{ order.businessSummary.legalName }} · {{ order.businessSummary.documentTitle }}
+            </p>
+            <h2 class="acct-card__title" style="margin: 0.25rem 0">
+              Order {{ order.orderNumber }}
+            </h2>
+            <p class="acct-card__desc" style="margin: 0">
+              Summary Ref: <code>{{ order.businessSummary.summaryReference }}</code> · Placed on
+              {{ order.createdAt | date: 'medium' }}
+            </p>
+            @if (order.businessSummary.address) {
+              <p class="ord-print-header__meta">{{ order.businessSummary.address }}</p>
+            }
+            @if (order.businessSummary.taxRegistrationId) {
+              <p class="ord-print-header__meta">
+                Tax Registration: {{ order.businessSummary.taxRegistrationId }}
+              </p>
+            }
+          </div>
+
+          <div class="ord-detail-badges">
+            <app-order-status-badge [status]="order.fulfillmentStatus" />
+            <span class="ord-pay-pill">Payment: {{ order.payment.status }}</span>
+            @if (order.payment.method) {
+              <span class="ord-chip">Method: {{ order.payment.method }}</span>
+            }
+          </div>
+        </header>
+
+        @if (showCancelForm()) {
+          <div class="ord-cancel-inline no-print">
+            <h3>Request Order Cancellation</h3>
+            @if (cancelError(); as cErr) {
+              <div class="auth-alert auth-alert--error">{{ cErr }}</div>
+            }
+            <label for="detail-cancel-reason">Cancellation Reason</label>
+            <textarea
+              id="detail-cancel-reason"
+              rows="2"
+              maxlength="300"
+              placeholder="Explain why you want to cancel..."
+              [ngModel]="cancelReason()"
+              (ngModelChange)="cancelReason.set($event)"
+            ></textarea>
+            <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem">
+              <button
+                type="button"
+                class="auth-btn ord-btn--danger"
+                style="width: auto"
+                [disabled]="orderService.isSubmitting()"
+                (click)="onSubmitCancel()"
+              >
+                {{ orderService.isSubmitting() ? 'Cancelling...' : 'Confirm Cancellation' }}
+              </button>
+            </div>
+          </div>
+        }
+
+        @if (order.fulfillmentStatus === 'cancelled') {
+          <div class="ord-cancel-notice" role="status">
+            <strong>Order Cancelled</strong>
+            @if (order.cancellation.reason) {
+              <span> — Reason: {{ order.cancellation.reason }}</span>
+            }
+            <p style="margin: 0.35rem 0 0; font-size: 0.85rem">
+              Refund Status:
+              <strong>{{ order.cancellation.refundStatus.replace('_', ' ') }}</strong>
+              @if (order.cancellation.refundReference) {
+                <span> (Ref: {{ order.cancellation.refundReference }})</span>
+              }
+            </p>
+          </div>
+        }
+
+        <div class="ord-two-col" style="margin-top: 1.25rem">
+          <app-order-address [address]="order.shippingAddress" heading="Shipping Address" />
+          <app-order-address [address]="order.billingAddress" heading="Billing Address" />
+        </div>
+
+        <section class="ord-delivery-meta" aria-label="Shipping and payment summary">
+          <div>
+            <strong>Shipping Method:</strong> {{ order.shippingOption.name }} ({{
+              order.shippingOption.estimatedDeliveryWindow
+            }})
+          </div>
+          <div>
+            <strong>Payment Reference:</strong> {{ order.payment.paymentReference }}
+            @if (order.payment.providerPaymentId) {
+              <span> · Gateway ID: {{ order.payment.providerPaymentId }}</span>
+            }
+          </div>
+          <div>
+            <strong>Shipment Tracking:</strong>
+            @if (order.tracking.isShipmentIntegrated) {
+              <span>{{ order.tracking.carrierName }} — {{ order.tracking.trackingNumber }}</span>
+            } @else if (orderService.trackingData()?.shipments?.length) {
+              <span>{{ orderService.trackingData()!.shipments!.length }} shipment(s) active</span>
+            } @else {
+              <span>Preparing shipment from warehouse</span>
+            }
+          </div>
+        </section>
+
+        <h3 class="ord-section-heading">Ordered Items ({{ order.totalUnits }} units)</h3>
+        <app-order-item-list [items]="order.items" />
+
+        <div style="margin-top: 1.25rem">
+          <app-order-price-summary [pricing]="order.pricing" title="Invoice &amp; Cost Breakdown" />
+        </div>
+
+        <p class="ord-compliance-note">
+          {{ order.businessSummary.complianceNotice }} · Support:
+          {{ order.businessSummary.supportEmail }}
+        </p>
+      </div>
+
+      <div id="tracking-section" class="acct-card no-print">
+        <h3 class="acct-card__title">Order Progress &amp; Actual Status History</h3>
+        <p class="acct-card__desc">
+          Every timestamp shown below is recorded directly from verified backend transitions.
+        </p>
+        <app-order-timeline
+          [currentStatus]="order.fulfillmentStatus"
+          [history]="order.statusHistory"
+        />
+
+        @if (orderService.trackingData(); as trk) {
+          @if (trk.shipments && trk.shipments.length > 0) {
+            <div style="margin-top: 1.5rem; display: grid; gap: 1rem">
+              @if (trk.fulfillmentProgress; as prog) {
+                <p style="margin: 0; font-size: 0.9rem">
+                  <strong>Delivery Progress:</strong> {{ prog.deliveredUnits }} /
+                  {{ prog.totalUnits }} unit(s) delivered ({{ prog.percentage }}%)
+                </p>
+              }
+              @for (shp of trk.shipments; track shp.id) {
+                <article style="border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1rem">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      flex-wrap: wrap;
+                      gap: 0.5rem;
+                    "
+                  >
+                    <strong
+                      >{{ shp.shipmentNumber }} · {{ shp.carrierName }} ({{
+                        shp.carrierService
+                      }})</strong
+                    >
+                    <span class="ord-chip">{{ shp.status }}</span>
+                  </div>
+                  <p style="margin: 0.4rem 0; font-size: 0.875rem">
+                    Tracking: <code>{{ shp.trackingNumber || 'Pending assignment' }}</code>
+                    @if (shp.trackingUrl) {
+                      ·
+                      <a [href]="shp.trackingUrl" target="_blank" rel="noopener noreferrer">
+                        Open Carrier Tracking
+                      </a>
+                    }
+                    @if (shp.estimatedDeliveryAt) {
+                      · Est. Delivery: {{ shp.estimatedDeliveryAt | date: 'mediumDate' }}
+                    }
+                  </p>
+                  <p style="margin: 0.4rem 0; font-size: 0.85rem">
+                    Packages: {{ shp.packageCount }} · Items:
+                    @for (it of shp.items; track it.orderItemId; let last = $last) {
+                      <span
+                        >{{ it.quantity }}× {{ it.productName }}
+                        @if (!last) {
+                          ,
+                        }
+                      </span>
+                    }
+                  </p>
+                  @if (shp.trackingEvents.length > 0) {
+                    <ul style="margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.85rem">
+                      @for (ev of shp.trackingEvents; track ev.id) {
+                        <li>
+                          <strong>{{ ev.eventCode }}</strong> — {{ ev.description }}
+                          @if (ev.location) {
+                            <span> ({{ ev.location }})</span>
+                          }
+                          · {{ ev.occurredAt | date: 'short' }}
+                        </li>
+                      }
+                    </ul>
+                  }
+                </article>
+              }
+            </div>
+          }
+        }
+      </div>
+    </div>
+  }
+</app-account-shell>

@@ -1,0 +1,62 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.benefits-section {
+  padding-block: $space-10;
+  background-color: $color-surface;
+  border-top: 1px solid $color-border-light;
+
+  @include respond-above($breakpoint-lg) {
+    padding-block: $space-12;
+  }
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include respond-above($breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-above($breakpoint-lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-5;
+  }
+}
+
+.benefit-card {
+  padding: $space-5;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border-light;
+  background-color: $color-bg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: $radius-md;
+    background-color: $color-surface;
+    border: 1px solid $color-border-light;
+    color: $color-primary;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $space-1;
+  }
+
+  &__title {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  &__desc {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.5;
+  }
+}

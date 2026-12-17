@@ -1,0 +1,96 @@
+<app-account-shell [loading]="wishlistService.isLoading()">
+  <div class="acct-card">
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
+      "
+    >
+      <div>
+        <h2 class="acct-card__title">My Wishlist ({{ wishlistService.wishlistCount() }})</h2>
+        <p class="acct-card__desc" style="margin-bottom: 0">
+          Products saved to your customer account across sessions.
+        </p>
+      </div>
+
+      @if (wishlistService.items().length > 0) {
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto; color: #b91c1c; border-color: #fecaca; background: #fef2f2"
+          (click)="confirmClearOpen.set(true)"
+        >
+          Clear Wishlist
+        </button>
+      }
+    </div>
+
+    @if (error()) {
+      <div class="auth-alert auth-alert--error" role="alert">{{ error() }}</div>
+    } @else if (wishlistService.isLoading() && wishlistService.items().length === 0) {
+      <div class="wish-grid">
+        @for (idx of [1, 2, 3, 4]; track idx) {
+          <div class="acct-skeleton" style="height: 260px"></div>
+        }
+      </div>
+    } @else if (wishlistService.items().length === 0) {
+      <app-wishlist-empty-state />
+    } @else {
+      <div class="wish-grid">
+        @for (item of wishlistService.items(); track item.productId) {
+          <app-wishlist-product-card
+            [entry]="item"
+            [pending]="wishlistService.isPending(item.productId)"
+            (removeClicked)="onRemove($event)"
+          />
+        }
+      </div>
+
+      @if (pagination(); as pag) {
+        @if (pag.totalPages > 1) {
+          <div style="margin-top: 1.5rem">
+            <app-catalog-pagination [pagination]="pag" (pageChanged)="loadPage($event)" />
+          </div>
+        }
+      }
+    }
+  </div>
+</app-account-shell>
+
+@if (confirmClearOpen()) {
+  <div
+    class="acct-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Confirm clear wishlist"
+  >
+    <div class="acct-modal">
+      <h3 style="margin: 0 0 0.5rem">Clear entire wishlist?</h3>
+      <p style="margin: 0 0 1.25rem; color: #475569; font-size: 0.92rem">
+        This removes all {{ wishlistService.wishlistCount() }} saved products from your wishlist.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end">
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+          (click)="confirmClearOpen.set(false)"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="auth-btn"
+          style="width: auto; background: #b91c1c"
+          (click)="onConfirmClear()"
+        >
+          Clear Wishlist
+        </button>
+      </div>
+    </div>
+  </div>
+}

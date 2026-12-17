@@ -1,0 +1,18 @@
+@if (cards().length > 0) {
+  <section class="related-section" aria-labelledby="related-products-title">
+    <app-section-heading
+      headingId="related-products-title"
+      eyebrow="Recommended For You"
+      title="Related Products"
+      subtitle="Similar items in this category and brand."
+      actionLabel="View More"
+      [actionRoute]="categorySlug() ? '/products/category/' + categorySlug() : '/products'"
+    />
+
+    <div class="product-grid">
+      @for (product of cards(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </section>
+}

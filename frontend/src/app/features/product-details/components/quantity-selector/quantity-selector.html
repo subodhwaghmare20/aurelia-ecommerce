@@ -1,0 +1,21 @@
+<div class="qty-selector" role="group" aria-label="Quantity selector">
+  <button
+    type="button"
+    class="qty-selector__btn"
+    [disabled]="!canDecrement()"
+    aria-label="Decrease quantity"
+    (click)="decrement()"
+  >
+    −
+  </button>
+  <span class="qty-selector__value" aria-live="polite">{{ quantity() }}</span>
+  <button
+    type="button"
+    class="qty-selector__btn"
+    [disabled]="!canIncrement()"
+    aria-label="Increase quantity"
+    (click)="increment()"
+  >
+    +
+  </button>
+</div>

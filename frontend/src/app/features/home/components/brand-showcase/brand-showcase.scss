@@ -1,0 +1,60 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.brand-section {
+  padding-block: $space-10;
+
+  @include respond-above($breakpoint-lg) {
+    padding-block: $space-12;
+  }
+}
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-3;
+
+  @include respond-above($breakpoint-sm) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-4;
+  }
+}
+
+.brand-tile {
+  width: 100%;
+  @include surface-card;
+  padding: $space-5 $space-4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-1;
+  text-align: center;
+  transition:
+    border-color $transition-fast,
+    box-shadow $transition-fast,
+    transform $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+    border-color: $color-primary;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__wordmark {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-text-primary;
+  }
+
+  &__tagline {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}

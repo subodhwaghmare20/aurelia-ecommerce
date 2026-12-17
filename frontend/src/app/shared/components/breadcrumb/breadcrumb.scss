@@ -1,0 +1,34 @@
+@use 'styles/variables' as *;
+
+.breadcrumb {
+  margin-bottom: $space-3;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__link {
+    color: $color-text-secondary;
+
+    &:hover {
+      color: $color-text-primary;
+      text-decoration: underline;
+    }
+  }
+
+  &__current {
+    color: $color-text-primary;
+    font-weight: $font-weight-semibold;
+  }
+}

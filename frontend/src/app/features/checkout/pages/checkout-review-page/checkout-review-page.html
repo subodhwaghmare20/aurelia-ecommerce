@@ -1,0 +1,113 @@
+@if (activeSession(); as session) {
+  <section class="chk-panel" aria-labelledby="step-review-heading">
+    <div class="chk-panel__head">
+      <div>
+        <h2 id="step-review-heading" class="chk-panel__title">3. Review Order Before Payment</h2>
+        <p class="chk-panel__sub">
+          Verify your delivery address, shipping estimate, live product prices, discounts, and
+          taxes.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+        [disabled]="checkoutService.isMutating()"
+        (click)="onRevalidate()"
+      >
+        {{ checkoutService.isMutating() ? 'Checking Catalog...' : 'Revalidate Cart & Prices' }}
+      </button>
+    </div>
+
+    @if (checkoutService.validation(); as val) {
+      @if (!val.valid && val.blockingIssues.length > 0) {
+        <div class="auth-alert auth-alert--error" role="alert" style="margin-bottom: 1rem">
+          <strong>Action required before payment preparation:</strong>
+          <ul style="margin: 0.4rem 0 0; padding-left: 1.2rem">
+            @for (issue of val.blockingIssues; track issue) {
+              <li>{{ issue }}</li>
+            }
+          </ul>
+          <div style="margin-top: 0.65rem">
+            <a
+              routerLink="/cart"
+              style="color: #991b1b; font-weight: 700; text-decoration: underline"
+            >
+              Return to Shopping Cart to Adjust Items
+            </a>
+          </div>
+        </div>
+      }
+    }
+
+    <div class="chk-review-cards">
+      @if (session.selectedAddress; as addr) {
+        <div class="chk-info-box">
+          <span class="chk-info-box__label">Delivery Address</span>
+          <strong>{{ addr.fullName }}</strong>
+          <p>{{ addr.addressLine1 }}, {{ addr.addressLine2 }}</p>
+          <p>{{ addr.city }}, {{ addr.state }} {{ addr.postalCode }}, {{ addr.country }}</p>
+          <p>Mobile: {{ addr.mobile }}</p>
+        </div>
+      }
+
+      @if (session.selectedShippingOption; as ship) {
+        <div class="chk-info-box">
+          <span class="chk-info-box__label">Shipping Method</span>
+          <strong>{{ ship.name }}</strong>
+          <p>{{ ship.estimatedDeliveryWindow }}</p>
+          <p>
+            Charge: <strong>{{ ship.charge === 0 ? 'Free' : '₹' + ship.charge }}</strong>
+          </p>
+        </div>
+      }
+    </div>
+
+    <h3 style="margin: 1.25rem 0 0.75rem; font-size: 1rem; color: #0f172a">
+      Order Items ({{ session.items.length }})
+    </h3>
+    <app-checkout-product-list [items]="session.items" />
+
+    <label class="auth-check" style="margin-top: 1.25rem">
+      <input
+        type="checkbox"
+        [checked]="customerConfirmedCheck()"
+        (change)="customerConfirmedCheck.set(!customerConfirmedCheck())"
+      />
+      <span>
+        I confirm that my delivery address, shipping estimate, and item quantities are accurate.
+      </span>
+    </label>
+
+    <div class="chk-panel__footer">
+      <button
+        type="button"
+        class="auth-btn auth-btn--secondary"
+        style="width: auto"
+        [disabled]="checkoutService.isMutating()"
+        (click)="backClicked.emit()"
+      >
+        ← Back to Shipping
+      </button>
+
+      <button
+        type="button"
+        class="auth-btn"
+        style="width: auto"
+        [disabled]="
+          !customerConfirmedCheck() ||
+          checkoutService.isMutating() ||
+          (checkoutService.validation() && !checkoutService.validation()!.valid)
+        "
+        (click)="onConfirmReview()"
+      >
+        {{
+          checkoutService.isMutating()
+            ? 'Confirming Checkout...'
+            : 'Confirm Review & Prepare Payment'
+        }}
+      </button>
+    </div>
+  </section>
+}

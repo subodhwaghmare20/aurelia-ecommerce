@@ -1,0 +1,11 @@
+<app-auth-layout
+  heading="Welcome back"
+  subheading="Sign in to access your Aurelia Commerce storefront session."
+  badgeText="Secure Sign In"
+>
+  <app-login-form
+    [submitting]="submitting()"
+    [serverError]="serverError()"
+    (submitted)="onLogin($event)"
+  />
+</app-auth-layout>

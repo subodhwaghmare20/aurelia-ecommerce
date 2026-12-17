@@ -1,0 +1,105 @@
+<section class="cart-page" aria-labelledby="cart-heading">
+  <div class="container">
+    <div class="cart-header">
+      <div>
+        <h1 id="cart-heading" class="cart-header__title">
+          Shopping Cart
+          @if (cartService.itemCount() > 0) {
+            <span class="cart-header__count">
+              ({{ cartService.itemCount() }} item{{ cartService.itemCount() === 1 ? '' : 's' }})
+            </span>
+          }
+        </h1>
+        <p class="cart-header__sub">
+          Review live prices, stock status, taxes, and delivery charges calculated by the server.
+        </p>
+      </div>
+
+      <div class="cart-header__actions">
+        <a routerLink="/products" class="auth-btn auth-btn--secondary" style="width: auto">
+          Continue Shopping
+        </a>
+
+        @if (!cartService.isEmpty()) {
+          <button
+            type="button"
+            class="auth-btn auth-btn--secondary"
+            style="width: auto; color: #b91c1c; border-color: #fecaca; background: #fef2f2"
+            (click)="confirmClearOpen.set(true)"
+          >
+            Clear Cart
+          </button>
+        }
+      </div>
+    </div>
+
+    <app-cart-stock-warning [warnings]="cartService.warnings()" />
+
+    @if (cartService.isLoading() && !cartService.isInitialized()) {
+      <div class="cart-loading" aria-busy="true">
+        <div class="acct-skeleton" style="height: 150px"></div>
+        <div class="acct-skeleton" style="height: 150px"></div>
+      </div>
+    } @else if (cartService.errorMessage(); as error) {
+      <div class="acct-card" role="alert">
+        <div class="auth-alert auth-alert--error" style="margin-bottom: 1rem">{{ error }}</div>
+        <button type="button" class="auth-btn" style="width: auto" (click)="onRetryLoad()">
+          Retry Loading Cart
+        </button>
+      </div>
+    } @else if (cartService.isEmpty()) {
+      <app-cart-empty-state />
+    } @else if (cartService.summary(); as summary) {
+      <div class="cart-layout">
+        <div class="cart-items-col">
+          @for (item of cartService.items(); track item.itemId) {
+            <app-cart-item
+              [item]="item"
+              [pending]="cartService.isItemPending(item.itemId)"
+              (quantityChanged)="onQuantityChanged(item, $event)"
+              (removeClicked)="onRemoveItem($event)"
+              (saveForLaterClicked)="onSaveForLater($event)"
+            />
+          }
+        </div>
+
+        <div class="cart-summary-col">
+          <app-cart-summary
+            [summary]="summary"
+            [isValidating]="isValidating()"
+            (validateClicked)="onValidateForCheckout()"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+@if (confirmClearOpen()) {
+  <div class="acct-modal-backdrop" role="dialog" aria-modal="true" aria-label="Confirm clear cart">
+    <div class="acct-modal">
+      <h3 style="margin: 0 0 0.5rem">Clear entire shopping cart?</h3>
+      <p style="margin: 0 0 1.25rem; color: #475569; font-size: 0.92rem">
+        All items currently in your shopping cart will be removed.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end">
+        <button
+          type="button"
+          class="auth-btn auth-btn--secondary"
+          style="width: auto"
+          (click)="confirmClearOpen.set(false)"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="auth-btn"
+          style="width: auto; background: #b91c1c"
+          (click)="onConfirmClear()"
+        >
+          Clear Cart
+        </button>
+      </div>
+    </div>
+  </div>
+}

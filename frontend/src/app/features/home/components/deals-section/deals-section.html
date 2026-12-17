@@ -1,0 +1,21 @@
+@if (deals().length > 0) {
+  <section id="todays-deals" class="deals-section" aria-labelledby="todays-deals-title">
+    <div class="container">
+      <app-section-heading
+        headingId="todays-deals-title"
+        eyebrow="Limited-Time Offers"
+        title="Today's Deals"
+        subtitle="Handpicked price drops across electronics, fashion, beauty, and kitchen essentials."
+        actionLabel="View All Deals"
+        actionRoute="/products"
+        [actionQueryParams]="{ discount: 'true' }"
+      />
+
+      <div class="product-grid">
+        @for (product of deals(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+}

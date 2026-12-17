@@ -1,0 +1,35 @@
+<app-auth-layout
+  heading="Create your account"
+  subheading="Register once to verify your email and manage secure storefront sessions."
+  badgeText="New Customer"
+>
+  @if (registeredEmail(); as email) {
+    <div class="auth-form">
+      <div
+        class="auth-alert"
+        [class.auth-alert--success]="verificationEmailSent()"
+        [class.auth-alert--info]="!verificationEmailSent()"
+        role="status"
+      >
+        @if (verificationEmailSent()) {
+          <strong>Account created!</strong> We sent a verification link to
+          <strong>{{ email }}</strong>. Open the link in your inbox before signing in to protected
+          actions.
+        } @else {
+          <strong>Account created for {{ email }}</strong
+          >, however our email provider could not confirm delivery right now. Please request a fresh
+          verification email.
+        }
+      </div>
+
+      <a routerLink="/verify-email" class="auth-btn">Go to Email Verification</a>
+      <a routerLink="/login" class="auth-btn auth-btn--secondary">Proceed to Sign In</a>
+    </div>
+  } @else {
+    <app-register-form
+      [submitting]="submitting()"
+      [serverError]="serverError()"
+      (submitted)="onRegister($event)"
+    />
+  }
+</app-auth-layout>
