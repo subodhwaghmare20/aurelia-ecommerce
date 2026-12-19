@@ -32,6 +32,7 @@ import { AdminShipmentsService } from '../../services/admin-shipments.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Shipments"
       pageTitle="Shipment Details &amp; Tracking"
       pageSubtitle="Inspect package allocation, carrier references, status transitions, and append-only tracking checkpoints."
     >

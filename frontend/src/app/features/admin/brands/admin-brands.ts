@@ -17,6 +17,7 @@ import { AdminCatalogService } from '../catalog/services/admin-catalog.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Catalog"
       pageTitle="Brand Management"
       pageSubtitle="Manage brand profiles, logos, origin metadata, and product associations cleanly."
     >
@@ -58,14 +59,16 @@ import { AdminCatalogService } from '../catalog/services/admin-catalog.service';
           </button>
         </div>
 
-        <button
-          *appHasPermission="['brands:create', 'brands:manage']; mode: 'any'"
-          type="button"
-          class="admin-btn admin-btn--primary"
-          (click)="openCreateModal()"
-        >
-          + New Brand
-        </button>
+        <div class="admin-toolbar__actions">
+          <button
+            *appHasPermission="['brands:create', 'brands:manage']; mode: 'any'"
+            type="button"
+            class="admin-btn admin-btn--primary"
+            (click)="openCreateModal()"
+          >
+            + New Brand
+          </button>
+        </div>
       </div>
 
       @if (feedback(); as msg) {
@@ -93,9 +96,14 @@ import { AdminCatalogService } from '../catalog/services/admin-catalog.service';
 
         <section class="admin-panel">
           @if (loading()) {
-            <p class="admin-muted">Loading brands…</p>
+            <div class="admin-table-loading" role="status" aria-live="polite">Loading brands…</div>
           } @else if (result.brands.length === 0) {
-            <p class="admin-muted">No brands found for the current filters.</p>
+            <div class="admin-empty-state">
+              <h2 class="admin-empty-state__title">No brands found for the current filters.</h2>
+              <p class="admin-empty-state__desc">
+                Try another search term or add a new brand profile.
+              </p>
+            </div>
           } @else {
             <div class="admin-table-wrap">
               <table class="admin-table">

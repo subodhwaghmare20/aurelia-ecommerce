@@ -31,6 +31,7 @@ interface FlattenedCategoryNode {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Catalog"
       pageTitle="Category Management"
       pageSubtitle="Organize hierarchical catalog taxonomy, display order, SEO metadata, and safe archiving."
     >
@@ -66,16 +67,23 @@ interface FlattenedCategoryNode {
           <button type="button" class="admin-btn admin-btn--secondary" (click)="loadCategories()">
             Apply
           </button>
+          @if (search().trim() || statusFilter() !== 'all' || includeArchived()) {
+            <button type="button" class="admin-btn admin-btn--ghost" (click)="resetFilters()">
+              Clear
+            </button>
+          }
         </div>
 
-        <button
-          *appHasPermission="['categories:create', 'categories:manage']; mode: 'any'"
-          type="button"
-          class="admin-btn admin-btn--primary"
-          (click)="openCreateModal()"
-        >
-          + New Category
-        </button>
+        <div class="admin-toolbar__actions">
+          <button
+            *appHasPermission="['categories:create', 'categories:manage']; mode: 'any'"
+            type="button"
+            class="admin-btn admin-btn--primary"
+            (click)="openCreateModal()"
+          >
+            + New Category
+          </button>
+        </div>
       </div>
 
       @if (feedback(); as msg) {
@@ -107,9 +115,51 @@ interface FlattenedCategoryNode {
 
         <section class="admin-panel" aria-label="Category hierarchy table">
           @if (loading()) {
-            <p class="admin-muted">Loading categories…</p>
+            <div class="admin-table-loading" role="status" aria-live="polite">
+              Loading categories…
+            </div>
           } @else if (orderedRows().length === 0) {
-            <p class="admin-muted">No categories match your current filters.</p>
+            <div class="admin-empty-state">
+              <span class="admin-empty-state__icon" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <rect x="3" y="4" width="7" height="7" rx="1" />
+                  <rect x="14" y="4" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                  <path d="M6.5 11v6.5H14" />
+                </svg>
+              </span>
+              <h2 class="admin-empty-state__title">No categories match your current filters.</h2>
+              <p class="admin-empty-state__desc">
+                Adjust your search or status filters, or add a new category to organize your
+                catalog.
+              </p>
+              <div class="admin-row-actions">
+                @if (search().trim() || statusFilter() !== 'all' || includeArchived()) {
+                  <button
+                    type="button"
+                    class="admin-btn admin-btn--secondary"
+                    (click)="resetFilters()"
+                  >
+                    Clear Filters
+                  </button>
+                }
+                <button
+                  *appHasPermission="['categories:create', 'categories:manage']; mode: 'any'"
+                  type="button"
+                  class="admin-btn admin-btn--primary"
+                  (click)="openCreateModal()"
+                >
+                  + New Category
+                </button>
+              </div>
+            </div>
           } @else {
             <div class="admin-table-wrap">
               <table class="admin-table">
@@ -507,6 +557,13 @@ export class AdminCategoriesPage implements OnInit {
 
   protected onArchivedToggle(checked: boolean): void {
     this.includeArchived.set(checked);
+    this.loadCategories();
+  }
+
+  protected resetFilters(): void {
+    this.search.set('');
+    this.statusFilter.set('all');
+    this.includeArchived.set(false);
     this.loadCategories();
   }
 

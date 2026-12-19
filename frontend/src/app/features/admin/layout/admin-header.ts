@@ -16,7 +16,46 @@ import { NotificationBellComponent } from '../../notifications/components/notifi
           aria-label="Open admin navigation menu"
           (click)="toggleSidebar.emit()"
         >
-          ☰
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="admin-header__collapse-btn"
+          [attr.aria-label]="
+            sidebarCollapsed() ? 'Expand sidebar navigation' : 'Collapse sidebar navigation'
+          "
+          [attr.aria-expanded]="!sidebarCollapsed()"
+          (click)="toggleDesktopSidebar.emit()"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+          </svg>
         </button>
 
         <div class="admin-header__title-group">
@@ -26,6 +65,9 @@ import { NotificationBellComponent } from '../../notifications/components/notifi
             <span>{{ sectionTitle() }}</span>
           </nav>
           <h1 class="admin-header__title">{{ pageTitle() }}</h1>
+          @if (pageSubtitle()) {
+            <p class="admin-header__subtitle">{{ pageSubtitle() }}</p>
+          }
         </div>
       </div>
 
@@ -62,7 +104,10 @@ export class AdminHeaderComponent {
 
   public readonly sectionTitle = input<string>('Overview');
   public readonly pageTitle = input<string>('Dashboard');
+  public readonly pageSubtitle = input<string>('');
+  public readonly sidebarCollapsed = input<boolean>(false);
   public readonly toggleSidebar = output<void>();
+  public readonly toggleDesktopSidebar = output<void>();
 
   protected readonly initials = computed(() => {
     const u = this.authService.user();

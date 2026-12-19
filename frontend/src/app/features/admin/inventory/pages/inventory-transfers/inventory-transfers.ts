@@ -18,6 +18,7 @@ import { AdminInventoryService } from '../../services/admin-inventory.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Inventory"
       pageTitle="Stock Transfers"
       pageSubtitle="Move inventory safely across active warehouses with source reservations and double-spend protection."
     >

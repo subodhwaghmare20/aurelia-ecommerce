@@ -27,6 +27,7 @@ import { AdminInventoryService } from '../../services/admin-inventory.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Inventory"
       pageTitle="Inventory Movement Ledger"
       pageSubtitle="Immutable, append-only audit trail of receipts, order deductions, cancellations, transfers, and adjustments."
     >

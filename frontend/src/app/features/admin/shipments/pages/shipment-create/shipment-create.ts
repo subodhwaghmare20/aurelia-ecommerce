@@ -20,6 +20,7 @@ import { AdminShipmentsService } from '../../services/admin-shipments.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Shipments"
       pageTitle="Create Shipment"
       pageSubtitle="Allocate unshipped order items to an active warehouse and carrier dispatch."
     >

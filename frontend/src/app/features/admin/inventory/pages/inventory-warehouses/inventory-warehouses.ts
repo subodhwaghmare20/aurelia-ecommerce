@@ -13,6 +13,7 @@ import { AdminInventoryService } from '../../services/admin-inventory.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Inventory"
       pageTitle="Warehouse Operations"
       pageSubtitle="Configure fulfillment centers, primary warehouse routing, capacity contacts, and safe deactivation."
     >

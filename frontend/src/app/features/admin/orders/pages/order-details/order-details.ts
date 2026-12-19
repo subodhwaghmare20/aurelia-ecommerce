@@ -44,6 +44,7 @@ import { AdminOrdersService } from '../../services/admin-orders.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Orders"
       pageTitle="Order Details & Fulfillment"
       pageSubtitle="Complete historical purchase snapshot, payment state, warehouse allocation, shipments, and audit timeline."
     >

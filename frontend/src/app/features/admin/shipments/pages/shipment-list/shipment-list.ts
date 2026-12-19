@@ -16,6 +16,7 @@ import { AdminShipmentsService } from '../../services/admin-shipments.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Shipments"
       pageTitle="Shipment Management"
       pageSubtitle="Monitor outbound parcels, carrier dispatch references, tracking updates, and warehouse dispatches."
     >

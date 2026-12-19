@@ -8,11 +8,13 @@ import { AdminSidebarComponent } from './admin-sidebar';
   imports: [AdminSidebarComponent, AdminHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="admin-shell">
+    <div class="admin-shell" [class.is-sidebar-collapsed]="sidebarCollapsed()">
       <a class="skip-link" href="#admin-main-content">Skip to admin content</a>
 
       <app-admin-sidebar
         [isOpen]="sidebarOpen()"
+        [isCollapsed]="sidebarCollapsed()"
+        (toggleCollapse)="toggleDesktopSidebar()"
         (closeRequested)="sidebarOpen.set(false)"
         (navigate)="sidebarOpen.set(false)"
       />
@@ -30,7 +32,10 @@ import { AdminSidebarComponent } from './admin-sidebar';
         <app-admin-header
           [sectionTitle]="sectionTitle()"
           [pageTitle]="pageTitle()"
+          [pageSubtitle]="pageSubtitle()"
+          [sidebarCollapsed]="sidebarCollapsed()"
           (toggleSidebar)="toggleSidebar()"
+          (toggleDesktopSidebar)="toggleDesktopSidebar()"
         />
 
         <main id="admin-main-content" class="admin-shell__main" tabindex="-1">
@@ -43,11 +48,17 @@ import { AdminSidebarComponent } from './admin-sidebar';
 export class AdminLayoutComponent {
   public readonly sectionTitle = input<string>('Overview');
   public readonly pageTitle = input<string>('Admin Dashboard');
+  public readonly pageSubtitle = input<string>('');
 
   protected readonly sidebarOpen = signal<boolean>(false);
+  protected readonly sidebarCollapsed = signal<boolean>(false);
 
   protected toggleSidebar(): void {
     this.sidebarOpen.update((v) => !v);
+  }
+
+  protected toggleDesktopSidebar(): void {
+    this.sidebarCollapsed.update((v) => !v);
   }
 
   @HostListener('document:keydown.escape')

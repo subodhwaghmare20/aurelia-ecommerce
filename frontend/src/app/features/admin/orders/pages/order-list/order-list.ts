@@ -38,6 +38,7 @@ import { AdminOrdersService } from '../../services/admin-orders.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Orders"
       pageTitle="Order Management"
       pageSubtitle="Inspect paid orders, assign warehouses/managers, process fulfillment states, and export records."
     >

@@ -26,6 +26,7 @@ import { AdminInventoryService } from '../../services/admin-inventory.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Inventory"
       pageTitle="Stock Adjustments"
       pageSubtitle="Perform audited cycle counts, shrinkage write-offs, damaged goods deductions, and returns restocking."
     >

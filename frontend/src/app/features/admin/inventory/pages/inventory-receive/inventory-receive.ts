@@ -23,6 +23,7 @@ import { AdminInventoryService } from '../../services/admin-inventory.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Inventory"
       pageTitle="Receive Stock"
       pageSubtitle="Record inbound inventory receipts against active warehouses with immutable ledger tracking."
     >

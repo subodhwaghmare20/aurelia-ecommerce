@@ -20,6 +20,7 @@ import { AdminInventoryService } from '../../services/admin-inventory.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-admin-layout
+      sectionTitle="Inventory"
       pageTitle="Low Stock & Reorder Alerts"
       pageSubtitle="SKUs whose available-to-sell stock has reached or dropped below configured reorder levels."
     >
