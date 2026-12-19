@@ -16,7 +16,7 @@ import type {
 } from '../types/user.types';
 
 export interface ProfileImageMetaDocument {
-  storageProvider: 'local-dev' | 's3' | 'none';
+  storageProvider: 'local-dev' | 's3' | 'cloudinary' | 'none';
   storageKey: string;
   mimeType: string;
   sizeBytes: number;
@@ -63,7 +63,11 @@ export type HydratedUserDocument = HydratedDocument<UserDocument>;
 
 const ProfileImageMetaSchema = new Schema<ProfileImageMetaDocument>(
   {
-    storageProvider: { type: String, enum: ['local-dev', 's3', 'none'], default: 'none' },
+    storageProvider: {
+      type: String,
+      enum: ['local-dev', 's3', 'cloudinary', 'none'],
+      default: 'none',
+    },
     storageKey: { type: String, default: '', trim: true, maxlength: 300 },
     mimeType: { type: String, default: '', trim: true, maxlength: 100 },
     sizeBytes: { type: Number, default: 0, min: 0 },

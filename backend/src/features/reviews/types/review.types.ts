@@ -23,7 +23,7 @@ export type QaModerationAction = 'approve' | 'reject' | 'hide' | 'restore';
 export interface ReviewMediaDto {
   readonly url: string;
   readonly storageKey: string;
-  readonly storageProvider: 'local-dev' | 's3';
+  readonly storageProvider: 'local-dev' | 's3' | 'cloudinary';
   readonly mimeType: string;
   readonly sizeBytes: number;
   readonly alt: string;

@@ -1,5 +1,7 @@
+export type StorageProviderType = 'local-dev' | 's3' | 'cloudinary';
+
 export interface StoredObjectResult {
-  readonly storageProvider: 'local-dev' | 's3';
+  readonly storageProvider: StorageProviderType;
   readonly storageKey: string;
   readonly publicUrl: string;
   readonly mimeType: string;
@@ -9,14 +11,14 @@ export interface StoredObjectResult {
 export type PrivateAttachmentBucket = 'support' | 'returns' | 'inspections';
 
 export interface PrivateStoredObjectResult {
-  readonly storageProvider: 'local-dev' | 's3';
+  readonly storageProvider: StorageProviderType;
   readonly storageKey: string;
   readonly mimeType: string;
   readonly sizeBytes: number;
 }
 
 export interface StorageProvider {
-  readonly providerName: 'local-dev' | 's3';
+  readonly providerName: StorageProviderType;
   saveAvatar(input: {
     readonly buffer: Buffer;
     readonly extension: '.jpg' | '.png' | '.webp';

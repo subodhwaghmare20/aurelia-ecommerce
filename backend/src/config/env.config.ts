@@ -114,10 +114,14 @@ export interface EnvConfig {
   readonly analyticsCacheTtlMs: number;
   readonly analyticsMaxRangeDays: number;
   readonly analyticsLowStockThreshold: number;
-  readonly mediaStorageProvider: 'local-dev' | 's3';
+  readonly mediaStorageProvider: 'local-dev' | 's3' | 'cloudinary';
   readonly mediaS3Bucket: string;
   readonly mediaS3Region: string;
   readonly mediaCloudCdnBaseUrl: string;
+  readonly cloudinaryCloudName: string;
+  readonly cloudinaryApiKey: string;
+  readonly cloudinaryApiSecret: string;
+  readonly cloudinaryFolder: string;
   readonly mediaMaxProductImages: number;
   readonly mediaProductImageMaxBytes: number;
   readonly shippingDefaultProvider: string;
@@ -289,13 +293,28 @@ if (isProduction && frontendUrls.some((origin) => origin === '*')) {
   throw new Error('CORS wildcard "*" is forbidden in production when credentials are enabled.');
 }
 
-const mediaStorageProvider =
-  process.env['MEDIA_STORAGE_PROVIDER']?.trim().toLowerCase() === 's3' ? 's3' : 'local-dev';
+const rawMediaProvider = process.env['MEDIA_STORAGE_PROVIDER']?.trim().toLowerCase() || '';
+const mediaStorageProvider: 'local-dev' | 's3' | 'cloudinary' =
+  rawMediaProvider === 's3' ? 's3' : rawMediaProvider === 'cloudinary' ? 'cloudinary' : 'local-dev';
 const mediaS3Bucket = process.env['MEDIA_S3_BUCKET']?.trim() || '';
 const mediaS3Region = process.env['MEDIA_S3_REGION']?.trim() || '';
+const cloudinaryCloudName = process.env['CLOUDINARY_CLOUD_NAME']?.trim() || '';
+const cloudinaryApiKey = process.env['CLOUDINARY_API_KEY']?.trim() || '';
+const cloudinaryApiSecret = process.env['CLOUDINARY_API_SECRET']?.trim() || '';
+const cloudinaryFolder = process.env['CLOUDINARY_FOLDER']?.trim() || 'aurelia-commerce';
+
 if (isProduction && mediaStorageProvider === 's3' && (!mediaS3Bucket || !mediaS3Region)) {
   throw new Error(
     'MEDIA_S3_BUCKET and MEDIA_S3_REGION are required when MEDIA_STORAGE_PROVIDER=s3 in production.',
+  );
+}
+if (
+  isProduction &&
+  mediaStorageProvider === 'cloudinary' &&
+  (!cloudinaryCloudName || !cloudinaryApiKey || !cloudinaryApiSecret)
+) {
+  throw new Error(
+    'CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET are required when MEDIA_STORAGE_PROVIDER=cloudinary in production.',
   );
 }
 
@@ -456,6 +475,10 @@ export const envConfig: EnvConfig = {
   mediaS3Bucket,
   mediaS3Region,
   mediaCloudCdnBaseUrl: process.env['MEDIA_CLOUD_CDN_BASE_URL']?.trim() || '',
+  cloudinaryCloudName,
+  cloudinaryApiKey,
+  cloudinaryApiSecret,
+  cloudinaryFolder,
   mediaMaxProductImages: Math.max(
     1,
     Math.min(

@@ -120,7 +120,7 @@ const ProductImageSchema = new Schema<ProductImageAsset>(
     caption: { type: String, trim: true, default: '' },
     thumbnailUrl: { type: String, trim: true, default: '' },
     storageKey: { type: String, trim: true },
-    storageProvider: { type: String, enum: ['local-dev', 's3'] },
+    storageProvider: { type: String, enum: ['local-dev', 's3', 'cloudinary'] },
     width: { type: Number, default: 400, min: 1 },
     height: { type: Number, default: 400, min: 1 },
     order: { type: Number, default: 0, min: 0 },

@@ -37,7 +37,7 @@ export interface AccountPreferences {
 }
 
 export interface ProfileImageMetaDto {
-  readonly storageProvider: 'local-dev' | 's3' | 'none';
+  readonly storageProvider: 'local-dev' | 's3' | 'cloudinary' | 'none';
   readonly storageKey: string;
   readonly mimeType: string;
   readonly sizeBytes: number;

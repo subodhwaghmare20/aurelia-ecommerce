@@ -24,7 +24,7 @@ export interface ProductImageAsset {
   readonly caption?: string;
   readonly thumbnailUrl?: string;
   readonly storageKey?: string;
-  readonly storageProvider?: 'local-dev' | 's3';
+  readonly storageProvider?: 'local-dev' | 's3' | 'cloudinary';
   readonly width: number;
   readonly height: number;
   readonly order: number;

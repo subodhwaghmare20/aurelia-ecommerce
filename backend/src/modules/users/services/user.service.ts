@@ -214,7 +214,8 @@ export class UserService {
     const stored = await localStorageProvider.saveAvatar(validated);
 
     if (
-      current.profileImageMeta?.storageProvider === 'local-dev' &&
+      current.profileImageMeta?.storageProvider &&
+      current.profileImageMeta.storageProvider !== 'none' &&
       current.profileImageMeta.storageKey
     ) {
       await localStorageProvider.deleteObject(current.profileImageMeta.storageKey);
@@ -259,7 +260,8 @@ export class UserService {
     }
 
     if (
-      current.profileImageMeta?.storageProvider === 'local-dev' &&
+      current.profileImageMeta?.storageProvider &&
+      current.profileImageMeta.storageProvider !== 'none' &&
       current.profileImageMeta.storageKey
     ) {
       await localStorageProvider.deleteObject(current.profileImageMeta.storageKey);

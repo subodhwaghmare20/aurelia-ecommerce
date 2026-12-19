@@ -606,7 +606,10 @@ export function parseAdminProductWritePayload(
         alt: asOptionalText(imgObj['alt'], 180) || name,
         caption: asOptionalText(imgObj['caption'], 200),
         storageKey: asOptionalText(imgObj['storageKey'], 220) || undefined,
-        storageProvider: imgObj['storageProvider'] === 's3' ? 's3' : 'local-dev',
+        storageProvider:
+          imgObj['storageProvider'] === 's3' || imgObj['storageProvider'] === 'cloudinary'
+            ? imgObj['storageProvider']
+            : 'local-dev',
         width: Math.max(1, Number(imgObj['width'] ?? 800) || 800),
         height: Math.max(1, Number(imgObj['height'] ?? 800) || 800),
         order: 0,

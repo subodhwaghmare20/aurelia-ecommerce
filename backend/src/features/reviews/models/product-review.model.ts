@@ -32,7 +32,11 @@ const ReviewMediaSchema = new Schema<ReviewMediaDto>(
   {
     url: { type: String, required: true, trim: true },
     storageKey: { type: String, required: true, trim: true },
-    storageProvider: { type: String, enum: ['local-dev', 's3'], default: 'local-dev' },
+    storageProvider: {
+      type: String,
+      enum: ['local-dev', 's3', 'cloudinary'],
+      default: 'local-dev',
+    },
     mimeType: { type: String, required: true, trim: true },
     sizeBytes: { type: Number, required: true, min: 1 },
     alt: { type: String, trim: true, default: 'Customer review photo' },

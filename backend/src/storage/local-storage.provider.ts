@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { envConfig } from '../config/env.config';
 import { logger } from '../utils/logger.util';
+import { cloudinaryStorageProvider } from './cloudinary-storage.provider';
 import type {
   PrivateAttachmentBucket,
   PrivateStoredObjectResult,
@@ -19,6 +20,9 @@ const LOG_CONTEXT = 'LocalStorageProvider';
  */
 export class LocalStorageProvider implements StorageProvider {
   public readonly providerName = 'local-dev' as const;
+  private useCloudinary(): boolean {
+    return envConfig.mediaStorageProvider === 'cloudinary';
+  }
   private readonly baseUploadDir: string;
   private readonly avatarsDir: string;
   private readonly reviewsDir: string;
@@ -54,6 +58,9 @@ export class LocalStorageProvider implements StorageProvider {
     readonly extension: '.jpg' | '.png' | '.webp';
     readonly mimeType: string;
   }): Promise<StoredObjectResult> {
+    if (this.useCloudinary()) {
+      return cloudinaryStorageProvider.saveAvatar(input);
+    }
     await fs.mkdir(this.avatarsDir, { recursive: true });
 
     const safeFileName = `avatar-${crypto.randomUUID()}${input.extension}`;
@@ -80,6 +87,9 @@ export class LocalStorageProvider implements StorageProvider {
     readonly extension: '.jpg' | '.png' | '.webp';
     readonly mimeType: string;
   }): Promise<StoredObjectResult> {
+    if (this.useCloudinary()) {
+      return cloudinaryStorageProvider.saveReviewMedia(input);
+    }
     await fs.mkdir(this.reviewsDir, { recursive: true });
 
     const safeFileName = `review-${crypto.randomUUID()}${input.extension}`;
@@ -106,6 +116,9 @@ export class LocalStorageProvider implements StorageProvider {
     readonly extension: '.jpg' | '.png' | '.webp';
     readonly mimeType: string;
   }): Promise<StoredObjectResult> {
+    if (this.useCloudinary()) {
+      return cloudinaryStorageProvider.saveProductMedia(input);
+    }
     await fs.mkdir(this.productsDir, { recursive: true });
 
     const safeFileName = `product-${crypto.randomUUID()}${input.extension}`;
@@ -132,6 +145,9 @@ export class LocalStorageProvider implements StorageProvider {
     readonly extension: '.jpg' | '.png' | '.webp';
     readonly mimeType: string;
   }): Promise<StoredObjectResult> {
+    if (this.useCloudinary()) {
+      return cloudinaryStorageProvider.saveCategoryMedia(input);
+    }
     await fs.mkdir(this.categoriesDir, { recursive: true });
 
     const safeFileName = `category-${crypto.randomUUID()}${input.extension}`;
@@ -158,6 +174,9 @@ export class LocalStorageProvider implements StorageProvider {
     readonly extension: '.jpg' | '.png' | '.webp';
     readonly mimeType: string;
   }): Promise<StoredObjectResult> {
+    if (this.useCloudinary()) {
+      return cloudinaryStorageProvider.saveBrandMedia(input);
+    }
     await fs.mkdir(this.brandsDir, { recursive: true });
 
     const safeFileName = `brand-${crypto.randomUUID()}${input.extension}`;
@@ -184,6 +203,9 @@ export class LocalStorageProvider implements StorageProvider {
     readonly extension: '.jpg' | '.png' | '.webp';
     readonly mimeType: string;
   }): Promise<StoredObjectResult> {
+    if (this.useCloudinary()) {
+      return cloudinaryStorageProvider.savePromotionMedia(input);
+    }
     await fs.mkdir(this.promotionsDir, { recursive: true });
 
     const safeFileName = `promo-${crypto.randomUUID()}${input.extension}`;
@@ -211,6 +233,9 @@ export class LocalStorageProvider implements StorageProvider {
     readonly extension: '.jpg' | '.png' | '.webp' | '.pdf';
     readonly mimeType: string;
   }): Promise<PrivateStoredObjectResult> {
+    if (this.useCloudinary()) {
+      return cloudinaryStorageProvider.savePrivateAttachment(input);
+    }
     const bucketDir = this.resolvePrivateBucketDir(input.bucket);
     await fs.mkdir(bucketDir, { recursive: true });
 
@@ -230,11 +255,24 @@ export class LocalStorageProvider implements StorageProvider {
   }
 
   public async readPrivateAttachment(storageKey: string): Promise<Buffer> {
+    if (
+      this.useCloudinary() &&
+      (storageKey.startsWith('image:') || storageKey.startsWith('raw:'))
+    ) {
+      return cloudinaryStorageProvider.readPrivateAttachment(storageKey);
+    }
     const resolved = this.resolvePrivateStoragePath(storageKey);
     return fs.readFile(resolved);
   }
 
   public async deletePrivateAttachment(storageKey: string): Promise<void> {
+    if (
+      this.useCloudinary() &&
+      (storageKey.startsWith('image:') || storageKey.startsWith('raw:'))
+    ) {
+      await cloudinaryStorageProvider.deletePrivateAttachment(storageKey);
+      return;
+    }
     try {
       const resolved = this.resolvePrivateStoragePath(storageKey);
       await fs.unlink(resolved);
@@ -318,6 +356,9 @@ export class LocalStorageProvider implements StorageProvider {
     const isBrand = normalized.startsWith('brands/');
     const isPromotion = normalized.startsWith('promotions/');
     if (!isAvatar && !isReview && !isProduct && !isCategory && !isBrand && !isPromotion) {
+      if (this.useCloudinary()) {
+        await cloudinaryStorageProvider.deleteObject(trimmed);
+      }
       return;
     }
 
