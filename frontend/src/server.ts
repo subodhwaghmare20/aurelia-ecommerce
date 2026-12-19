@@ -119,6 +119,16 @@ async function proxySeoDocument(
   }
 }
 
+const ENABLE_API_PROXY = process.env['ENABLE_API_PROXY']?.trim().toLowerCase() === 'true';
+
+async function readIncomingBody(req: express.Request): Promise<Buffer> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks);
+}
+
 app.get('/health', (_req, res) => {
   res.setHeader('Cache-Control', 'no-store, private');
   res.status(200).json({
@@ -129,6 +139,169 @@ app.get('/health', (_req, res) => {
       timestamp: new Date().toISOString(),
     },
   });
+});
+
+app.use(['/api', '/uploads'], async (req, res, next) => {
+  if (!ENABLE_API_PROXY) {
+    next();
+    return;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 55_000);
+  try {
+    const method = req.method.toUpperCase();
+    const forwardHeaders = new Headers();
+    const skipReqHeaders = new Set([
+      'host',
+      'connection',
+      'content-length',
+      'accept-encoding',
+      'transfer-encoding',
+    ]);
+    for (const [key, val] of Object.entries(req.headers)) {
+      const lower = key.toLowerCase();
+      if (skipReqHeaders.has(lower) || val === undefined) {
+        continue;
+      }
+      if (Array.isArray(val)) {
+        for (const item of val) forwardHeaders.append(key, item);
+      } else {
+        forwardHeaders.set(key, val);
+      }
+    }
+
+    const hostHeader = req.get('x-forwarded-host') || req.get('host') || '';
+    if (hostHeader) {
+      forwardHeaders.set('x-forwarded-host', hostHeader);
+    }
+    forwardHeaders.set(
+      'x-forwarded-proto',
+      req.get('x-forwarded-proto') || req.protocol || 'https',
+    );
+
+    const hasBody = method !== 'GET' && method !== 'HEAD';
+    const rawBody = hasBody ? await readIncomingBody(req) : undefined;
+
+    const upstream = await fetch(`${BACKEND_ORIGIN}${req.originalUrl}`, {
+      method,
+      headers: forwardHeaders,
+      ...(hasBody && rawBody && rawBody.length > 0 ? { body: new Uint8Array(rawBody) } : {}),
+      redirect: 'manual',
+      signal: controller.signal,
+    });
+
+    const skipResHeaders = new Set([
+      'content-encoding',
+      'content-length',
+      'transfer-encoding',
+      'connection',
+      'keep-alive',
+      'set-cookie',
+    ]);
+    upstream.headers.forEach((value, key) => {
+      if (!skipResHeaders.has(key.toLowerCase())) {
+        res.setHeader(key, value);
+      }
+    });
+
+    const setCookies = upstream.headers.getSetCookie?.() ?? [];
+    for (const cookieStr of setCookies) {
+      res.append('Set-Cookie', cookieStr);
+    }
+
+    const payload = Buffer.from(await upstream.arrayBuffer());
+    res.status(upstream.status).send(payload);
+  } catch {
+    if (!res.headersSent) {
+      res.status(502).json({
+        success: false,
+        message: 'Backend service is waking up or temporarily unreachable. Please retry.',
+      });
+    }
+  } finally {
+    clearTimeout(timeout);
+  }
+});
+
+app.use(['/api', '/uploads'], async (req, res, next) => {
+  if (!ENABLE_API_PROXY) {
+    next();
+    return;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 55_000);
+  try {
+    const method = req.method.toUpperCase();
+    const forwardHeaders = new Headers();
+    const skipReqHeaders = new Set([
+      'host',
+      'connection',
+      'content-length',
+      'accept-encoding',
+      'transfer-encoding',
+    ]);
+    for (const [key, val] of Object.entries(req.headers)) {
+      const lower = key.toLowerCase();
+      if (skipReqHeaders.has(lower) || val === undefined) {
+        continue;
+      }
+      if (Array.isArray(val)) {
+        for (const item of val) forwardHeaders.append(key, item);
+      } else {
+        forwardHeaders.set(key, val);
+      }
+    }
+
+    const hostHeader = req.get('x-forwarded-host') || req.get('host') || '';
+    if (hostHeader) {
+      forwardHeaders.set('x-forwarded-host', hostHeader);
+    }
+    forwardHeaders.set('x-forwarded-proto', req.get('x-forwarded-proto') || req.protocol || 'https');
+
+    const hasBody = method !== 'GET' && method !== 'HEAD';
+    const rawBody = hasBody ? await readIncomingBody(req) : undefined;
+
+    const upstream = await fetch(`${BACKEND_ORIGIN}${req.originalUrl}`, {
+      method,
+      headers: forwardHeaders,
+      ...(hasBody && rawBody && rawBody.length > 0 ? { body: new Uint8Array(rawBody) } : {}),
+      redirect: 'manual',
+      signal: controller.signal,
+    });
+
+    const skipResHeaders = new Set([
+      'content-encoding',
+      'content-length',
+      'transfer-encoding',
+      'connection',
+      'keep-alive',
+      'set-cookie',
+    ]);
+    upstream.headers.forEach((value, key) => {
+      if (!skipResHeaders.has(key.toLowerCase())) {
+        res.setHeader(key, value);
+      }
+    });
+
+    const setCookies = upstream.headers.getSetCookie?.() ?? [];
+    for (const cookieStr of setCookies) {
+      res.append('Set-Cookie', cookieStr);
+    }
+
+    const payload = Buffer.from(await upstream.arrayBuffer());
+    res.status(upstream.status).send(payload);
+  } catch {
+    if (!res.headersSent) {
+      res.status(502).json({
+        success: false,
+        message: 'Backend service is waking up or temporarily unreachable. Please retry.',
+      });
+    }
+  } finally {
+    clearTimeout(timeout);
+  }
 });
 
 app.get('/robots.txt', (req, res) => {
